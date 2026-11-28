@@ -1,15 +1,17 @@
 #include "CharacterStats.h"
 
 // Default Constructor
-CharacterStats::CharacterStats() : 
-    health_(),
+CharacterStats::CharacterStats()
+    : health_(),
     stamina_(),
     mana_()
 {}
 
 // Overloaded Constructor
-CharacterStats::CharacterStats(const Health& health, const Stamina& stamina, const Mana& mana) : 
-    health_(health),
+CharacterStats::CharacterStats(const Health& health,
+    const Stamina& stamina,
+    const Mana& mana)
+    : health_(health),
     stamina_(stamina),
     mana_(mana)
 {}
@@ -52,4 +54,12 @@ void CharacterStats::RegenerateResources()
     health_.RegenerateResource();
     stamina_.RegenerateResource();
     mana_.RegenerateResource();
+}
+
+// Resource Restoration
+void CharacterStats::RestoreAllResources()
+{
+    health_.SetCurrentValue(health_.GetMaxValue());
+    stamina_.SetCurrentValue(stamina_.GetMaxValue());
+    mana_.SetCurrentValue(mana_.GetMaxValue());
 }

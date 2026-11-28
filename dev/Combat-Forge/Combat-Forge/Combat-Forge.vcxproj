@@ -154,6 +154,7 @@
     <ClInclude Include="Mana.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="Stamina.h" />
+    <ClInclude Include="Testing.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

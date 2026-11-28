@@ -1,8 +1,9 @@
 #include <iostream>
-#include "CharacterStats.h"
+#include "Testing.h"
 
 int main()
 {
-    
+    RunAllTests();
+
     return 0;
 }

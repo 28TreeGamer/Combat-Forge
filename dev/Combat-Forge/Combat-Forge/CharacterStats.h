@@ -27,6 +27,9 @@ public:
     // Resource Regeneration
     void RegenerateResources();
 
+    // Resource Restoration
+    void RestoreAllResources();
+
 private:
     // Resource Variables
     Health health_;
