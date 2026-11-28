@@ -6,7 +6,7 @@ public:
     // Default Constructor
     Resource();
 
-    // Parameterized Constructor
+    // Overloaded Constructor
     Resource(float currentValue_, float maxValue_, float regenRate_);
 
     // Getters

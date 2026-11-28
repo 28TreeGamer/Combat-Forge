@@ -7,7 +7,7 @@ Resource::Resource()
     regenRate(0.0f)
 {}
 
-// Parameterized Constructor
+// Overloaded Constructor
 Resource::Resource(float currentValue_, float maxValue_, float regenRate_)
     : currentValue(currentValue_),
     maxValue(maxValue_),
@@ -108,20 +108,19 @@ void Resource::RegenerateResource()
     RestoreResource(regenRate);
 }
 
-/*
+
 // Resource Regeneration (Time-Based)
 // Future implementation for Delta Time regeneration
-void Resource::RegenerateResource(float deltaTime_)
-{
-    // Prevent invalid regeneration time
-    if (deltaTime_ <= 0.0f)
-    {
-        return;
-    }
+//void Resource::RegenerateResource(float deltaTime_)
+//{
+//    // Prevent invalid regeneration time
+//    if (deltaTime_ <= 0.0f)
+//    {
+//        return;
+//    }
+//    RestoreResource(regenRate * deltaTime_);
+//}
 
-    RestoreResource(regenRate * deltaTime_);
-}
-*/
 
 // Resource Checks
 bool Resource::IsEmpty() const

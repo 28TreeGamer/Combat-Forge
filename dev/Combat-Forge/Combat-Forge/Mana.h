@@ -7,7 +7,7 @@ public:
     // Default Constructor
     Mana();
 
-    // Parameterized Constructor
+    // Overloaded Constructor
     Mana(float currentValue_, float maxValue_, float regenRate_);
 
     // Mana Checks

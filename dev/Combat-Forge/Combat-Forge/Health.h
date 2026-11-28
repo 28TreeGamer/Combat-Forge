@@ -7,7 +7,7 @@ public:
     // Default Constructor
     Health();
 
-    // Parameterized Constructor
+    // Overloaded Constructor
     Health(float currentValue_, float maxValue_, float regenRate_);
 
     // Health Checks

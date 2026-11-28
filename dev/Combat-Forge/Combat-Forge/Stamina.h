@@ -7,7 +7,7 @@ public:
     // Default Constructor
     Stamina();
 
-    // Parameterized Constructor
+    // Overloaded Constructor
     Stamina(float currentValue_, float maxValue_, float regenRate_);
 
     // Stamina Checks
