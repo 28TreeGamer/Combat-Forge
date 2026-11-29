@@ -6,12 +6,8 @@ Mana::Mana()
 {}
 
 // Overloaded Constructor
-Mana::Mana(float currentValue_, float maxValue_, float regenRate_)
-    : Resource(currentValue_, maxValue_, regenRate_)
+Mana::Mana(float currentValue_, float maxValue_, float regenRate_) : Resource(currentValue_, maxValue_, regenRate_)
 {}
 
 // Mana Checks
-bool Mana::IsDepleted() const
-{
-    return IsEmpty();
-}
+bool Mana::IsDepleted() const { return IsEmpty(); }

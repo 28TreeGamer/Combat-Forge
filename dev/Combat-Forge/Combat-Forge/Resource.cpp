@@ -1,15 +1,15 @@
 #include "Resource.h"
 
 // Default Constructor
-Resource::Resource()
-    : currentValue(100.0f),
+Resource::Resource() : 
+    currentValue(100.0f),
     maxValue(100.0f),
     regenRate(0.0f)
 {}
 
 // Overloaded Constructor
-Resource::Resource(float currentValue_, float maxValue_, float regenRate_)
-    : currentValue(currentValue_),
+Resource::Resource(float currentValue_, float maxValue_, float regenRate_) : 
+    currentValue(currentValue_),
     maxValue(maxValue_),
     regenRate(regenRate_)
 {
@@ -17,21 +17,9 @@ Resource::Resource(float currentValue_, float maxValue_, float regenRate_)
 }
 
 // Getters
-float Resource::GetCurrentValue() const
-{
-    return currentValue;
-}
-
-float Resource::GetMaxValue() const
-{
-    return maxValue;
-}
-
-float Resource::GetRegenRate() const
-{
-    return regenRate;
-}
-
+float Resource::GetCurrentValue() const { return currentValue; }
+float Resource::GetMaxValue() const { return maxValue; }
+float Resource::GetRegenRate() const { return regenRate; }
 float Resource::GetPercentage() const
 {
     // Prevent division by zero
@@ -39,7 +27,6 @@ float Resource::GetPercentage() const
     {
         return 0.0f;
     }
-
     return currentValue / maxValue;
 }
 

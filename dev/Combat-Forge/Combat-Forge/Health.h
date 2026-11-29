@@ -1,7 +1,7 @@
 #pragma once
 #include "Resource.h"
-class Health :
-    public Resource
+
+class Health : public Resource
 {
 public:
     // Default Constructor

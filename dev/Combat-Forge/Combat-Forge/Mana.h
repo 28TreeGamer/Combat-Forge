@@ -1,7 +1,7 @@
 #pragma once
 #include "Resource.h"
-class Mana :
-    public Resource
+
+class Mana : public Resource
 {
 public:
     // Default Constructor

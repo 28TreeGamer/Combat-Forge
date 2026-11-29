@@ -40,11 +40,11 @@ public:
     bool IsFull() const;
 
 private:
-    // Resource Variables
+    // Resource Fields
     float currentValue;
     float maxValue;
     float regenRate;
 
-    // Resource Validation
+    // Resource Fields
     void ClampResource();
 };

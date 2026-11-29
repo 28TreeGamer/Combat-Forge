@@ -1,30 +1,26 @@
 #pragma once
 #include <iostream>
 #include "CharacterStats.h"
+#include "Character.h"
 
-// Test funtions were generated with AI assistance.
+// Test funtions were generated with AI assistance. 
+// All the test were reviewd and exectured by me
 // This is a temp file and will be replaced or removed latter
 
 // ==================================================
-// CharacterStats Tests
+// Character Stats Tests
 // ==================================================
 
 // Default Constructor Test
 inline void TestCharacterStatsDefault()
 {
-    std::cout << "===== Default CharacterStats Test ====="
-        << std::endl;
+    std::cout << "Default Character Stats Test" << std::endl;
 
-    CharacterStats characterStats;
+    CharacterStats stats;
 
-    std::cout << "Is Alive: "
-        << characterStats.GetHealth().IsAlive() << std::endl;
-
-    std::cout << "Is Exhausted: "
-        << characterStats.GetStamina().IsExhausted() << std::endl;
-
-    std::cout << "Is Depleted: "
-        << characterStats.GetMana().IsDepleted() << std::endl;
+    std::cout << "Is Alive: " << stats.GetHealth().IsAlive() << std::endl;
+    std::cout << "Is Exhausted: " << stats.GetStamina().IsExhausted() << std::endl;
+    std::cout << "Is Depleted: " << stats.GetMana().IsDepleted() << std::endl;
 
     std::cout << std::endl;
 }
@@ -32,47 +28,35 @@ inline void TestCharacterStatsDefault()
 // Overloaded Constructor Test
 inline void TestCharacterStatsOverloaded()
 {
-    std::cout << "===== Overloaded CharacterStats Test ====="
-        << std::endl;
+    std::cout << "Overloaded Character Stats Test" << std::endl;
 
     Health health(100.0f, 100.0f, 0.0f);
     Stamina stamina(0.0f, 100.0f, 5.0f);
     Mana mana(50.0f, 100.0f, 2.0f);
 
-    CharacterStats characterStats(health, stamina, mana);
+    CharacterStats stats(health, stamina, mana);
 
-    std::cout << "Is Alive: "
-        << characterStats.GetHealth().IsAlive() << std::endl;
-
-    std::cout << "Is Exhausted: "
-        << characterStats.GetStamina().IsExhausted() << std::endl;
-
-    std::cout << "Is Depleted: "
-        << characterStats.GetMana().IsDepleted() << std::endl;
+    std::cout << "Is Alive: " << stats.GetHealth().IsAlive() << std::endl;
+    std::cout << "Is Exhausted: " << stats.GetStamina().IsExhausted() << std::endl;
+    std::cout << "Is Depleted: " << stats.GetMana().IsDepleted() << std::endl;
 
     std::cout << std::endl;
 }
 
-// Const Resource Getter Test
+// Const Character Stats Test
 inline void TestCharacterStatsConst()
 {
-    std::cout << "===== Const CharacterStats Test ====="
-        << std::endl;
+    std::cout << "Const Character Stats Test" << std::endl;
 
     Health health(0.0f, 100.0f, 0.0f);
     Stamina stamina(50.0f, 100.0f, 5.0f);
     Mana mana(0.0f, 100.0f, 2.0f);
 
-    const CharacterStats characterStats(health, stamina, mana);
+    const CharacterStats stats(health, stamina, mana);
 
-    std::cout << "Is Defeated: "
-        << characterStats.GetHealth().IsDefeated() << std::endl;
-
-    std::cout << "Is Exhausted: "
-        << characterStats.GetStamina().IsExhausted() << std::endl;
-
-    std::cout << "Is Depleted: "
-        << characterStats.GetMana().IsDepleted() << std::endl;
+    std::cout << "Is Defeated: " << stats.GetHealth().IsDefeated() << std::endl;
+    std::cout << "Is Exhausted: " << stats.GetStamina().IsExhausted() << std::endl;
+    std::cout << "Is Depleted: " << stats.GetMana().IsDepleted() << std::endl;
 
     std::cout << std::endl;
 }
@@ -80,56 +64,34 @@ inline void TestCharacterStatsConst()
 // Resource Regeneration Test
 inline void TestCharacterStatsRegeneration()
 {
-    std::cout << "===== CharacterStats Regeneration Test ====="
-        << std::endl;
+    std::cout << "Character Stats Regeneration Test" << std::endl;
 
     Health health(50.0f, 100.0f, 0.0f);
     Stamina stamina(40.0f, 100.0f, 5.0f);
     Mana mana(85.0f, 100.0f, 10.0f);
 
-    CharacterStats characterStats(health, stamina, mana);
+    CharacterStats stats(health, stamina, mana);
 
-    // Display Initial Resources
     std::cout << "Before Regeneration:" << std::endl;
+    std::cout << "Health: " << stats.GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << stats.GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << stats.GetMana().GetCurrentValue() << std::endl;
 
-    std::cout << "Health: "
-        << characterStats.GetHealth().GetCurrentValue() << std::endl;
-
-    std::cout << "Stamina: "
-        << characterStats.GetStamina().GetCurrentValue() << std::endl;
-
-    std::cout << "Mana: "
-        << characterStats.GetMana().GetCurrentValue() << std::endl;
-
-    // Trigger First Regeneration
-    characterStats.RegenerateResources();
+    stats.RegenerateResources();
 
     std::cout << std::endl;
     std::cout << "After First Regeneration:" << std::endl;
+    std::cout << "Health: " << stats.GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << stats.GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << stats.GetMana().GetCurrentValue() << std::endl;
 
-    std::cout << "Health: "
-        << characterStats.GetHealth().GetCurrentValue() << std::endl;
-
-    std::cout << "Stamina: "
-        << characterStats.GetStamina().GetCurrentValue() << std::endl;
-
-    std::cout << "Mana: "
-        << characterStats.GetMana().GetCurrentValue() << std::endl;
-
-    // Trigger Second Regeneration
-    characterStats.RegenerateResources();
+    stats.RegenerateResources();
 
     std::cout << std::endl;
     std::cout << "After Second Regeneration:" << std::endl;
-
-    std::cout << "Health: "
-        << characterStats.GetHealth().GetCurrentValue() << std::endl;
-
-    std::cout << "Stamina: "
-        << characterStats.GetStamina().GetCurrentValue() << std::endl;
-
-    std::cout << "Mana: "
-        << characterStats.GetMana().GetCurrentValue() << std::endl;
+    std::cout << "Health: " << stats.GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << stats.GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << stats.GetMana().GetCurrentValue() << std::endl;
 
     std::cout << std::endl;
 }
@@ -137,53 +99,31 @@ inline void TestCharacterStatsRegeneration()
 // Resource Restoration Test
 inline void TestCharacterStatsRestoration()
 {
-    std::cout << "===== CharacterStats Restoration Test ====="
-        << std::endl;
+    std::cout << "Character Stats Restoration Test" << std::endl;
 
     Health health(25.0f, 100.0f, 0.0f);
     Stamina stamina(10.0f, 75.0f, 5.0f);
     Mana mana(15.0f, 50.0f, 10.0f);
 
-    CharacterStats characterStats(health, stamina, mana);
+    CharacterStats stats(health, stamina, mana);
 
-    // Display Initial Resources
     std::cout << "Before Restoration:" << std::endl;
+    std::cout << "Health: " << stats.GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << stats.GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << stats.GetMana().GetCurrentValue() << std::endl;
 
-    std::cout << "Health: "
-        << characterStats.GetHealth().GetCurrentValue() << std::endl;
-
-    std::cout << "Stamina: "
-        << characterStats.GetStamina().GetCurrentValue() << std::endl;
-
-    std::cout << "Mana: "
-        << characterStats.GetMana().GetCurrentValue() << std::endl;
-
-    // Restore All Resources
-    characterStats.RestoreAllResources();
+    stats.RestoreAllResources();
 
     std::cout << std::endl;
     std::cout << "After Restoration:" << std::endl;
-
-    std::cout << "Health: "
-        << characterStats.GetHealth().GetCurrentValue() << std::endl;
-
-    std::cout << "Stamina: "
-        << characterStats.GetStamina().GetCurrentValue() << std::endl;
-
-    std::cout << "Mana: "
-        << characterStats.GetMana().GetCurrentValue() << std::endl;
+    std::cout << "Health: " << stats.GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << stats.GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << stats.GetMana().GetCurrentValue() << std::endl;
 
     std::cout << std::endl;
-
-    // Verify Resources Are Full
-    std::cout << "Health Full: "
-        << characterStats.GetHealth().IsFull() << std::endl;
-
-    std::cout << "Stamina Full: "
-        << characterStats.GetStamina().IsFull() << std::endl;
-
-    std::cout << "Mana Full: "
-        << characterStats.GetMana().IsFull() << std::endl;
+    std::cout << "Health Full: " << stats.GetHealth().IsFull() << std::endl;
+    std::cout << "Stamina Full: " << stats.GetStamina().IsFull() << std::endl;
+    std::cout << "Mana Full: " << stats.GetMana().IsFull() << std::endl;
 
     std::cout << std::endl;
 }
@@ -191,29 +131,21 @@ inline void TestCharacterStatsRestoration()
 // Resource Modification Test
 inline void TestCharacterStatsModification()
 {
-    std::cout << "===== CharacterStats Modification Test ====="
-        << std::endl;
+    std::cout << "Character Stats Modification Test" << std::endl;
 
     Health health(100.0f, 100.0f, 0.0f);
     Stamina stamina(100.0f, 100.0f, 5.0f);
     Mana mana(100.0f, 100.0f, 10.0f);
 
-    CharacterStats characterStats(health, stamina, mana);
+    CharacterStats stats(health, stamina, mana);
 
-    // Modify Stored Resources
-    characterStats.GetHealth().ModifyResource(-25.0f);
-    characterStats.GetStamina().ConsumeResource(30.0f);
-    characterStats.GetMana().ConsumeResource(40.0f);
+    stats.GetHealth().ModifyResource(-25.0f);
+    stats.GetStamina().ConsumeResource(30.0f);
+    stats.GetMana().ConsumeResource(40.0f);
 
-    // Display Modified Resources
-    std::cout << "Health: "
-        << characterStats.GetHealth().GetCurrentValue() << std::endl;
-
-    std::cout << "Stamina: "
-        << characterStats.GetStamina().GetCurrentValue() << std::endl;
-
-    std::cout << "Mana: "
-        << characterStats.GetMana().GetCurrentValue() << std::endl;
+    std::cout << "Health: " << stats.GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << stats.GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << stats.GetMana().GetCurrentValue() << std::endl;
 
     std::cout << std::endl;
 }
@@ -221,115 +153,223 @@ inline void TestCharacterStatsModification()
 // Resource Copy Test
 inline void TestCharacterStatsCopy()
 {
-    std::cout << "===== CharacterStats Copy Test ====="
-        << std::endl;
+    std::cout << "Character Stats Copy Test" << std::endl;
 
     Health health(80.0f, 150.0f, 5.0f);
     Stamina stamina(60.0f, 120.0f, 10.0f);
     Mana mana(40.0f, 80.0f, 15.0f);
 
-    CharacterStats characterStats(health, stamina, mana);
+    CharacterStats stats(health, stamina, mana);
 
-    // Modify Original Resources
     health.SetCurrentValue(20.0f);
     stamina.SetCurrentValue(10.0f);
     mana.SetCurrentValue(5.0f);
 
-    // Display Original Resources
-    std::cout << "Original Health: "
-        << health.GetCurrentValue() << std::endl;
-
-    std::cout << "Original Stamina: "
-        << stamina.GetCurrentValue() << std::endl;
-
-    std::cout << "Original Mana: "
-        << mana.GetCurrentValue() << std::endl;
+    std::cout << "Original Resources:" << std::endl;
+    std::cout << "Health: " << health.GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << stamina.GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << mana.GetCurrentValue() << std::endl;
 
     std::cout << std::endl;
-
-    // Display Stored Resources
-    std::cout << "Stored Health: "
-        << characterStats.GetHealth().GetCurrentValue() << std::endl;
-
-    std::cout << "Stored Stamina: "
-        << characterStats.GetStamina().GetCurrentValue() << std::endl;
-
-    std::cout << "Stored Mana: "
-        << characterStats.GetMana().GetCurrentValue() << std::endl;
+    std::cout << "Stored Resources:" << std::endl;
+    std::cout << "Health: " << stats.GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << stats.GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << stats.GetMana().GetCurrentValue() << std::endl;
 
     std::cout << std::endl;
-
-    // Verify Maximum Values
-    std::cout << "Health Max: "
-        << characterStats.GetHealth().GetMaxValue() << std::endl;
-
-    std::cout << "Stamina Max: "
-        << characterStats.GetStamina().GetMaxValue() << std::endl;
-
-    std::cout << "Mana Max: "
-        << characterStats.GetMana().GetMaxValue() << std::endl;
+    std::cout << "Stored Maximum Values:" << std::endl;
+    std::cout << "Health: " << stats.GetHealth().GetMaxValue() << std::endl;
+    std::cout << "Stamina: " << stats.GetStamina().GetMaxValue() << std::endl;
+    std::cout << "Mana: " << stats.GetMana().GetMaxValue() << std::endl;
 
     std::cout << std::endl;
-
-    // Verify Regeneration Rates
-    std::cout << "Health Regen: "
-        << characterStats.GetHealth().GetRegenRate() << std::endl;
-
-    std::cout << "Stamina Regen: "
-        << characterStats.GetStamina().GetRegenRate() << std::endl;
-
-    std::cout << "Mana Regen: "
-        << characterStats.GetMana().GetRegenRate() << std::endl;
+    std::cout << "Stored Regeneration Rates:" << std::endl;
+    std::cout << "Health: " << stats.GetHealth().GetRegenRate() << std::endl;
+    std::cout << "Stamina: " << stats.GetStamina().GetRegenRate() << std::endl;
+    std::cout << "Mana: " << stats.GetMana().GetRegenRate() << std::endl;
 
     std::cout << std::endl;
 }
 
-// Resource Independence Test
+// Character Stats Independence Test
 inline void TestCharacterStatsIndependence()
 {
-    std::cout << "===== CharacterStats Independence Test ====="
-        << std::endl;
+    std::cout << "Character Stats Independence Test" << std::endl;
 
     Health health(100.0f, 100.0f, 0.0f);
     Stamina stamina(100.0f, 100.0f, 5.0f);
     Mana mana(100.0f, 100.0f, 10.0f);
 
-    CharacterStats characterOne(health, stamina, mana);
-    CharacterStats characterTwo(health, stamina, mana);
+    CharacterStats firstStats(health, stamina, mana);
+    CharacterStats secondStats(health, stamina, mana);
 
-    // Modify Character One Resources
-    characterOne.GetHealth().ModifyResource(-50.0f);
-    characterOne.GetStamina().ConsumeResource(25.0f);
-    characterOne.GetMana().ConsumeResource(75.0f);
+    firstStats.GetHealth().ModifyResource(-50.0f);
+    firstStats.GetStamina().ConsumeResource(25.0f);
+    firstStats.GetMana().ConsumeResource(75.0f);
 
-    // Display Character One Resources
-    std::cout << "Character One:" << std::endl;
-
-    std::cout << "Health: "
-        << characterOne.GetHealth().GetCurrentValue() << std::endl;
-
-    std::cout << "Stamina: "
-        << characterOne.GetStamina().GetCurrentValue() << std::endl;
-
-    std::cout << "Mana: "
-        << characterOne.GetMana().GetCurrentValue() << std::endl;
+    std::cout << "First Character Stats:" << std::endl;
+    std::cout << "Health: " << firstStats.GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << firstStats.GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << firstStats.GetMana().GetCurrentValue() << std::endl;
 
     std::cout << std::endl;
-
-    // Display Character Two Resources
-    std::cout << "Character Two:" << std::endl;
-
-    std::cout << "Health: "
-        << characterTwo.GetHealth().GetCurrentValue() << std::endl;
-
-    std::cout << "Stamina: "
-        << characterTwo.GetStamina().GetCurrentValue() << std::endl;
-
-    std::cout << "Mana: "
-        << characterTwo.GetMana().GetCurrentValue() << std::endl;
+    std::cout << "Second Character Stats:" << std::endl;
+    std::cout << "Health: " << secondStats.GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << secondStats.GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << secondStats.GetMana().GetCurrentValue() << std::endl;
 
     std::cout << std::endl;
 }
+
+// ==================================================
+// Character Tests
+// ==================================================
+
+// Default Character Test
+inline void TestCharacterDefault()
+{
+    std::cout << "Default Character Test" << std::endl;
+
+    Character character;
+
+    std::cout << "Name: " << character.GetName() << std::endl;
+    std::cout << "Health: " << character.GetStats().GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << character.GetStats().GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << character.GetStats().GetMana().GetCurrentValue() << std::endl;
+
+    std::cout << std::endl;
+}
+
+// Overloaded Character Test
+inline void TestCharacterOverloaded()
+{
+    std::cout << "Overloaded Character Test" << std::endl;
+
+    Health health(80.0f, 150.0f, 0.0f);
+    Stamina stamina(60.0f, 120.0f, 5.0f);
+    Mana mana(40.0f, 80.0f, 10.0f);
+
+    CharacterStats stats(health, stamina, mana);
+    Character character("Warrior", stats);
+
+    std::cout << "Name: " << character.GetName() << std::endl;
+    std::cout << "Health: " << character.GetStats().GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << character.GetStats().GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << character.GetStats().GetMana().GetCurrentValue() << std::endl;
+
+    std::cout << std::endl;
+}
+
+// Character Modification Test
+inline void TestCharacterModification()
+{
+    std::cout << "Character Modification Test" << std::endl;
+
+    Character character("Warrior");
+
+    character.SetName("Knight");
+
+    character.GetStats().GetHealth().ModifyResource(-25.0f);
+    character.GetStats().GetStamina().ConsumeResource(30.0f);
+    character.GetStats().GetMana().SetCurrentValue(40.0f);
+    character.GetStats().GetMana().RestoreResource(10.0f);
+
+    std::cout << "Name: " << character.GetName() << std::endl;
+    std::cout << "Health: " << character.GetStats().GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << character.GetStats().GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << character.GetStats().GetMana().GetCurrentValue() << std::endl;
+
+    std::cout << std::endl;
+}
+
+// Const Character Test
+inline void TestCharacterConst()
+{
+    std::cout << "Const Character Test" << std::endl;
+
+    const Character character("Mage");
+
+    std::cout << "Name: " << character.GetName() << std::endl;
+    std::cout << "Health: " << character.GetStats().GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << character.GetStats().GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << character.GetStats().GetMana().GetCurrentValue() << std::endl;
+
+    std::cout << std::endl;
+}
+
+// Character Independence Test
+inline void TestCharacterIndependence()
+{
+    std::cout << "Character Independence Test" << std::endl;
+
+    CharacterStats stats;
+
+    Character warrior("Warrior", stats);
+    Character mage("Mage", stats);
+
+    warrior.GetStats().GetHealth().ModifyResource(-50.0f);
+    warrior.GetStats().GetStamina().ConsumeResource(25.0f);
+    warrior.GetStats().GetMana().ConsumeResource(75.0f);
+
+    std::cout << "Warrior Resources:" << std::endl;
+    std::cout << "Health: " << warrior.GetStats().GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << warrior.GetStats().GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << warrior.GetStats().GetMana().GetCurrentValue() << std::endl;
+
+    std::cout << std::endl;
+    std::cout << "Mage Resources:" << std::endl;
+    std::cout << "Health: " << mage.GetStats().GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << mage.GetStats().GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << mage.GetStats().GetMana().GetCurrentValue() << std::endl;
+
+    std::cout << std::endl;
+    std::cout << "Original Stats Resources:" << std::endl;
+    std::cout << "Health: " << stats.GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Stamina: " << stats.GetStamina().GetCurrentValue() << std::endl;
+    std::cout << "Mana: " << stats.GetMana().GetCurrentValue() << std::endl;
+
+    std::cout << std::endl;
+}
+
+// Character Status Test
+inline void TestCharacterStatus()
+{
+    std::cout << "Character Status Test" << std::endl;
+
+    Character character("Warrior");
+
+    std::cout << "Initial Status:" << std::endl;
+    std::cout << "Health: " << character.GetStats().GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Is Alive: " << character.IsAlive() << std::endl;
+    std::cout << "Is Defeated: " << character.IsDefeated() << std::endl;
+
+    character.GetStats().GetHealth().ModifyResource(-50.0f);
+
+    std::cout << std::endl;
+    std::cout << "After Taking Damage:" << std::endl;
+    std::cout << "Health: " << character.GetStats().GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Is Alive: " << character.IsAlive() << std::endl;
+    std::cout << "Is Defeated: " << character.IsDefeated() << std::endl;
+
+    character.GetStats().GetHealth().ModifyResource(-100.0f);
+
+    std::cout << std::endl;
+    std::cout << "After Being Defeated:" << std::endl;
+    std::cout << "Health: " << character.GetStats().GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Is Alive: " << character.IsAlive() << std::endl;
+    std::cout << "Is Defeated: " << character.IsDefeated() << std::endl;
+
+    character.GetStats().RestoreAllResources();
+
+    std::cout << std::endl;
+    std::cout << "After Resource Restoration:" << std::endl;
+    std::cout << "Health: " << character.GetStats().GetHealth().GetCurrentValue() << std::endl;
+    std::cout << "Is Alive: " << character.IsAlive() << std::endl;
+    std::cout << "Is Defeated: " << character.IsDefeated() << std::endl;
+
+    std::cout << std::endl;
+}
+
 
 // ==================================================
 // Run All Tests
@@ -339,7 +379,7 @@ inline void RunAllTests()
 {
     std::cout << std::boolalpha;
 
-    // CharacterStats Tests
+    // Character Stats Tests
     TestCharacterStatsDefault();
     TestCharacterStatsOverloaded();
     TestCharacterStatsConst();
@@ -348,4 +388,12 @@ inline void RunAllTests()
     TestCharacterStatsModification();
     TestCharacterStatsCopy();
     TestCharacterStatsIndependence();
+
+    // Character Tests
+    TestCharacterDefault();
+    TestCharacterOverloaded();
+    TestCharacterModification();
+    TestCharacterConst();
+    TestCharacterIndependence();
+    TestCharacterStatus();
 }

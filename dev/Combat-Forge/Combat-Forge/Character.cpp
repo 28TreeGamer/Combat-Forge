@@ -1,23 +1,32 @@
 #include "Character.h"
 
 // Default Constructor
-Character::Character()
-    : name("Default Character")
+Character::Character() :
+    name_("Default Character"),
+    stats_()
 {}
 
-// Overloaded Constructor
-Character::Character(const std::string& name_)
-    : name(name_)
+// Overloaded Constructors
+Character::Character(const std::string& name) :
+    name_(name),
+    stats_()
+{}
+
+Character::Character(const std::string& name, const CharacterStats& stats) :
+    name_(name),
+    stats_(stats)
 {}
 
 // Getters
-std::string Character::GetName() const
-{
-    return name;
-}
+const std::string& Character::GetName() const { return name_; }
+CharacterStats& Character::GetStats() { return stats_; }
+
+// Const Getters
+const CharacterStats& Character::GetStats() const { return stats_; }
 
 // Setters
-void Character::SetName(const std::string& name_)
-{
-    name = name_;
-}
+void Character::SetName(const std::string& name) { name_ = name; }
+
+// Character Status
+bool Character::IsAlive() const { return stats_.GetHealth().IsAlive(); }
+bool Character::IsDefeated() const { return stats_.GetHealth().IsDefeated(); }
