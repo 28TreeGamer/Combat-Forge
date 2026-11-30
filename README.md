@@ -44,7 +44,14 @@ Each week I will summarize my milestone activity and progress by writing a stand
 
 ### Week 1
 
-Replace this paragraph with your stand up for this week. Use the prompts above to summarize your most recent milestone activity and work.
+1. Progress Update
+I have decided that my project will be a modular combat and attribute system with an interactive testing sandbox called Combat Forge. The system will manage health, stamina, mana, combat calculations, healing, and regeneration, with stretch goals of adding armor, resistances, and vulnerabilities. I have created my GitHub repository, Project board, and several Issues. I am currently working on the character class and will begin working on the resource classes afterward. My main challenge so far has been figuring out how to structure these systems in C++ while keeping them modular and reusable.
+
+2. Experience Reflection
+I have previous game development and production experience, where I have worked with different version control systems and Kanban task boards. Although this is my first time using GitHub Issues and Project boards, they are similar to other tools I have used. Having created similar systems in Unreal Engine has helped me identify the features I need and organize my Issues. I plan to prioritize the core functionality before adding stretch-goal Issues to help prevent scope creep.
+
+3. Focus Area
+When I joined this program, my main goal was to learn how to translate my existing knowledge of Blueprint visual scripting into C++. Although I have created numerous combat and health systems in Unreal Engine, I still struggle with understanding how classes and systems communicate in C++. I chose this project because it allows me to work with mechanics I already understand while learning a different way to implement them. I plan to improve by comparing my Blueprint workflows to their C++ equivalents and testing each system individually.
 
 ### Week 2
 
