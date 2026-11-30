@@ -1,9 +1,10 @@
 #include <iostream>
-#include "Testing.h"
+#include "TestingSandbox.h"
 
 int main()
 {
-    RunAllTests();
+    TestingSandbox sandbox;
+    sandbox.Run();
 
     return 0;
 }
