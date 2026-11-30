@@ -27,7 +27,7 @@ List the correct Terminal commands to do the actions listed below. Replace **CMD
 - [pwd]: Print the "Working Directory"
 - [Is]: List files and folders
 - [ls -a]: List files and folders, including invisible files
-- [ls -lh]: List all files and folders, in human readable form
+- [ls -lh ]: List all files and folders, in human readable form
 - [cd [folder]]: Change directory
 - [cd /]: Change directory, go to root directory
 - [cd ~]: Change directory and go to user home directory
@@ -39,7 +39,7 @@ List the correct Terminal commands to do the actions listed below. Replace **CMD
 
 **Folder Drop:** Try typing "cd" followed by a space, and then drag a folder into terminal and press return. Test this out and describe your results below.
 
-[ Describe Results Here ]
+[After typing "cd " and dragging a folder into the terminal it automatically added the folder's directory to the terminal.]
 
 ## Topic: Version Control & Git
 
@@ -47,20 +47,22 @@ Version control, also known as revision control, records changes to a file or se
 
 **1. There are three types of version control.**
 
-[ Name & describe the three types of version control here.]
+[ Local: This type of version control copies a file from one directory into another or saves a file with a new version number. ]
+[ Centralized (CVCS): This type of version control has users checking out files to work on from one shared server.]
+[ Distributed (DVCS): This type of version control allows users to make local copies of files and work on them.]
 
 **2. Using Terminal, there are also essential Git commands to know.**
 
 List the correct Git commands to do the actions listed below in Terminal. Replace CMD with the correct command and keep or enhance the brief description.
 
-- [ CMD ]: Clone a repository
-- [ CMD ]: Set-up a global user name
-- [ CMD ]: Set-up a global email address (to match my GitHub account email)
-- [ CMD ]: Shows the current state of your directory and staging area
-- [ CMD ]: Add modified files to the next commit
-- [ CMD ]: Make a commit with a new message
-- [ CMD ]: Show my commit history
-- [ CMD ]: Show Git's help screen
+- [git clone [url]]: Clone a repository
+- [git config --global user.name “[firstname lastname]”]: Set-up a global user name
+- [git config --global user.email “[valid-email]”]: Set-up a global email address (to match my GitHub account email)
+- [git status]: Shows the current state of your directory and staging area
+- [git add [file]]: Add modified files to the next commit
+- [git commit -m “[descriptive message]”]: Make a commit with a new message
+- [git log]: Show my commit history
+- [git help]: Show Git's help screen
 
 **3. Connecting to GitHub using Terminal.**
 HTTPS is the the correct way to connect to GitHub in this course. Describe how you connect to GitHub from Terminal using this protocol. What steps do you take?
