@@ -132,15 +132,65 @@ void TestingSandbox::SelectCharacter()
         return;
     }
 
-    const Character& character = characters_[selection - 1];
+    Character& character = characters_[selection - 1];
 
+    CharacterMenu(character);
+}
+
+void TestingSandbox::CharacterMenu(Character& character)
+{
+    bool isManagingCharacter = true;
+
+    while (isManagingCharacter && isRunning_)
+    {
+        consoleUI_.DisplayCharacterMenu();
+
+        std::cout << "Selected Character: "
+            << character.GetName() << std::endl;
+
+        std::cout << std::endl;
+
+        int selection = 0;
+
+        std::cout << "Enter Selection: ";
+
+        if (!(std::cin >> selection))
+        {
+            std::cout << "Invalid input." << std::endl;
+            isRunning_ = false;
+            return;
+        }
+
+        std::cout << std::endl;
+
+        switch (selection)
+        {
+        case 1:
+            ViewCharacterStats(character);
+            break;
+
+        case 0:
+            isManagingCharacter = false;
+            break;
+
+        default:
+            std::cout << "Invalid Selection." << std::endl;
+            break;
+        }
+
+        std::cout << std::endl;
+    }
+}
+
+void TestingSandbox::ViewCharacterStats(
+    const Character& character) const
+{
     const CharacterStats& stats = character.GetStats();
 
-    std::cout << std::endl;
     std::cout << "========== CHARACTER ==========" << std::endl;
     std::cout << "Name: " << character.GetName() << std::endl;
-
     std::cout << std::endl;
+
     std::cout << "Resources" << std::endl;
 
     std::cout << "Health: "
@@ -156,7 +206,7 @@ void TestingSandbox::SelectCharacter()
         << stats.GetMana().GetMaxValue() << std::endl;
 
     std::cout << std::endl;
-    std::cout << "Attributes" << std::endl;
+    std::cout << "Primary Attributes" << std::endl;
 
     std::cout << "Strength: " << stats.GetStrength() << std::endl;
     std::cout << "Dexterity: " << stats.GetDexterity() << std::endl;

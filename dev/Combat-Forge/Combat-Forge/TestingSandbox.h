@@ -1,4 +1,5 @@
 #pragma once
+
 #include <vector>
 #include "Character.h"
 #include "ConsoleUI.h"
@@ -16,6 +17,8 @@ private:
     void CreateCharacter();
     void ViewAllCharacters() const;
     void SelectCharacter();
+    void CharacterMenu(Character& character);
+    void ViewCharacterStats(const Character& character) const;
 
     // Member Variables
     ConsoleUI consoleUI_;
