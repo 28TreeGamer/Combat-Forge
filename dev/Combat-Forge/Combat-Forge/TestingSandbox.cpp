@@ -1,5 +1,6 @@
 #include "TestingSandbox.h"
 #include "Testing.h"
+#include "Utilities.h"
 #include <iostream>
 #include <string>
 
@@ -15,19 +16,12 @@ void TestingSandbox::Run()
 {
     while (isRunning_)
     {
+        Utilities::ClearConsole();
+
         consoleUI_.DisplayMainMenu();
 
-        int selection = 0;
-
-        std::cout << "Enter Selection: ";
-
-        if (!(std::cin >> selection))
-        {
-            std::cout << "Invalid input. Exiting program." << std::endl;
-            return;
-        }
-
-        std::cout << std::endl;
+        int selection = Utilities::GetIntegerInRange(
+            "Enter Selection: ", 0, 4);
 
         switch (selection)
         {
@@ -36,7 +30,9 @@ void TestingSandbox::Run()
             break;
 
         case 2:
+            Utilities::ClearConsole();
             ViewAllCharacters();
+            Utilities::PauseConsole();
             break;
 
         case 3:
@@ -44,30 +40,30 @@ void TestingSandbox::Run()
             break;
 
         case 4:
+            Utilities::ClearConsole();
             RunAllTests();
+            Utilities::PauseConsole();
             break;
 
         case 0:
             isRunning_ = false;
+            Utilities::ClearConsole();
             std::cout << "Exiting Combat Forge." << std::endl;
             break;
-
-        default:
-            std::cout << "Invalid Selection." << std::endl;
-            break;
         }
-
-        std::cout << std::endl;
     }
 }
 
 // Character Management
 void TestingSandbox::CreateCharacter()
 {
-    std::string name;
+    Utilities::ClearConsole();
 
-    std::cout << "Enter Character Name: ";
-    std::getline(std::cin >> std::ws, name);
+    std::cout << "======== CREATE CHARACTER ========" << std::endl;
+    std::cout << std::endl;
+
+    std::string name = Utilities::GetStringInput(
+        "Enter Character Name: ");
 
     Character character(name);
 
@@ -75,6 +71,8 @@ void TestingSandbox::CreateCharacter()
 
     std::cout << std::endl;
     std::cout << name << " has been created." << std::endl;
+
+    Utilities::PauseConsole();
 }
 
 void TestingSandbox::ViewAllCharacters() const
@@ -95,40 +93,33 @@ void TestingSandbox::ViewAllCharacters() const
     }
 
     std::cout << std::endl;
-    std::cout << "Total Characters: " << characters_.size() << std::endl;
+    std::cout << "Total Characters: "
+        << characters_.size() << std::endl;
 }
 
 void TestingSandbox::SelectCharacter()
 {
+    Utilities::ClearConsole();
+
     if (characters_.empty())
     {
         std::cout << "No characters have been created." << std::endl;
+
+        Utilities::PauseConsole();
         return;
     }
 
     ViewAllCharacters();
 
-    int selection = 0;
-
     std::cout << std::endl;
-    std::cout << "Select Character (0 to Return): ";
 
-    if (!(std::cin >> selection))
-    {
-        std::cout << "Invalid input." << std::endl;
-        isRunning_ = false;
-        return;
-    }
+    int selection = Utilities::GetIntegerInRange(
+        "Select Character (0 to Return): ",
+        0,
+        static_cast<int>(characters_.size()));
 
     if (selection == 0)
     {
-        return;
-    }
-
-    if (selection < 1 ||
-        static_cast<std::size_t>(selection) > characters_.size())
-    {
-        std::cout << "Invalid Character Selection." << std::endl;
         return;
     }
 
@@ -143,6 +134,8 @@ void TestingSandbox::CharacterMenu(Character& character)
 
     while (isManagingCharacter && isRunning_)
     {
+        Utilities::ClearConsole();
+
         consoleUI_.DisplayCharacterMenu();
 
         std::cout << "Selected Character: "
@@ -150,35 +143,21 @@ void TestingSandbox::CharacterMenu(Character& character)
 
         std::cout << std::endl;
 
-        int selection = 0;
-
-        std::cout << "Enter Selection: ";
-
-        if (!(std::cin >> selection))
-        {
-            std::cout << "Invalid input." << std::endl;
-            isRunning_ = false;
-            return;
-        }
-
-        std::cout << std::endl;
+        int selection = Utilities::GetIntegerInRange(
+            "Enter Selection: ", 0, 1);
 
         switch (selection)
         {
         case 1:
+            Utilities::ClearConsole();
             ViewCharacterStats(character);
+            Utilities::PauseConsole();
             break;
 
         case 0:
             isManagingCharacter = false;
             break;
-
-        default:
-            std::cout << "Invalid Selection." << std::endl;
-            break;
         }
-
-        std::cout << std::endl;
     }
 }
 

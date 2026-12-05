@@ -148,6 +148,7 @@
     <ClCompile Include="Resource.cpp" />
     <ClCompile Include="Stamina.cpp" />
     <ClCompile Include="TestingSandbox.cpp" />
+    <ClCompile Include="Utilities.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Character.h" />
@@ -159,6 +160,7 @@
     <ClInclude Include="Stamina.h" />
     <ClInclude Include="Testing.h" />
     <ClInclude Include="TestingSandbox.h" />
+    <ClInclude Include="Utilities.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
