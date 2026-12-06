@@ -1,0 +1,115 @@
+#include "CharacterTemplate.h"
+#include <random>
+
+// Template Management
+void CharacterTemplate::ApplyTemplate(
+    Character& character, CharacterClass characterClass)
+{
+    character.SetCharacterClass(characterClass);
+
+    switch (characterClass)
+    {
+    case CharacterClass::Warrior:
+        ApplyWarriorTemplate(character);
+        break;
+
+    case CharacterClass::Ranger:
+        ApplyRangerTemplate(character);
+        break;
+
+    case CharacterClass::Mage:
+        ApplyMageTemplate(character);
+        break;
+
+    case CharacterClass::Custom:
+    case CharacterClass::None:
+        break;
+    }
+}
+
+// Class Templates
+void CharacterTemplate::ApplyWarriorTemplate(Character& character)
+{
+    CharacterStats& stats = character.GetStats();
+
+    // Resources
+    stats.GetHealth() = Health(150.0f, 150.0f, 0.0f);
+    stats.GetStamina() = Stamina(150.0f, 150.0f, 10.0f);
+    stats.GetMana() = Mana(50.0f, 50.0f, 2.0f);
+
+    // Attributes
+    stats.SetStrength(20.0f);
+    stats.SetDexterity(10.0f);
+    stats.SetIntelligence(5.0f);
+    stats.SetVitality(15.0f);
+    stats.SetEndurance(15.0f);
+    stats.SetWisdom(5.0f);
+}
+
+void CharacterTemplate::ApplyRangerTemplate(Character& character)
+{
+    CharacterStats& stats = character.GetStats();
+
+    // Resources
+    stats.GetHealth() = Health(100.0f, 100.0f, 0.0f);
+    stats.GetStamina() = Stamina(150.0f, 150.0f, 15.0f);
+    stats.GetMana() = Mana(75.0f, 75.0f, 5.0f);
+
+    // Attributes
+    stats.SetStrength(10.0f);
+    stats.SetDexterity(20.0f);
+    stats.SetIntelligence(5.0f);
+    stats.SetVitality(10.0f);
+    stats.SetEndurance(15.0f);
+    stats.SetWisdom(10.0f);
+}
+
+void CharacterTemplate::ApplyMageTemplate(Character& character)
+{
+    CharacterStats& stats = character.GetStats();
+
+    // Resources
+    stats.GetHealth() = Health(75.0f, 75.0f, 0.0f);
+    stats.GetStamina() = Stamina(75.0f, 75.0f, 5.0f);
+    stats.GetMana() = Mana(200.0f, 200.0f, 15.0f);
+
+    // Attributes
+    stats.SetStrength(5.0f);
+    stats.SetDexterity(5.0f);
+    stats.SetIntelligence(20.0f);
+    stats.SetVitality(5.0f);
+    stats.SetEndurance(5.0f);
+    stats.SetWisdom(20.0f);
+}
+
+// Random Character Generation
+CharacterClass CharacterTemplate::GetRandomClass()
+{
+    static std::random_device randomDevice;
+    static std::mt19937 generator(randomDevice());
+
+    std::uniform_int_distribution<int> distribution(0, 2);
+
+    switch (distribution(generator))
+    {
+    case 0:
+        return CharacterClass::Warrior;
+
+    case 1:
+        return CharacterClass::Ranger;
+
+    default:
+        return CharacterClass::Mage;
+    }
+}
+
+Character CharacterTemplate::GenerateRandomOpponent()
+{
+    Character opponent("Random Opponent");
+
+    CharacterClass characterClass = GetRandomClass();
+
+    ApplyTemplate(opponent, characterClass);
+
+    return opponent;
+}
