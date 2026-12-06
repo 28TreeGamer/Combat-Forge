@@ -8,11 +8,23 @@
 // Main Menu
 void ConsoleUI::DisplayMainMenu() const
 {
-    std::cout << "==================================" << std::endl;
-    std::cout << "           COMBAT FORGE" << std::endl;
-    std::cout << "==================================" << std::endl;
+    // Main Menu Header
+    std::cout << "========================================================" << std::endl;
+    std::cout << "       /\\" << std::endl;
+    std::cout << "       ||                                 /\\" << std::endl;
+    std::cout << "       ||                                /  \\" << std::endl;
+    std::cout << "       ||                               /    \\" << std::endl;
+    std::cout << "       ||    C O M B A T  F O R G E    /  *   \\" << std::endl;
+    std::cout << "       ||         By Chase Green      /    )   \\" << std::endl;
+    std::cout << "    ___||___                         / *        \\" << std::endl;
+    std::cout << "    \\______/                        /====[ ]=====\\" << std::endl;
+    std::cout << "       ||                       ___/______________\\___" << std::endl;
+    std::cout << "       ||                      (______________________)" << std::endl;
+    std::cout << "       ()" << std::endl;
+    std::cout << "========================================================" << std::endl;
     std::cout << std::endl;
 
+    // Main Menu Options
     std::cout << "1. Create Character" << std::endl;
     std::cout << "2. View All Characters" << std::endl;
     std::cout << "3. Select Character" << std::endl;
@@ -20,9 +32,8 @@ void ConsoleUI::DisplayMainMenu() const
     std::cout << "5. Combat Simulation" << std::endl;
     std::cout << "6. Run System Tests" << std::endl;
     std::cout << "0. Exit" << std::endl;
-
     std::cout << std::endl;
-    std::cout << "==================================" << std::endl;
+    std::cout << "========================================================" << std::endl;
 }
 
 // Character Menus
