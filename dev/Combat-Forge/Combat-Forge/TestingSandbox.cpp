@@ -1125,13 +1125,11 @@ void TestingSandbox::RunCombatSimulation(
         switch (action)
         {
         case CombatAction::PhysicalAttack:
-            lastCombatAction = PerformPhysicalAttack(
-                currentCharacter, targetCharacter);
+            lastCombatAction = PerformPhysicalAttack(currentCharacter, targetCharacter);
             break;
 
         case CombatAction::MagicalAttack:
-            lastCombatAction = PerformMagicalAttack(
-                currentCharacter, targetCharacter);
+            lastCombatAction = PerformMagicalAttack(currentCharacter, targetCharacter);
             break;
 
         case CombatAction::Heal:

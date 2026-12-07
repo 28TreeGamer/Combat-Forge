@@ -8,18 +8,13 @@ CombatAction CombatAI::SelectAction(const Character& character)
     {
         return CombatAction::PassTurn;
     }
-
     const Health& health = character.GetStats().GetHealth();
-
-    float healthPercentage = health.GetCurrentValue()
-        / health.GetMaxValue();
-
+    float healthPercentage = health.GetCurrentValue() / health.GetMaxValue();
     int physicalWeight = 0;
     int magicalWeight = 0;
     int healingWeight = 0;
 
-    GetActionWeights(
-        character.GetCharacterClass(),
+    GetActionWeights(character.GetCharacterClass(),
         physicalWeight,
         magicalWeight,
         healingWeight);
