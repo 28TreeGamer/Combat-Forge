@@ -156,7 +156,7 @@ How will you make your program easier to use this week?
 ## ⚠️ Potential Challenges  
   
 **What do you think will be the hardest part this week?**   
-→   
+→   I believe the hardest part will be implementing the combat simulation and ensuring that all the individual systems work together correctly. Managing combat turns, applying damage and healing, determining when combat should end, and implementing AI-controlled opponents will require careful planning and testing. I also anticipate challenges with balancing AI action probabilities and ensuring that changes made to characters during combat are retained afterward.
   
 **What is your plan if you get stuck?**   
 →   I plan to break larger problems into smaller tasks and test each part individually before integrating it into the rest of the program. I will use the bugger and create additional test functions to identify where problems are occurring.
@@ -177,29 +177,29 @@ How will you make your program easier to use this week?
   
 List the tasks you plan to create as GitHub Issues:  
   
-- [x]   Implement Character Creation
-- [x]   Implement Character List
-- [x]   Implement Character Selection
-- [x]   Implement Character Editing
-- [x]   Implement Character Removal
-- [x]   Implement Character Stat Display
-- [x]   Implement Selected Character Menu
-- [x]   Implement Input Validation
-- [x]   Create Utilities Class
-- [x]   Implement Interactive Resource Management
-- [x]   Implement Character Class Assignment
-- [x]   Implement Character Class Templates
-- [x]   Create CombatSystem Class
-- [x]   Implement Damage Calculations
-- [x]   Implement Healing Calculations
-- [x]   Implement Combat Simulation Menu
-- [x]   Implement Combat Participant Selection
-- [x]   Implement Combat Status Display
-- [x]   Implement Turn-Based Combat Simulation
-- [x]   Implement Combat Outcome Handling
-- [x]   Implement Random Opponent Generation
-- [x]   Create CombatAI Class
-- [x]   Implement Automated Opponent Behavior
+- [ ]   Implement Character Creation
+- [ ]   Implement Character List
+- [ ]   Implement Character Selection
+- [ ]   Implement Character Editing
+- [ ]   Implement Character Removal
+- [ ]   Implement Character Stat Display
+- [ ]   Implement Selected Character Menu
+- [ ]   Implement Input Validation
+- [ ]   Create Utilities Class
+- [ ]   Implement Interactive Resource Management
+- [ ]   Implement Character Class Assignment
+- [ ]   Implement Character Class Templates
+- [ ]   Create CombatSystem Class
+- [ ]   Implement Damage Calculations
+- [ ]   Implement Healing Calculations
+- [ ]   Implement Combat Simulation Menu
+- [ ]   Implement Combat Participant Selection
+- [ ]   Implement Combat Status Display
+- [ ]   Implement Turn-Based Combat Simulation
+- [ ]   Implement Combat Outcome Handling
+- [ ]   Implement Random Opponent Generation
+- [ ]   Create CombatAI Class
+- [ ]   Implement Automated Opponent Behavior
   
 ---
   

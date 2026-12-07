@@ -31,23 +31,49 @@ I have previous game development and production experience, where I have worked 
 3. Focus Area
 When I joined this program, my main goal was to learn how to translate my existing knowledge of Blueprint visual scripting into C++. Although I have created numerous combat and health systems in Unreal Engine, I still struggle with understanding how classes and systems communicate in C++. I chose this project because it allows me to work with mechanics I already understand while learning a different way to implement them. I plan to improve by comparing my Blueprint workflows to their C++ equivalents and testing each system individually.
 
-Overview
+4. Overview
 This past week, I focused on building the core systems for my project. I created a base Resource class and separate Health, Stamina, and Mana classes that inherit from it. I also implemented the CharacterStats class to manage resources and attributes and integrated it into the Character class. Throughout development, I created and ran tests to verify that each system was functioning as intended.
-
+<br>
 Challenges
 The biggest challenge this week was figuring out how I wanted to structure my classes and have them communicate with each other. At first, I struggled to figure it out, attempted a few different approaches, and was flooded with errors. I ended up taking a break, loading up Unreal Engine, and rebuilding what I had already completed and what I was planning for this milestone.
 
+## Week 2 Standup
+1. Overview
 In Unreal, I created structures, actor components, and interfaces. I then started thinking about how I could implement similar functionality and communication in C++. This helped me figure out how to structure my project. The Character class represents the base character I used in Unreal, allowing me to create multiple characters. The CharacterStats class serves a similar purpose to the actor component, while the interfaces helped me visualize how to organize the shared functions within the Resource class. I then separated the resources further into individual classes. Once I figured this out, I made significant progress on my project.
 
-Accomplishments
+2. Accomplishments
 I accomplished a lot in my project this week. I created the base Character class, which allows me to create multiple characters, each with their own independent stats and resources. Each character's attributes and resources, such as health, mana, and stamina, are managed through their CharacterStats class. All three resource classes inherit from the base Resource class, making it easier to make changes across multiple resources while sharing common functionality such as adding and subtracting resources, regeneration, restoration, and modifying maximum values. I also added primary attributes to the CharacterStats class that will later influence resource regeneration, maximum values, damage, and healing calculations. Throughout development, I tested the implemented functionality with different values and scenarios to verify the systems worked as intended.
 
-Next Steps
+3. Next Steps
 My next step is to create the main menu and interactive testing sandbox so users can create, store, and select characters. I want users to be able to interact with each character's stats and resources by adding or subtracting resource values, modifying maximum values, and adjusting regeneration rates. Once this functionality is working, I plan to begin implementing combat and healing calculations.
 
 ### Week 2
 
-My next stand up will go here...
+1. Progress Update
+I developed a Console UI and a Testing Sandbox class, implemented the main menu and program loop, and integrated existing system tests into the menu. I also implemented character creation, storage, viewing, and selection within the main menu. Currently, I am focusing on connecting existing systems to the character testing sandbox. My next steps include implementing character and resource modification, improving input validation, and beginning work on basic damage and healing calculations. I have not encountered any major bugs so far this week.
+
+2. Project Progress
+My program currently features a functional main menu that enables users to create characters, view all existing characters, select individual characters, and run system tests. When a character is created, it is initialized with default stats and resources and stored in a vector. Users can then select a character from a numbered list to view health, stamina, mana, and attributes. I also integrated the testing system into the main menu, allowing me to continue testing previously implemented functionality as I develop new features.
+
+3. Usability Improvements
+Currently, my program can identify invalid menu selection numbers and notify users when no characters have been created. However, entering invalid input, such as words or numbers with letters, can cause issues. I plan to update these functions so they accept only valid options and give the user feedback on what they did wrong and how to do it correctly. I also plan to create a separate menu for interacting with selected characters, allowing users to access and modify their stats and resources without repeatedly selecting the same character.
+
+4. Level Up Goal
+Since some of my planned work involves input validation, this will be my primary area of improvement this week. Implementing input validation throughout my project will let me practice and improve my understanding. I also plan to test different types of valid and invalid inputs to identify potential issues and improve how my program handles unexpected user input.
+
+## Week 2 Standup
+
+1. Overview
+This week, I focused on connecting the systems developed during Milestone 1 and expanding the functionality of Combat Forge. I implemented interactive character management, predefined character class templates, resource and attribute modification, turn-based combat simulations, and AI-controlled opponents. I also improved menu navigation, implemented reusable input validation, and expanded system testing.
+
+2. Challenges
+One of the more challenging parts this week was connecting the different systems to create a functional combat simulation. This involved managing character references, alternating combat turns, applying damage and healing, and determining combat outcomes. I addressed these challenges by breaking the functionality into smaller tasks and testing each system before integrating it into the program.
+
+3. Accomplishments
+My primary Level Up Goal this week was improving my understanding of input validation. I implemented reusable input validation functions using try/catch exception handling and tested different types of valid and invalid inputs. I also expanded my system testing from 21 to 33 test functions and completed 13 additional manual integration checks. All reviewed tests produced the expected results.
+
+ 4. Next Steps
+For Week 3, I plan to focus on expanding the combat system by implementing resource consumption during combat, resource progress bars, and more advanced attribute-based combat calculations. I also plan to improve combat result reporting, begin balancing character classes and combat mechanics, and improve the organization of my existing code.
 
 ### Week 3
 
