@@ -1,32 +1,70 @@
 #include "Character.h"
 
-// Default Constructor
+// Constructors
 Character::Character() :
     name_("Default Character"),
-    stats_()
+    stats_(),
+    characterClass_(CharacterClass::None)
 {}
 
-// Overloaded Constructors
 Character::Character(const std::string& name) :
     name_(name),
-    stats_()
+    stats_(),
+    characterClass_(CharacterClass::None)
 {}
 
 Character::Character(const std::string& name, const CharacterStats& stats) :
     name_(name),
-    stats_(stats)
+    stats_(stats),
+    characterClass_(CharacterClass::None)
+{}
+
+Character::Character(const std::string& name, CharacterClass characterClass) :
+    name_(name),
+    stats_(),
+    characterClass_(characterClass)
 {}
 
 // Getters
 const std::string& Character::GetName() const { return name_; }
+
 CharacterStats& Character::GetStats() { return stats_; }
 
-// Const Getters
 const CharacterStats& Character::GetStats() const { return stats_; }
+
+CharacterClass Character::GetCharacterClass() const { return characterClass_; }
+
+std::string Character::GetClassName() const
+{
+    switch (characterClass_)
+    {
+    case CharacterClass::Custom:
+        return "Custom";
+
+    case CharacterClass::Warrior:
+        return "Warrior";
+
+    case CharacterClass::Ranger:
+        return "Ranger";
+
+    case CharacterClass::Mage:
+        return "Mage";
+
+    case CharacterClass::None:
+    default:
+        return "None";
+    }
+}
 
 // Setters
 void Character::SetName(const std::string& name) { name_ = name; }
 
+void Character::SetCharacterClass(CharacterClass characterClass)
+{
+    characterClass_ = characterClass;
+}
+
 // Character Status
 bool Character::IsAlive() const { return stats_.GetHealth().IsAlive(); }
+
 bool Character::IsDefeated() const { return stats_.GetHealth().IsDefeated(); }

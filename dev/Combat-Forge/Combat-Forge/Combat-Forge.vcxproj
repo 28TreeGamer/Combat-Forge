@@ -141,6 +141,9 @@
   <ItemGroup>
     <ClCompile Include="Character.cpp" />
     <ClCompile Include="CharacterStats.cpp" />
+    <ClCompile Include="CharacterTemplate.cpp" />
+    <ClCompile Include="CombatAI.cpp" />
+    <ClCompile Include="CombatSystem.cpp" />
     <ClCompile Include="ConsoleUI.cpp" />
     <ClCompile Include="Health.cpp" />
     <ClCompile Include="main.cpp" />
@@ -148,10 +151,16 @@
     <ClCompile Include="Resource.cpp" />
     <ClCompile Include="Stamina.cpp" />
     <ClCompile Include="TestingSandbox.cpp" />
+    <ClCompile Include="Utilities.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Character.h" />
+    <ClInclude Include="CharacterClass.h" />
     <ClInclude Include="CharacterStats.h" />
+    <ClInclude Include="CharacterTemplate.h" />
+    <ClInclude Include="CombatAction.h" />
+    <ClInclude Include="CombatAI.h" />
+    <ClInclude Include="CombatSystem.h" />
     <ClInclude Include="ConsoleUI.h" />
     <ClInclude Include="Health.h" />
     <ClInclude Include="Mana.h" />
@@ -159,6 +168,7 @@
     <ClInclude Include="Stamina.h" />
     <ClInclude Include="Testing.h" />
     <ClInclude Include="TestingSandbox.h" />
+    <ClInclude Include="Utilities.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
