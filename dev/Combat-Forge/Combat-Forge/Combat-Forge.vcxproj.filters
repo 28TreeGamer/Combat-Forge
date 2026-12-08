@@ -13,93 +13,126 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Character">
+      <UniqueIdentifier>{9f1184d8-9597-456a-b159-447fbd42284f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Character\Character Header Files">
+      <UniqueIdentifier>{bd0ae445-b1d5-43d1-9a04-595de6a48292}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Character\Character Source Files">
+      <UniqueIdentifier>{7e14b33a-a7b6-4210-aadd-6610dd67d265}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Combat">
+      <UniqueIdentifier>{4c36a57a-a17a-44b1-907f-38f7f9833f9d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utilities">
+      <UniqueIdentifier>{ef7504e5-0e1f-4a37-b1da-a7dffa490e95}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="User Interface">
+      <UniqueIdentifier>{d458f0bb-1e9b-473d-9ff0-a384b787c7bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Stat Resources">
+      <UniqueIdentifier>{23472203-2ce1-436f-9a0a-4b87e954d437}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="CharacterTemplate.cpp">
+      <Filter>Character\Character Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Character.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Character\Character Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Resource.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="CharacterEditor.cpp">
+      <Filter>Character\Character Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Health.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Stamina.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Mana.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="CharacterManager.cpp">
+      <Filter>Character\Character Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CharacterStats.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Character\Character Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ConsoleUI.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Stamina.cpp">
+      <Filter>Stat Resources</Filter>
     </ClCompile>
-    <ClCompile Include="TestingSandbox.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Resource.cpp">
+      <Filter>Stat Resources</Filter>
     </ClCompile>
-    <ClCompile Include="Utilities.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Health.cpp">
+      <Filter>Stat Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="Mana.cpp">
+      <Filter>Stat Resources</Filter>
     </ClCompile>
     <ClCompile Include="CombatSystem.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Combat</Filter>
     </ClCompile>
-    <ClCompile Include="CharacterTemplate.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="CombatManager.cpp">
+      <Filter>Combat</Filter>
     </ClCompile>
     <ClCompile Include="CombatAI.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Combat</Filter>
+    </ClCompile>
+    <ClCompile Include="Utilities.cpp">
+      <Filter>Utilities</Filter>
+    </ClCompile>
+    <ClCompile Include="ConsoleUI.cpp">
+      <Filter>User Interface</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Character.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Resource.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Health.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Stamina.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Mana.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CharacterStats.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Testing.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ConsoleUI.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TestingSandbox.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Utilities.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CombatSystem.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Character.h">
+      <Filter>Character\Character Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CharacterClass.h">
-      <Filter>Header Files</Filter>
+      <Filter>Character\Character Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterEditor.h">
+      <Filter>Character\Character Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterManager.h">
+      <Filter>Character\Character Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterStats.h">
+      <Filter>Character\Character Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CharacterTemplate.h">
-      <Filter>Header Files</Filter>
+      <Filter>Character\Character Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Stamina.h">
+      <Filter>Stat Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="Mana.h">
+      <Filter>Stat Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="Health.h">
+      <Filter>Stat Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>Stat Resources</Filter>
     </ClInclude>
     <ClInclude Include="CombatAction.h">
-      <Filter>Header Files</Filter>
+      <Filter>Combat</Filter>
     </ClInclude>
     <ClInclude Include="CombatAI.h">
-      <Filter>Header Files</Filter>
+      <Filter>Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="CombatManager.h">
+      <Filter>Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="CombatSystem.h">
+      <Filter>Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Utilities.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="ConsoleUI.h">
+      <Filter>User Interface</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
