@@ -27,7 +27,7 @@ private:
     // Combat Management
     void StartCharacterCombat(bool isSecondCharacterAI = false);
     void StartRandomCombat();
-    int SelectCombatParticipant(int excludedIndex = -1) const;
+    Character* SelectCombatParticipant(const Character* excludedCharacter = nullptr) const;
 
     // Combat Simulation
     void RunCombatSimulation(Character& firstCharacter, Character& secondCharacter, bool isSecondCharacterAI = false);

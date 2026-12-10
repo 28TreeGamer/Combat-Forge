@@ -9,14 +9,14 @@
 #include <string>
 #include <vector>
 
-// Defines the functions declared in CharacterManager.h.
-// The CharacterManager class is responsible for creating, storing, viewing, selecting, and removing characters.
-// All characters created by the user are stored in a vector owned by this class.
-// The class uses CharacterTemplate Class to assign character classes and their predefined starting statistics.
-// When a character needs to be edited, the class passes that character by reference to CharacterEditor Class.
-// The class uses ConsoleUI Class to display menus and character information and Utilities Class to receive and validate user input.
-// The class also provides other classes with access to stored characters when needed.
-// Its main purpose is to keep character storage and management in one place without requiring other classes to maintain their own character collections.
+// Defines the functions declared in CombatManager.h.
+// The CombatManager class is responsible for managing combat simulations within the application. 
+// This includes selecting combat participants, starting combat, managing character turns and rounds, executing combat actions, and displaying combat outcomes.
+// The class accesses stored characters through CharacterManager Classes and uses CharacterTemplate Classes to generate temporary opponents.
+// The class uses CombatSystem Classes to calculate and apply damage and healing. It also uses CombatAI Classes to determine which combat actions automated opponents perform.
+// The class uses ConsoleUI Classes to display menus and combat status, and Utilities to receive and validate user input.
+// This class does not maintain its own collection of stored characters or perform its own damage and healing calculations.
+// Its main purpose is to connect the systems needed for combat and manage the flow of combat simulations separately from application and character management.
 
 //================================ CONSTRUCTOR =================================
 
@@ -50,15 +50,12 @@ void CombatManager::CombatSimulationMenu()
         case 1:
             StartCharacterCombat(false);
             break;
-
         case 2:
             StartCharacterCombat(true);
             break;
-
         case 3:
             StartRandomCombat();
             break;
-
         case 0:
             isSelectingSimulation = false;
             break;
@@ -70,7 +67,7 @@ void CombatManager::CombatSimulationMenu()
 void CombatManager::StartCharacterCombat(bool isSecondCharacterAI)
 {
     // Retrieve Stored Characters
-    std::vector<Character>& characters = characterManager_.GetCharacters();
+    const std::vector<Character>& characters = characterManager_.GetCharacters();
 
     Utilities::ClearConsole();
 
@@ -83,34 +80,30 @@ void CombatManager::StartCharacterCombat(bool isSecondCharacterAI)
     }
 
     // Select First Character
-    int firstIndex = SelectCombatParticipant();
+    Character* firstCharacter = SelectCombatParticipant();
 
-    if (firstIndex == -1)
+    if (firstCharacter == nullptr)
     {
         return;
     }
 
     // Select Second Character
-    int secondIndex = SelectCombatParticipant(firstIndex);
+    Character* secondCharacter = SelectCombatParticipant(firstCharacter);
 
-    if (secondIndex == -1)
+    if (secondCharacter == nullptr)
     {
         return;
     }
 
-    // Retrieve Combat Participants
-    Character& firstCharacter = characters[firstIndex];
-    Character& secondCharacter = characters[secondIndex];
-
     // Start Combat
-    RunCombatSimulation(firstCharacter, secondCharacter, isSecondCharacterAI);
+    RunCombatSimulation(*firstCharacter, *secondCharacter, isSecondCharacterAI);
 }
 
 // Starts combat between a stored character and a randomly generated opponent.
 void CombatManager::StartRandomCombat()
 {
     // Retrieve Stored Characters
-    std::vector<Character>& characters = characterManager_.GetCharacters();
+    const std::vector<Character>& characters = characterManager_.GetCharacters();
 
     Utilities::ClearConsole();
 
@@ -123,24 +116,22 @@ void CombatManager::StartRandomCombat()
     }
 
     // Select Player Character
-    int selection = SelectCombatParticipant();
+    Character* selectedCharacter = SelectCombatParticipant();
 
-    if (selection == -1)
+    if (selectedCharacter == nullptr)
     {
         return;
     }
-
-    Character& selectedCharacter = characters[selection];
 
     // Generate Temporary Opponent
     Character opponent = CharacterTemplate::GenerateRandomOpponent();
 
     // Start Combat
-    RunCombatSimulation(selectedCharacter, opponent, true);
+    RunCombatSimulation(*selectedCharacter, opponent, true);
 }
 
 // Allows the user to select a valid character to participate in combat.
-int CombatManager::SelectCombatParticipant(int excludedIndex) const
+Character* CombatManager::SelectCombatParticipant(const Character* excludedCharacter) const
 {
     // Retrieve Stored Characters
     const std::vector<Character>& characters = characterManager_.GetCharacters();
@@ -158,13 +149,22 @@ int CombatManager::SelectCombatParticipant(int excludedIndex) const
         // Cancel Character Selection
         if (selection == 0)
         {
-            return -1;
+            return nullptr;
         }
 
-        int index = selection - 1;
+        // Retrieve Selected Character
+        Character* character = characterManager_.GetCharacter(selection - 1);
+
+        // Validate Character Pointer
+        if (character == nullptr)
+        {
+            std::cout << "Invalid character selection.\n";
+            Utilities::PauseConsole();
+            continue;
+        }
 
         // Prevent Duplicate Participants
-        if (index == excludedIndex)
+        if (character == excludedCharacter)
         {
             std::cout << "This character has already been selected.\n";
             Utilities::PauseConsole();
@@ -172,14 +172,14 @@ int CombatManager::SelectCombatParticipant(int excludedIndex) const
         }
 
         // Prevent Defeated Participants
-        if (characters[index].IsDefeated())
+        if (character->IsDefeated())
         {
-            std::cout << characters[index].GetName() << " is defeated and cannot participate in combat.\n";
+            std::cout << character->GetName() << " is defeated and cannot participate in combat.\n";
             Utilities::PauseConsole();
             continue;
         }
 
-        return index;
+        return character;
     }
 }
 

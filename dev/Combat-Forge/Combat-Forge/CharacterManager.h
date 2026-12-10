@@ -29,6 +29,8 @@ public:
     // Getters
     std::vector<Character>& GetCharacters() { return characters_; }
     const std::vector<Character>& GetCharacters() const { return characters_; }
+    Character* GetCharacter(int index);
+    const Character* GetCharacter(int index) const;
 
 private:
     // Character Management

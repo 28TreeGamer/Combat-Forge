@@ -128,10 +128,18 @@ void CharacterManager::SelectCharacter()
     }
 
     // Retrieve Selected Character
-    Character& character = characters_[selection - 1];
+    Character* character = GetCharacter(selection - 1);
+
+    // Validate Character Pointer
+    if (character == nullptr)
+    {
+        std::cout << "Invalid character selection.\n";
+        Utilities::PauseConsole();
+        return;
+    }
 
     // Open Character Menu
-    CharacterMenu(character);
+    CharacterMenu(*character);
 }
 
 // Removes a selected character after receiving user confirmation.
@@ -221,5 +229,33 @@ void CharacterManager::CharacterMenu(Character& character)
             break;
         }
     }
+}
+
+//==============================================================================
+//============================ CHARACTER RETRIEVAL =============================
+//==============================================================================
+
+// Returns a pointer to the selected character if the index is valid.
+Character* CharacterManager::GetCharacter(int index)
+{
+    // Validate Character Index
+    if (index < 0 || index >= static_cast<int>(characters_.size()))
+    {
+        return nullptr;
+    }
+    // Retrieve Character Address
+    return &characters_[index];
+}
+
+// Returns a read-only pointer to the selected character if the index is valid.
+const Character* CharacterManager::GetCharacter(int index) const
+{
+    // Validate Character Index
+    if (index < 0 || index >= static_cast<int>(characters_.size()))
+    {
+        return nullptr;
+    }
+    // Retrieve Character Address
+    return &characters_[index];
 }
 
