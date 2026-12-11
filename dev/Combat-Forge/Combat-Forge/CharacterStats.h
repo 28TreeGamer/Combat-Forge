@@ -1,17 +1,19 @@
 #pragma once
+
 #include "Health.h"
 #include "Stamina.h"
 #include "Mana.h"
 
+// Manages a character's resources and attributes.
+// Uses the Health, Stamina, and Mana classes to manage individual resources.
+// Provides functions to update attributes, regenerate resources, and restore resources.
+
 class CharacterStats
 {
 public:
-    // Default Constructor
+    // Constructors
     CharacterStats();
-
-    // Overloaded Constructor
     CharacterStats(const Health& health, const Stamina& stamina, const Mana& mana);
-
     CharacterStats(const Health& health, const Stamina& stamina, const Mana& mana, float strength, float dexterity, float intelligence, float vitality, float endurance, float wisdom);
 
     // Resource Getters
@@ -32,7 +34,7 @@ public:
     float GetEndurance() const;
     float GetWisdom() const;
 
-    // Primary Attribute Setters
+    // Attribute Setters
     void SetStrength(float strength);
     void SetDexterity(float dexterity);
     void SetIntelligence(float intelligence);
@@ -40,10 +42,8 @@ public:
     void SetEndurance(float endurance);
     void SetWisdom(float wisdom);
 
-    // Resource Regeneration
+    // Resource Management
     void RegenerateResources();
-
-    // Resource Restoration
     void RestoreAllResources();
 
 private:

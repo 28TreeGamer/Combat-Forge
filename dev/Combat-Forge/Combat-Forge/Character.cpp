@@ -1,5 +1,9 @@
 #include "Character.h"
 
+// Represents an individual character within the program.
+// Stores the character's name, class, and stats.
+// Uses CharacterStats to manage resources and attributes.
+
 // Constructors
 Character::Character() :
     name_("Default Character"),
@@ -34,7 +38,7 @@ const CharacterStats& Character::GetStats() const { return stats_; }
 
 CharacterClass Character::GetCharacterClass() const { return characterClass_; }
 
-std::string Character::GetClassName() const
+std::string Character::GetCharacterClassName() const
 {
     switch (characterClass_)
     {

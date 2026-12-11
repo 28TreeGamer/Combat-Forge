@@ -1,6 +1,10 @@
 #include "CharacterTemplate.h"
 #include <random>
 
+// Provides predefined stats for different character classes.
+// Assigns resources and attributes based on the selected character class.
+// Uses these templates to create random opponents for combat.
+
 // Template Management
 void CharacterTemplate::ApplyTemplate(
     Character& character, CharacterClass characterClass)

@@ -5,14 +5,9 @@
 #include "ConsoleUI.h"
 #include "CharacterEditor.h"
 
-// Declares the CharacterManager class, its functions, and fields.
-// The CharacterManager class is responsible for creating, storing, viewing, selecting, and removing characters.
-// All characters created by the user are stored in a vector owned by this class.
-// The class uses CharacterTemplate Class to assign character classes and their predefined starting statistics.
-// When a character needs to be edited, the class passes that character by reference to CharacterEditor Class.
-// The class uses ConsoleUI Class to display menus and character information and Utilities Class to receive and validate user input.
-// The class also provides other classes with access to stored characters when needed.
-// Its main purpose is to keep character storage and management in one place without requiring other classes to maintain their own character collections.
+// Manages character creation, storage, selection, and removal.
+// Stores characters in a vector to maintain the character list.
+// Works with ConsoleUI and CharacterEditor to display and edit characters.
 
 class CharacterManager
 {

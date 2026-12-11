@@ -1,16 +1,17 @@
-#include <iostream>
 #include <exception>
-#include "ConsoleUI.h"
+#include <string>
 #include "CharacterEditor.h"
 #include "CharacterManager.h"
 #include "CombatManager.h"
+#include "ConsoleColor.h"
+#include "ConsoleUI.h"
+#include "MassSimulation.h"
 #include "Utilities.h"
-#include "Testing.h"
 
 // Serves as the entry point for the Combat Forge application.
 // The main function is responsible for controlling the application, managing the main menu, and determining when the application starts and exits.
-// The function creates and maintains instances of ConsoleUI Class, CharacterEditor Class, CharacterManager Class, and CombatManager Class.
-// Character creation, storage, editing, removal, and combat simulations are handled by these supporting classes rather than directly within main.
+// The function creates and maintains instances of ConsoleUI Class, CharacterEditor Class, CharacterManager Class, CombatManager Class, and MassSimulation Class.
+// The function uses Utilities Class to receive and validate user input and ConsoleColor namespace to visually distinguish application messages.
 // Exception handling is used to catch unexpected errors and safely terminate the application.
 // Its main purpose is to connect the different systems within the application and control how the user moves between them.
 
@@ -23,6 +24,7 @@ int main()
         CharacterEditor characterEditor(consoleUI);
         CharacterManager characterManager(consoleUI, characterEditor);
         CombatManager combatManager(consoleUI, characterManager);
+        MassSimulation massSimulation;
 
         // Initialize Application State
         bool isRunning = true;
@@ -58,20 +60,20 @@ int main()
                 break;
             case 6:
                 Utilities::ClearConsole();
-                RunAllTests();
+                massSimulation.RunSimulation();
                 Utilities::PauseConsole();
                 break;
             case 0:
                 isRunning = false;
                 Utilities::ClearConsole();
-                std::cout << "Exiting Combat Forge...\n";
+                ConsoleColor::Print("Exiting Combat Forge...\n", ConsoleColor::Color::Gray);
                 break;
             }
         }
     }
     catch (const std::exception& exception)
     {
-        std::cout << "Application Error: " << exception.what() << "\n";
+        ConsoleColor::Print(std::string("Application Error: ") + exception.what() + "\n", ConsoleColor::Color::Red);
         return 1;
     }
 

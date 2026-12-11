@@ -4,6 +4,10 @@
 #include "CharacterStats.h"
 #include "CharacterClass.h"
 
+// Represents an individual character within the program.
+// Stores the character's name, class, and stats.
+// Uses CharacterStats to manage resources and attributes.
+
 class Character
 {
 public:
@@ -18,7 +22,7 @@ public:
     CharacterStats& GetStats();
     const CharacterStats& GetStats() const;
     CharacterClass GetCharacterClass() const;
-    std::string GetClassName() const;
+    std::string GetCharacterClassName() const;
 
     // Setters
     void SetName(const std::string& name);

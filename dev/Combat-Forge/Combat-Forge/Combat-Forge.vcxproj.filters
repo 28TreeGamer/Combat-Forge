@@ -81,11 +81,11 @@
     <ClCompile Include="ConsoleUI.cpp">
       <Filter>User Interface</Filter>
     </ClCompile>
+    <ClCompile Include="MassSimulation.cpp">
+      <Filter>Combat</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Testing.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Character.h">
       <Filter>Character\Character Header Files</Filter>
     </ClInclude>
@@ -133,6 +133,12 @@
     </ClInclude>
     <ClInclude Include="ConsoleUI.h">
       <Filter>User Interface</Filter>
+    </ClInclude>
+    <ClInclude Include="MassSimulation.h">
+      <Filter>Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="ConsoleColor.h">
+      <Filter>Utilities</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

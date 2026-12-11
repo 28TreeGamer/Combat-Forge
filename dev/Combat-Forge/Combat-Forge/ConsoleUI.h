@@ -4,13 +4,11 @@
 #include <vector>
 #include "Character.h"
 #include "Resource.h"
+#include "ConsoleColor.h"
 
-// Declares the ConsoleUI class and its functions.
-// The ConsoleUI class is responsible for displaying menus, character information, resource values, attributes, and combat information.
-// The class receives information from CharacterManager Class, CharacterEditor Class, and CombatManager Class without modifying the original characters.
-// The class displays character editing menus, resource management menus, combat status, current turns, recent combat actions, and final combat outcomes.
-// This class does not store characters, modify character statistics, validate user input, or control combat simulations.
-// Its main purpose is to keep the application's visual presentation separate from its underlying functionality.
+// Manages the visual presentation of the program.
+// Displays menus, character information, resource bars, and combat results.
+// Uses ConsoleColor to format console text.
 
 class ConsoleUI
 {
@@ -40,11 +38,19 @@ public:
 
     // Combat Menus
     void DisplayCombatSimulationMenu() const;
-    void DisplayCombatActionMenu() const;
+    void DisplayCombatActionMenu(const Character& character) const;
 
     // Combat Display
     void DisplayCombatStatus(const Character& firstCharacter, const Character& secondCharacter) const;
     void DisplayCombatTurn(int round, const Character& currentCharacter) const;
     void DisplayCombatActions(const std::string& firstCharacterAction, const std::string& secondCharacterAction) const;
     void DisplayCombatOutcome(const Character& firstCharacter, const Character& secondCharacter) const;
+
+private:
+    // Resource Progress Bars
+    void DisplayResourceBar(const Resource& resource, ConsoleColor::Color color) const;
+    ConsoleColor::Color GetResourceColor(const std::string& resourceName) const;
+
+    // Fields
+    static constexpr int resourceBarWidth_ = 20;
 };

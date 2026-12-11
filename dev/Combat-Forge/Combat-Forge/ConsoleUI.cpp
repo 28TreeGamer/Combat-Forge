@@ -1,16 +1,17 @@
-#include "ConsoleUI.h"
 #include <iostream>
+#include <algorithm>
+#include <cmath>
 #include <iomanip>
 #include <sstream>
 #include <string>
 #include <vector>
+#include "ConsoleUI.h"
+#include "CombatSystem.h"
+#include "ConsoleColor.h"
 
-// Defines the functions declared in ConsoleUI.h.
-// The ConsoleUI class is responsible for displaying menus, character information, resource values, attributes, and combat information.
-// The class receives information from CharacterManager Class, CharacterEditor Class, and CombatManager Class without modifying the original characters.
-// The class displays character editing menus, resource management menus, combat status, current turns, recent combat actions, and final combat outcomes.
-// This class does not store characters, modify character statistics, validate user input, or control combat simulations.
-// Its main purpose is to keep the application's visual presentation separate from its underlying functionality.
+// Manages the visual presentation of the program.
+// Displays menus, character information, resource bars, and combat results.
+// Uses ConsoleColor to format console text.
 
 //==============================================================================
 //================================= MAIN MENU ==================================
@@ -20,19 +21,19 @@
 void ConsoleUI::DisplayMainMenu() const
 {
     // Main Menu Header
-    std::cout << "========================================================\n";
-    std::cout << "       /\\\n";
-    std::cout << "       ||                                 /\\\n";
-    std::cout << "       ||                                /  \\\n";
-    std::cout << "       ||                               /    \\\n";
-    std::cout << "       ||    C O M B A T  F O R G E    /  *   \\\n";
-    std::cout << "       ||         By Chase Green      /    )   \\\n";
-    std::cout << "    ___||___                         / *        \\\n";
-    std::cout << "    \\______/                        /====[ ]=====\\\n";
-    std::cout << "       ||                       ___/______________\\___\n";
-    std::cout << "       ||                      (______________________)\n";
-    std::cout << "       ()\n";
-    std::cout << "========================================================\n\n";
+    ConsoleColor::Print("========================================================\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("       /\\\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("       ||                                 /\\\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("       ||                                /  \\\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("       ||                               /    \\\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("       ||    C O M B A T  F O R G E    /  *   \\\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("       ||         By Chase Green      /    )   \\\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("    ___||___                         / *        \\\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("    \\______/                        /====[ ]=====\\\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("       ||                       ___/______________\\___\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("       ||                      (______________________)\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("       ()\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("========================================================\n\n", ConsoleColor::Color::Gray);
 
     // Main Menu Options
     std::cout << "1. Create Character\n";
@@ -40,9 +41,9 @@ void ConsoleUI::DisplayMainMenu() const
     std::cout << "3. Select Character\n";
     std::cout << "4. Remove Character\n";
     std::cout << "5. Combat Simulation\n";
-    std::cout << "6. Run System Tests\n";
-    std::cout << "0. Exit\n\n";
-    std::cout << "========================================================\n";
+    std::cout << "6. Mass Combat Simulation\n";
+    ConsoleColor::Print("0. Exit\n\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("========================================================\n", ConsoleColor::Color::Gray);
 }
 
 //==============================================================================
@@ -52,9 +53,9 @@ void ConsoleUI::DisplayMainMenu() const
 // Displays the available character classes.
 void ConsoleUI::DisplayCharacterClassMenu() const
 {
-    std::cout << "==================================\n";
-    std::cout << "         CHARACTER CLASS\n";
-    std::cout << "==================================\n\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("         CHARACTER CLASS\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("==================================\n\n", ConsoleColor::Color::Gray);
 
     std::cout << "Would you like to assign a class?\n\n";
 
@@ -62,39 +63,39 @@ void ConsoleUI::DisplayCharacterClassMenu() const
     std::cout << "2. Warrior\n";
     std::cout << "3. Mage\n";
     std::cout << "4. Ranger\n";
-    std::cout << "0. No Class\n\n";
+    ConsoleColor::Print("0. No Class\n\n", ConsoleColor::Color::Gray);
 
-    std::cout << "==================================\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
 }
 
 // Displays the available character management options.
 void ConsoleUI::DisplayCharacterMenu() const
 {
-    std::cout << "==================================\n";
-    std::cout << "          CHARACTER MENU\n";
-    std::cout << "==================================\n\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("          CHARACTER MENU\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("==================================\n\n", ConsoleColor::Color::Gray);
 
     std::cout << "1. View Character Stats\n";
     std::cout << "2. Edit Character\n";
     std::cout << "3. Modify Resources\n";
-    std::cout << "0. Return to Main Menu\n\n";
+    ConsoleColor::Print("0. Return to Main Menu\n\n", ConsoleColor::Color::Gray);
 
-    std::cout << "==================================\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
 }
 
 // Displays the available character editing options.
 void ConsoleUI::DisplayCharacterEditMenu() const
 {
-    std::cout << "==================================\n";
-    std::cout << "          EDIT CHARACTER\n";
-    std::cout << "==================================\n\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("          EDIT CHARACTER\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("==================================\n\n", ConsoleColor::Color::Gray);
 
     std::cout << "1. Edit Name\n";
     std::cout << "2. Edit Resource Stats\n";
     std::cout << "3. Edit Attributes\n";
-    std::cout << "0. Return to Character Menu\n\n";
+    ConsoleColor::Print("0. Return to Character Menu\n\n", ConsoleColor::Color::Gray);
 
-    std::cout << "==================================\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
 }
 
 //==============================================================================
@@ -104,12 +105,12 @@ void ConsoleUI::DisplayCharacterEditMenu() const
 // Displays all stored characters and their assigned classes.
 void ConsoleUI::DisplayCharacterList(const std::vector<Character>& characters) const
 {
-    std::cout << "===== ALL CHARACTERS =====\n\n";
+    ConsoleColor::Print("===== ALL CHARACTERS =====\n\n", ConsoleColor::Color::Cyan);
 
     // Check Character Availability
     if (characters.empty())
     {
-        std::cout << "No characters have been created.\n";
+        ConsoleColor::Print("No characters have been created.\n", ConsoleColor::Color::Yellow);
         return;
     }
 
@@ -122,11 +123,11 @@ void ConsoleUI::DisplayCharacterList(const std::vector<Character>& characters) c
 
         if (character.GetCharacterClass() == CharacterClass::None)
         {
-            std::cout << "No Class\n";
+            ConsoleColor::Print("No Class\n", ConsoleColor::Color::Gray);
         }
         else
         {
-            std::cout << character.GetClassName() << " Class\n";
+            std::cout << character.GetCharacterClassName() << " Class\n";
         }
     }
 
@@ -141,18 +142,30 @@ void ConsoleUI::DisplayCharacterStats(const Character& character) const
     const CharacterStats& stats = character.GetStats();
 
     // Display Character Information
-    std::cout << "===== CHARACTER STATS =====\n\n";
+    ConsoleColor::Print("===== CHARACTER STATS =====\n\n", ConsoleColor::Color::Cyan);
     std::cout << "Name: " << character.GetName() << "\n";
-    std::cout << "Class: " << character.GetClassName() << "\n\n";
+    std::cout << "Class: " << character.GetCharacterClassName() << "\n\n";
 
     // Display Resources
-    std::cout << "===== RESOURCES =====\n";
-    std::cout << "Health: " << stats.GetHealth().GetCurrentValue() << " / " << stats.GetHealth().GetMaxValue() << "\n";
-    std::cout << "Stamina: " << stats.GetStamina().GetCurrentValue() << " / " << stats.GetStamina().GetMaxValue() << "\n";
-    std::cout << "Mana: " << stats.GetMana().GetCurrentValue() << " / " << stats.GetMana().GetMaxValue() << "\n\n";
+    ConsoleColor::Print("===== RESOURCES =====\n", ConsoleColor::Color::Cyan);
+
+    ConsoleColor::Print("Health: ", ConsoleColor::Color::Red);
+    std::cout << stats.GetHealth().GetCurrentValue() << " / " << stats.GetHealth().GetMaxValue() << "\n";
+    DisplayResourceBar(stats.GetHealth(), ConsoleColor::Color::Red);
+    std::cout << "\n";
+
+    ConsoleColor::Print("Stamina: ", ConsoleColor::Color::Green);
+    std::cout << stats.GetStamina().GetCurrentValue() << " / " << stats.GetStamina().GetMaxValue() << "\n";
+    DisplayResourceBar(stats.GetStamina(), ConsoleColor::Color::Green);
+    std::cout << "\n";
+
+    ConsoleColor::Print("Mana: ", ConsoleColor::Color::Blue);
+    std::cout << stats.GetMana().GetCurrentValue() << " / " << stats.GetMana().GetMaxValue() << "\n";
+    DisplayResourceBar(stats.GetMana(), ConsoleColor::Color::Blue);
+    std::cout << "\n\n";
 
     // Display Attributes
-    std::cout << "===== ATTRIBUTES =====\n";
+    ConsoleColor::Print("===== ATTRIBUTES =====\n", ConsoleColor::Color::Cyan);
     std::cout << "Strength: " << stats.GetStrength() << "\n";
     std::cout << "Dexterity: " << stats.GetDexterity() << "\n";
     std::cout << "Intelligence: " << stats.GetIntelligence() << "\n";
@@ -164,7 +177,7 @@ void ConsoleUI::DisplayCharacterStats(const Character& character) const
 // Displays the selected character's current name before editing.
 void ConsoleUI::DisplayCharacterNameEdit(const Character& character) const
 {
-    std::cout << "===== EDIT CHARACTER NAME =====\n\n";
+    ConsoleColor::Print("===== EDIT CHARACTER NAME =====\n\n", ConsoleColor::Color::Cyan);
     std::cout << "Current Name: " << character.GetName() << "\n";
 }
 
@@ -175,58 +188,64 @@ void ConsoleUI::DisplayCharacterNameEdit(const Character& character) const
 // Displays the available resource stat editing options.
 void ConsoleUI::DisplayResourceStatsEditMenu() const
 {
-    std::cout << "==================================\n";
-    std::cout << "       EDIT RESOURCE STATS\n";
-    std::cout << "==================================\n\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("       EDIT RESOURCE STATS\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("==================================\n\n", ConsoleColor::Color::Gray);
 
-    std::cout << "1. Edit Health\n";
-    std::cout << "2. Edit Stamina\n";
-    std::cout << "3. Edit Mana\n";
-    std::cout << "0. Return to Edit Character\n\n";
+    ConsoleColor::Print("1. Edit Health\n", ConsoleColor::Color::Red);
+    ConsoleColor::Print("2. Edit Stamina\n", ConsoleColor::Color::Green);
+    ConsoleColor::Print("3. Edit Mana\n", ConsoleColor::Color::Blue);
+    ConsoleColor::Print("0. Return to Edit Character\n\n", ConsoleColor::Color::Gray);
 
-    std::cout << "==================================\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
 }
 
 // Displays the selected resource's statistics and available editing options.
 void ConsoleUI::DisplayResourceStatEditMenu(const Resource& resource, const std::string& resourceName) const
 {
     // Display Resource Information
-    std::cout << "===== EDIT " << resourceName << " =====\n\n";
+    ConsoleColor::Print("===== EDIT " + resourceName + " =====\n\n", ConsoleColor::Color::Cyan);
     std::cout << "Current Value: " << resource.GetCurrentValue() << "\n";
     std::cout << "Maximum Value: " << resource.GetMaxValue() << "\n";
-    std::cout << "Regeneration Rate: " << resource.GetRegenRate() << "\n\n";
+    std::cout << "Regeneration Rate: " << resource.GetRegenRate() << "\n";
+
+    DisplayResourceBar(resource, GetResourceColor(resourceName));
+    std::cout << "\n\n";
 
     // Display Menu Options
     std::cout << "1. Edit Maximum Value\n";
     std::cout << "2. Edit Regeneration Rate\n";
-    std::cout << "0. Return to Resource Stats\n\n";
+    ConsoleColor::Print("0. Return to Resource Stats\n\n", ConsoleColor::Color::Gray);
 }
 
 // Displays the available resource management options.
 void ConsoleUI::DisplayResourceManagementMenu() const
 {
-    std::cout << "==================================\n";
-    std::cout << "         MODIFY RESOURCES\n";
-    std::cout << "==================================\n\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("         MODIFY RESOURCES\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("==================================\n\n", ConsoleColor::Color::Gray);
 
-    std::cout << "1. Modify Health\n";
-    std::cout << "2. Modify Stamina\n";
-    std::cout << "3. Modify Mana\n";
+    ConsoleColor::Print("1. Modify Health\n", ConsoleColor::Color::Red);
+    ConsoleColor::Print("2. Modify Stamina\n", ConsoleColor::Color::Green);
+    ConsoleColor::Print("3. Modify Mana\n", ConsoleColor::Color::Blue);
     std::cout << "4. Regenerate All Resources\n";
     std::cout << "5. Restore All Resources\n";
-    std::cout << "0. Return to Character Menu\n\n";
+    ConsoleColor::Print("0. Return to Character Menu\n\n", ConsoleColor::Color::Gray);
 
-    std::cout << "==================================\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
 }
 
 // Displays the selected resource's information and available modification options.
 void ConsoleUI::DisplayResourceModificationMenu(const Resource& resource, const std::string& resourceName) const
 {
     // Display Resource Information
-    std::cout << "===== MODIFY " << resourceName << " =====\n\n";
+    ConsoleColor::Print("===== MODIFY " + resourceName + " =====\n\n", ConsoleColor::Color::Cyan);
     std::cout << "Current Value: " << resource.GetCurrentValue() << "\n";
     std::cout << "Maximum Value: " << resource.GetMaxValue() << "\n";
-    std::cout << "Regeneration Rate: " << resource.GetRegenRate() << "\n\n";
+    std::cout << "Regeneration Rate: " << resource.GetRegenRate() << "\n";
+
+    DisplayResourceBar(resource, GetResourceColor(resourceName));
+    std::cout << "\n\n";
 
     // Display Menu Options
     std::cout << "1. Add " << resourceName << "\n";
@@ -234,7 +253,7 @@ void ConsoleUI::DisplayResourceModificationMenu(const Resource& resource, const 
     std::cout << "3. Consume " << resourceName << "\n";
     std::cout << "4. Regenerate " << resourceName << "\n";
     std::cout << "5. Fully Restore " << resourceName << "\n";
-    std::cout << "0. Return to Modify Resources\n\n";
+    ConsoleColor::Print("0. Return to Modify Resources\n\n", ConsoleColor::Color::Gray);
 }
 
 //==============================================================================
@@ -244,9 +263,9 @@ void ConsoleUI::DisplayResourceModificationMenu(const Resource& resource, const 
 // Displays the available character attribute editing options.
 void ConsoleUI::DisplayAttributeEditMenu() const
 {
-    std::cout << "==================================\n";
-    std::cout << "         EDIT ATTRIBUTES\n";
-    std::cout << "==================================\n\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("         EDIT ATTRIBUTES\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("==================================\n\n", ConsoleColor::Color::Gray);
 
     std::cout << "1. Edit Strength\n";
     std::cout << "2. Edit Dexterity\n";
@@ -254,15 +273,15 @@ void ConsoleUI::DisplayAttributeEditMenu() const
     std::cout << "4. Edit Vitality\n";
     std::cout << "5. Edit Endurance\n";
     std::cout << "6. Edit Wisdom\n";
-    std::cout << "0. Return to Edit Character\n\n";
+    ConsoleColor::Print("0. Return to Edit Character\n\n", ConsoleColor::Color::Gray);
 
-    std::cout << "==================================\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
 }
 
 // Displays the selected character attribute and its current value.
 void ConsoleUI::DisplayAttributeEdit(const Character& character, const std::string& attributeName, float currentValue) const
 {
-    std::cout << "===== EDIT ATTRIBUTE =====\n\n";
+    ConsoleColor::Print("===== EDIT ATTRIBUTE =====\n\n", ConsoleColor::Color::Cyan);
     std::cout << "Character: " << character.GetName() << "\n";
     std::cout << "Attribute: " << attributeName << "\n";
     std::cout << "Current Value: " << currentValue << "\n\n";
@@ -272,33 +291,60 @@ void ConsoleUI::DisplayAttributeEdit(const Character& character, const std::stri
 //================================ COMBAT MENUS ================================
 //==============================================================================
 
-// Displays the available combat simulation modes.
+// Displays the available combat simulation options.
 void ConsoleUI::DisplayCombatSimulationMenu() const
 {
-    std::cout << "==================================\n";
-    std::cout << "        COMBAT SIMULATION\n";
-    std::cout << "==================================\n\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("        COMBAT SIMULATION\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("==================================\n\n", ConsoleColor::Color::Gray);
 
     std::cout << "1. Character vs. Character (2 Player)\n";
     std::cout << "2. Character vs. Character (AI)\n";
     std::cout << "3. Character vs. Random Opponent (AI)\n";
-    std::cout << "0. Return to Main Menu\n\n";
+    ConsoleColor::Print("0. Return to Main Menu\n\n", ConsoleColor::Color::Gray);
 
-    std::cout << "==================================\n";
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
 }
 
-// Displays the available actions during a combat turn.
-void ConsoleUI::DisplayCombatActionMenu() const
+// Displays the available actions, resource costs, and availability during a combat turn.
+void ConsoleUI::DisplayCombatActionMenu(const Character& character) const
 {
     std::cout << "\n";
 
-    std::cout << "1. Physical Attack\n";
-    std::cout << "2. Magical Attack\n";
-    std::cout << "3. Heal\n";
-    std::cout << "4. Pass Turn\n";
-    std::cout << "0. End Combat Simulation\n\n";
+    // Display Physical Attack
+    ConsoleColor::Print("1. Physical Attack ", ConsoleColor::Color::Red);
+    std::cout << "(" << CombatSystem::GetPhysicalAttackCost() << " Stamina)";
 
-    std::cout << std::string(70, '=') << "\n";
+    if (!CombatSystem::CanPerformPhysicalAttack(character))
+    {
+        ConsoleColor::Print(" [Insufficient Stamina]", ConsoleColor::Color::Yellow);
+    }
+    std::cout << "\n";
+
+    // Display Magical Attack
+    ConsoleColor::Print("2. Magical Attack  ", ConsoleColor::Color::Purple);
+    std::cout << "(" << CombatSystem::GetMagicalAttackCost() << " Mana)";
+
+    if (!CombatSystem::CanPerformMagicalAttack(character))
+    {
+        ConsoleColor::Print(" [Insufficient Mana]", ConsoleColor::Color::Yellow);
+    }
+    std::cout << "\n";
+
+    // Display Healing
+    ConsoleColor::Print("3. Heal            ", ConsoleColor::Color::Green);
+    std::cout << "(" << CombatSystem::GetHealingCost() << " Mana)";
+
+    if (!CombatSystem::CanPerformHealing(character))
+    {
+        ConsoleColor::Print(" [Insufficient Mana]", ConsoleColor::Color::Yellow);
+    }
+    std::cout << "\n";
+
+    // Display Remaining Combat Actions
+    std::cout << "4. Pass Turn\n";
+    ConsoleColor::Print("0. End Combat Simulation\n\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print(std::string(70, '=') + "\n", ConsoleColor::Color::Gray);
 }
 
 //==============================================================================
@@ -335,34 +381,51 @@ void ConsoleUI::DisplayCombatStatus(const Character& firstCharacter, const Chara
         };
 
     // Column Formatting
-    auto displayRow = [columnWidth](const std::string& left, const std::string& right)
+    auto displayRow = [columnWidth](const std::string& left, const std::string& right, ConsoleColor::Color color = ConsoleColor::Color::White)
         {
-            std::cout << std::left
-                << std::setw(columnWidth)
-                << left.substr(0, columnWidth - 1)
-                << std::right
-                << std::setw(columnWidth)
-                << right.substr(0, columnWidth - 1)
-                << "\n";
+            std::ostringstream output;
+
+            output << std::left << std::setw(columnWidth) << left.substr(0, columnWidth - 1);
+            output << std::right << std::setw(columnWidth) << right.substr(0, columnWidth - 1);
+            output << "\n";
+
+            ConsoleColor::Print(output.str(), color);
         };
 
     // Combat Header
-    std::cout << std::string(70, '=') << "\n";
-    std::cout << "                          COMBAT SIMULATION\n";
-    std::cout << std::string(70, '=') << "\n\n";
+    ConsoleColor::Print(std::string(70, '=') + "\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("                          COMBAT SIMULATION\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print(std::string(70, '=') + "\n\n", ConsoleColor::Color::Gray);
 
     // Character Information
-    displayRow(firstCharacter.GetName(), secondCharacter.GetName());
-    displayRow("Class: " + firstCharacter.GetClassName(), "Class: " + secondCharacter.GetClassName());
+    displayRow(firstCharacter.GetName(), secondCharacter.GetName(), ConsoleColor::Color::Cyan);
+    displayRow("Class: " + firstCharacter.GetCharacterClassName(), "Class: " + secondCharacter.GetCharacterClassName());
 
-    std::cout << std::string(70, '-') << "\n\n";
+    ConsoleColor::Print(std::string(70, '-') + "\n\n", ConsoleColor::Color::Gray);
 
-    // Display Resources
-    displayRow("Health: " + formatResource(firstStats.GetHealth()), "Health: " + formatResource(secondStats.GetHealth()));
-    displayRow("Stamina: " + formatResource(firstStats.GetStamina()), "Stamina: " + formatResource(secondStats.GetStamina()));
-    displayRow("Mana: " + formatResource(firstStats.GetMana()), "Mana: " + formatResource(secondStats.GetMana()));
+    // Display Health
+    displayRow("Health: " + formatResource(firstStats.GetHealth()), "Health: " + formatResource(secondStats.GetHealth()), ConsoleColor::Color::Red);
 
+    DisplayResourceBar(firstStats.GetHealth(), ConsoleColor::Color::Red);
+    std::cout << std::string(columnWidth * 2 - 2 * (resourceBarWidth_ + 2), ' ');
+    DisplayResourceBar(secondStats.GetHealth(), ConsoleColor::Color::Red);
     std::cout << "\n";
+
+    // Display Stamina
+    displayRow("Stamina: " + formatResource(firstStats.GetStamina()), "Stamina: " + formatResource(secondStats.GetStamina()), ConsoleColor::Color::Green);
+
+    DisplayResourceBar(firstStats.GetStamina(), ConsoleColor::Color::Green);
+    std::cout << std::string(columnWidth * 2 - 2 * (resourceBarWidth_ + 2), ' ');
+    DisplayResourceBar(secondStats.GetStamina(), ConsoleColor::Color::Green);
+    std::cout << "\n";
+
+    // Display Mana
+    displayRow("Mana: " + formatResource(firstStats.GetMana()), "Mana: " + formatResource(secondStats.GetMana()), ConsoleColor::Color::Blue);
+
+    DisplayResourceBar(firstStats.GetMana(), ConsoleColor::Color::Blue);
+    std::cout << std::string(columnWidth * 2 - 2 * (resourceBarWidth_ + 2), ' ');
+    DisplayResourceBar(secondStats.GetMana(), ConsoleColor::Color::Blue);
+    std::cout << "\n\n";
 
     // Display Attributes
     displayRow("Strength: " + formatAttribute(firstStats.GetStrength()), "Strength: " + formatAttribute(secondStats.GetStrength()));
@@ -372,7 +435,7 @@ void ConsoleUI::DisplayCombatStatus(const Character& firstCharacter, const Chara
     displayRow("Endurance: " + formatAttribute(firstStats.GetEndurance()), "Endurance: " + formatAttribute(secondStats.GetEndurance()));
     displayRow("Wisdom: " + formatAttribute(firstStats.GetWisdom()), "Wisdom: " + formatAttribute(secondStats.GetWisdom()));
 
-    std::cout << "\n" << std::string(70, '=') << "\n";
+    ConsoleColor::Print("\n" + std::string(70, '=') + "\n", ConsoleColor::Color::Gray);
 
     // Reset Console Alignment
     std::cout << std::left;
@@ -381,42 +444,118 @@ void ConsoleUI::DisplayCombatStatus(const Character& firstCharacter, const Chara
 // Displays the current combat round and active character.
 void ConsoleUI::DisplayCombatTurn(int round, const Character& currentCharacter) const
 {
-    std::cout << "Round: " << round << "\n";
-    std::cout << "Current Turn: " << currentCharacter.GetName() << "\n";
-    std::cout << std::string(70, '-') << "\n";
+    ConsoleColor::Print("Round: ", ConsoleColor::Color::Cyan);
+    std::cout << round << "\n";
+
+    ConsoleColor::Print("Current Turn: " + currentCharacter.GetName() + "\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print(std::string(70, '-') + "\n", ConsoleColor::Color::Gray);
 }
 
 // Displays the most recent combat action performed by each participant.
 void ConsoleUI::DisplayCombatActions(const std::string& firstCharacterAction, const std::string& secondCharacterAction) const
 {
-    std::cout << "RECENT COMBAT ACTIONS\n\n";
-    std::cout << firstCharacterAction << "\n";
-    std::cout << secondCharacterAction << "\n";
-    std::cout << std::string(70, '=') << "\n";
+    ConsoleColor::Print("RECENT COMBAT ACTIONS\n\n", ConsoleColor::Color::Cyan);
+
+    // Display Colored Combat Actions
+    auto displayAction = [](const std::string& action)
+        {
+            ConsoleColor::Color color = ConsoleColor::Color::White;
+
+            if (action.find("physical damage") != std::string::npos)
+            {
+                color = ConsoleColor::Color::Red;
+            }
+            else if (action.find("magical damage") != std::string::npos)
+            {
+                color = ConsoleColor::Color::Purple;
+            }
+            else if (action.find("restored") != std::string::npos)
+            {
+                color = ConsoleColor::Color::Green;
+            }
+            else if (action.find("passed their turn") != std::string::npos || action.find("No action performed") != std::string::npos)
+            {
+                color = ConsoleColor::Color::Gray;
+            }
+
+            ConsoleColor::Print(action + "\n", color);
+        };
+
+    displayAction(firstCharacterAction);
+    displayAction(secondCharacterAction);
+
+    ConsoleColor::Print(std::string(70, '=') + "\n", ConsoleColor::Color::Gray);
 }
 
 // Displays the winner, defeated character, or manual combat termination.
 void ConsoleUI::DisplayCombatOutcome(const Character& firstCharacter, const Character& secondCharacter) const
 {
-    std::cout << "COMBAT OUTCOME\n";
-    std::cout << std::string(70, '-') << "\n";
+    ConsoleColor::Print("COMBAT OUTCOME\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print(std::string(70, '-') + "\n", ConsoleColor::Color::Gray);
 
     // Display Combat Result
     if (firstCharacter.IsDefeated())
     {
-        std::cout << "Winner: " << secondCharacter.GetName() << "\n";
-        std::cout << "Defeated: " << firstCharacter.GetName() << "\n";
+        ConsoleColor::Print("Winner: " + secondCharacter.GetName() + "\n", ConsoleColor::Color::Green);
+        ConsoleColor::Print("Defeated: " + firstCharacter.GetName() + "\n", ConsoleColor::Color::Red);
     }
     else if (secondCharacter.IsDefeated())
     {
-        std::cout << "Winner: " << firstCharacter.GetName() << "\n";
-        std::cout << "Defeated: " << secondCharacter.GetName() << "\n";
+        ConsoleColor::Print("Winner: " + firstCharacter.GetName() + "\n", ConsoleColor::Color::Green);
+        ConsoleColor::Print("Defeated: " + secondCharacter.GetName() + "\n", ConsoleColor::Color::Red);
     }
     else
     {
-        std::cout << "Combat simulation ended manually.\n";
+        ConsoleColor::Print("Combat simulation ended manually.\n", ConsoleColor::Color::Yellow);
         std::cout << "No winner was determined.\n";
     }
 
-    std::cout << std::string(70, '=') << "\n";
+    ConsoleColor::Print(std::string(70, '=') + "\n", ConsoleColor::Color::Gray);
+}
+
+//==============================================================================
+//=========================== RESOURCE PROGRESS BARS ===========================
+//==============================================================================
+
+// Displays a colored progress bar representing the current resource value.
+void ConsoleUI::DisplayResourceBar(const Resource& resource, ConsoleColor::Color color) const
+{
+    // Calculate Resource Ratio
+    float ratio = 0.0f;
+
+    if (resource.GetMaxValue() > 0.0f)
+    {
+        ratio = resource.GetCurrentValue() / resource.GetMaxValue();
+    }
+
+    // Calculate Progress Bar Segments
+    ratio = std::clamp(ratio, 0.0f, 1.0f);
+
+    int filledSegments = static_cast<int>(std::round(ratio * resourceBarWidth_));
+    int emptySegments = resourceBarWidth_ - filledSegments;
+
+    // Display Progress Bar
+    ConsoleColor::Print("[", ConsoleColor::Color::Gray);
+    ConsoleColor::Print(std::string(filledSegments, '#'), color);
+    ConsoleColor::Print(std::string(emptySegments, '-'), ConsoleColor::Color::Gray);
+    ConsoleColor::Print("]", ConsoleColor::Color::Gray);
+}
+
+// Returns the display color associated with the selected resource.
+ConsoleColor::Color ConsoleUI::GetResourceColor(const std::string& resourceName) const
+{
+    if (resourceName == "Health")
+    {
+        return ConsoleColor::Color::Red;
+    }
+    else if (resourceName == "Stamina")
+    {
+        return ConsoleColor::Color::Green;
+    }
+    else if (resourceName == "Mana")
+    {
+        return ConsoleColor::Color::Blue;
+    }
+
+    return ConsoleColor::Color::White;
 }

@@ -1,8 +1,16 @@
 #include "CharacterStats.h"
 #include <algorithm>
 
+// Manages a character's resources and attributes.
+// Uses the Health, Stamina, and Mana classes to manage individual resources.
+// Provides functions to update attributes, regenerate resources, and restore resources.
+
+//============================================================================================================================================================
+//================================ CONSTRUCTORS ==============================================================================================================
+//============================================================================================================================================================
+
 // Default Constructor
-CharacterStats::CharacterStats() : 
+CharacterStats::CharacterStats() :
     health_(),
     stamina_(),
     mana_(),
@@ -14,8 +22,8 @@ CharacterStats::CharacterStats() :
     wisdom_(10.0f)
 {}
 
-// Overloaded Constructor
-CharacterStats::CharacterStats(const Health& health, const Stamina& stamina, const Mana& mana) : 
+// Overloaded Constructors
+CharacterStats::CharacterStats(const Health& health, const Stamina& stamina, const Mana& mana) :
     health_(health),
     stamina_(stamina),
     mana_(mana),
@@ -27,7 +35,7 @@ CharacterStats::CharacterStats(const Health& health, const Stamina& stamina, con
     wisdom_(10.0f)
 {}
 
-CharacterStats::CharacterStats(const Health& health, const Stamina& stamina, const Mana& mana, float strength, float dexterity, float intelligence, float vitality, float endurance, float wisdom) : 
+CharacterStats::CharacterStats(const Health& health, const Stamina& stamina, const Mana& mana, float strength, float dexterity, float intelligence, float vitality, float endurance, float wisdom) :
     health_(health),
     stamina_(stamina),
     mana_(mana),
@@ -39,6 +47,10 @@ CharacterStats::CharacterStats(const Health& health, const Stamina& stamina, con
     wisdom_(wisdom)
 {}
 
+//============================================================================================================================================================
+//=============================== RESOURCE GETTERS ===========================================================================================================
+//============================================================================================================================================================
+
 // Resource Getters
 Health& CharacterStats::GetHealth() { return health_; }
 Stamina& CharacterStats::GetStamina() { return stamina_; }
@@ -49,6 +61,10 @@ const Health& CharacterStats::GetHealth() const { return health_; }
 const Stamina& CharacterStats::GetStamina() const { return stamina_; }
 const Mana& CharacterStats::GetMana() const { return mana_; }
 
+//============================================================================================================================================================
+//============================= ATTRIBUTE MANAGEMENT =========================================================================================================
+//============================================================================================================================================================
+
 // Attribute Getters
 float CharacterStats::GetStrength() const { return strength_; }
 float CharacterStats::GetDexterity() const { return dexterity_; }
@@ -57,7 +73,7 @@ float CharacterStats::GetVitality() const { return vitality_; }
 float CharacterStats::GetEndurance() const { return endurance_; }
 float CharacterStats::GetWisdom() const { return wisdom_; }
 
-// Attribute Setters    - clamped to not go below 0
+// Attribute Setters (Clamped to Zero or Greater)
 void CharacterStats::SetStrength(float strength) { strength_ = std::max(0.0f, strength); }
 void CharacterStats::SetDexterity(float dexterity) { dexterity_ = std::max(0.0f, dexterity); }
 void CharacterStats::SetIntelligence(float intelligence) { intelligence_ = std::max(0.0f, intelligence); }
@@ -65,7 +81,11 @@ void CharacterStats::SetVitality(float vitality) { vitality_ = std::max(0.0f, vi
 void CharacterStats::SetEndurance(float endurance) { endurance_ = std::max(0.0f, endurance); }
 void CharacterStats::SetWisdom(float wisdom) { wisdom_ = std::max(0.0f, wisdom); }
 
-// Resource Regeneration (Action-Based)
+//============================================================================================================================================================
+//============================== RESOURCE MANAGEMENT =========================================================================================================
+//============================================================================================================================================================
+
+// Regenerates all character resources using their individual regeneration rates.
 void CharacterStats::RegenerateResources()
 {
     health_.RegenerateResource();
@@ -73,7 +93,7 @@ void CharacterStats::RegenerateResources()
     mana_.RegenerateResource();
 }
 
-// Resource Restoration
+// Restores all character resources to their maximum values.
 void CharacterStats::RestoreAllResources()
 {
     health_.SetCurrentValue(health_.GetMaxValue());

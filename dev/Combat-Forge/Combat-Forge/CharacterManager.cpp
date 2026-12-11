@@ -1,18 +1,17 @@
+#include <iostream>
+#include <string>
 #include "CharacterManager.h"
 #include "CharacterTemplate.h"
 #include "Utilities.h"
-#include <iostream>
+#include "ConsoleColor.h"
 
-// Defines the functions declared in CharacterManager.h.
-// The CharacterManager class is responsible for creating, storing, viewing, selecting, and removing characters.
-// All characters(Character.h and Character.cpp) created by the user are stored in a vector owned by this class.
-// The class uses CharacterTemplate(CharacterTemplate.h and CharacterTemplate.cpp) to assign character classes and their predefined starting statistics.
-// When a character needs to be edited, the class passes that character by reference to CharacterEditor(CharacterEditor.h and CharacterEditor.cpp), which handles the editing process.
-// The class uses ConsoleUI(ConsoleUI.h and ConsoleUI.cpp) to display menus and Utilities(Utilities.h and Utilities.cpp) to receive and validate user input.
-// The class also provides other classes with access to stored characters when needed, such as when selecting characters to participate in combat.
-// Its main purpose is to keep character storage and management in one place without requiring other classes to maintain their own character collections.
+// Manages character creation, storage, selection, and removal.
+// Stores characters in a vector to maintain the character list.
+// Works with ConsoleUI and CharacterEditor to display and edit characters.
 
+//==============================================================================
 //================================ CONSTRUCTOR =================================
+//==============================================================================
 
 CharacterManager::CharacterManager(ConsoleUI& consoleUI, CharacterEditor& characterEditor) :
     consoleUI_(consoleUI),
@@ -29,7 +28,7 @@ void CharacterManager::CreateCharacter()
 {
     // Display UI
     Utilities::ClearConsole();
-    std::cout << "===== CREATE CHARACTER =====\n\n";
+    ConsoleColor::Print("===== CREATE CHARACTER =====\n\n", ConsoleColor::Color::Cyan);
 
     // Get Character Name
     std::string name = Utilities::GetStringInput("Enter Character Name: ");
@@ -43,15 +42,14 @@ void CharacterManager::CreateCharacter()
 
     // Display Result
     Utilities::ClearConsole();
-    std::cout << character.GetName() << " has been successfully created";
 
     if (character.GetCharacterClass() == CharacterClass::None)
     {
-        std::cout << " with no assigned class.\n";
+        ConsoleColor::Print(character.GetName() + " has been successfully created with no assigned class.\n", ConsoleColor::Color::Green);
     }
     else
     {
-        std::cout << " as a " << character.GetClassName() << " Class.\n";
+        ConsoleColor::Print(character.GetName() + " has been successfully created as a " + character.GetCharacterClassName() + " Class.\n", ConsoleColor::Color::Green);
     }
 
     Utilities::PauseConsole();
@@ -109,7 +107,7 @@ void CharacterManager::SelectCharacter()
     // Validate Character Availability
     if (characters_.empty())
     {
-        std::cout << "No characters are available.\n";
+        ConsoleColor::Print("No characters are available.\n", ConsoleColor::Color::Yellow);
         Utilities::PauseConsole();
         return;
     }
@@ -133,7 +131,7 @@ void CharacterManager::SelectCharacter()
     // Validate Character Pointer
     if (character == nullptr)
     {
-        std::cout << "Invalid character selection.\n";
+        ConsoleColor::Print("Invalid character selection.\n", ConsoleColor::Color::Red);
         Utilities::PauseConsole();
         return;
     }
@@ -151,7 +149,7 @@ void CharacterManager::RemoveCharacter()
     // Validate Character Availability
     if (characters_.empty())
     {
-        std::cout << "No characters are available to remove.\n";
+        ConsoleColor::Print("No characters are available to remove.\n", ConsoleColor::Color::Yellow);
         Utilities::PauseConsole();
         return;
     }
@@ -179,11 +177,11 @@ void CharacterManager::RemoveCharacter()
     if (confirmed)
     {
         characters_.erase(characters_.begin() + (selection - 1));
-        std::cout << name << " has been successfully removed.\n";
+        ConsoleColor::Print(name + " has been successfully removed.\n", ConsoleColor::Color::Green);
     }
     else
     {
-        std::cout << "Character removal cancelled.\n";
+        ConsoleColor::Print("Character removal cancelled.\n", ConsoleColor::Color::Gray);
     }
 
     Utilities::PauseConsole();
@@ -205,7 +203,7 @@ void CharacterManager::CharacterMenu(Character& character)
         Utilities::ClearConsole();
         consoleUI_.DisplayCharacterMenu();
         std::cout << "Selected Character: " << character.GetName() << "\n";
-        std::cout << "Class: " << character.GetClassName() << "\n\n";
+        std::cout << "Class: " << character.GetCharacterClassName() << "\n\n";
 
         // Get User Selection
         int selection = Utilities::GetIntegerInRange("Enter Selection: ", 0, 3);
@@ -258,4 +256,3 @@ const Character* CharacterManager::GetCharacter(int index) const
     // Retrieve Character Address
     return &characters_[index];
 }
-

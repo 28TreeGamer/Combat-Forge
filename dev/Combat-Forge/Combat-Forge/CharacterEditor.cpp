@@ -1,15 +1,13 @@
+#include <iostream>
+#include <sstream>
+#include <string>
 #include "CharacterEditor.h"
 #include "Utilities.h"
-#include <iostream>
-#include <string>
+#include "ConsoleColor.h"
 
-// Defines the functions declared in CharacterEditor.h.
-// The CharacterEditor class is responsible for making changes to characters.
-// This includes changing character names, attributes, maximum resource values, current resource values, and resource regeneration rates.
-// The class receives characters by reference from CharacterManager Class, allowing changes to be made directly to the original characters without creating separate copies.
-// The class uses ConsoleUI Class to display menus and character information and Utilities Class to receive and validate user input.
-// This class does not create, store, or remove characters.
-// Its main purpose is to keep character editing separate from character storage, management, and visual presentation.
+// Manages changes to existing characters.
+// Allows users to edit character names, resources, and attributes.
+// Works with ConsoleUI and Utilities to display menus and receive user input.
 
 //==============================================================================
 //================================ CONSTRUCTOR =================================
@@ -75,7 +73,7 @@ void CharacterEditor::EditCharacterName(Character& character)
     character.SetName(newName);
 
     // Display Result
-    std::cout << "\nCharacter name successfully updated to " << character.GetName() << ".\n";
+    ConsoleColor::Print("\nCharacter name successfully updated to " + character.GetName() + ".\n", ConsoleColor::Color::Green);
 
     Utilities::PauseConsole();
 }
@@ -152,7 +150,7 @@ void CharacterEditor::EditResourceStat(Resource& resource, const std::string& re
             resource.SetMaxValue(newValue);
 
             // Display Result
-            std::cout << resourceName << " maximum value successfully updated.\n";
+            ConsoleColor::Print(resourceName + " maximum value successfully updated.\n", ConsoleColor::Color::Green);
 
             Utilities::PauseConsole();
             break;
@@ -167,7 +165,7 @@ void CharacterEditor::EditResourceStat(Resource& resource, const std::string& re
             resource.SetRegenRate(newValue);
 
             // Display Result
-            std::cout << resourceName << " regeneration rate successfully updated.\n";
+            ConsoleColor::Print(resourceName + " regeneration rate successfully updated.\n", ConsoleColor::Color::Green);
 
             Utilities::PauseConsole();
             break;
@@ -295,7 +293,10 @@ void CharacterEditor::EditCharacterAttribute(Character& character, int selection
     }
 
     // Display Result
-    std::cout << "\n" << attributeName << " successfully updated from " << currentValue << " to " << newValue << ".\n";
+    std::ostringstream message;
+    message << "\n" << attributeName << " successfully updated from " << currentValue << " to " << newValue << ".\n";
+
+    ConsoleColor::Print(message.str(), ConsoleColor::Color::Green);
 
     Utilities::PauseConsole();
 }
@@ -343,7 +344,7 @@ void CharacterEditor::ManageResources(Character& character)
             stats.RegenerateResources();
 
             // Display Result
-            std::cout << "All resources have been regenerated.\n";
+            ConsoleColor::Print("All resources have been regenerated.\n", ConsoleColor::Color::Green);
 
             Utilities::PauseConsole();
             break;
@@ -353,7 +354,7 @@ void CharacterEditor::ManageResources(Character& character)
             stats.RestoreAllResources();
 
             // Display Result
-            std::cout << "All resources have been fully restored.\n";
+            ConsoleColor::Print("All resources have been fully restored.\n", ConsoleColor::Color::Green);
 
             Utilities::PauseConsole();
             break;
@@ -413,11 +414,11 @@ void CharacterEditor::ModifyResource(Resource& resource, const std::string& reso
             // Attempt Resource Consumption and Display Result
             if (resource.ConsumeResource(amount))
             {
-                std::cout << resourceName << " successfully consumed.\n";
+                ConsoleColor::Print(resourceName + " successfully consumed.\n", ConsoleColor::Color::Green);
             }
             else
             {
-                std::cout << "Insufficient " << resourceName << ".\n";
+                ConsoleColor::Print("Insufficient " + resourceName + ".\n", ConsoleColor::Color::Yellow);
             }
             break;
         }
@@ -437,7 +438,25 @@ void CharacterEditor::ModifyResource(Resource& resource, const std::string& reso
         // Display Resource Changes Unless Returning to Previous Menu
         if (selection != 0)
         {
-            std::cout << "\n" << resourceName << " changed from " << previousValue << " to " << resource.GetCurrentValue() << ".\n";
+            float currentValue = resource.GetCurrentValue();
+
+            // Determine Resource Change Color
+            ConsoleColor::Color color = ConsoleColor::Color::Gray;
+
+            if (currentValue > previousValue)
+            {
+                color = ConsoleColor::Color::Green;
+            }
+            else if (currentValue < previousValue)
+            {
+                color = ConsoleColor::Color::Red;
+            }
+
+            // Display Resource Changes
+            std::ostringstream message;
+            message << "\n" << resourceName << " changed from " << previousValue << " to " << currentValue << ".\n";
+
+            ConsoleColor::Print(message.str(), color);
 
             Utilities::PauseConsole();
         }

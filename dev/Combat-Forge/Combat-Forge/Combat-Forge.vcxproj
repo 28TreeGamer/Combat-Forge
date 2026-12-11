@@ -151,6 +151,7 @@
     <ClCompile Include="Health.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Mana.cpp" />
+    <ClCompile Include="MassSimulation.cpp" />
     <ClCompile Include="Resource.cpp" />
     <ClCompile Include="Stamina.cpp" />
     <ClCompile Include="Utilities.cpp" />
@@ -166,12 +167,13 @@
     <ClInclude Include="CombatAI.h" />
     <ClInclude Include="CombatManager.h" />
     <ClInclude Include="CombatSystem.h" />
+    <ClInclude Include="ConsoleColor.h" />
     <ClInclude Include="ConsoleUI.h" />
     <ClInclude Include="Health.h" />
     <ClInclude Include="Mana.h" />
+    <ClInclude Include="MassSimulation.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="Stamina.h" />
-    <ClInclude Include="Testing.h" />
     <ClInclude Include="Utilities.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

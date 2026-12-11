@@ -1,24 +1,22 @@
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
 #include "CombatManager.h"
 #include "CharacterTemplate.h"
 #include "CombatSystem.h"
 #include "CombatAI.h"
 #include "CombatAction.h"
 #include "Utilities.h"
-#include <iostream>
-#include <sstream>
-#include <string>
-#include <vector>
+#include "ConsoleColor.h"
 
-// Defines the functions declared in CombatManager.h.
-// The CombatManager class is responsible for managing combat simulations within the application. 
-// This includes selecting combat participants, starting combat, managing character turns and rounds, executing combat actions, and displaying combat outcomes.
-// The class accesses stored characters through CharacterManager Classes and uses CharacterTemplate Classes to generate temporary opponents.
-// The class uses CombatSystem Classes to calculate and apply damage and healing. It also uses CombatAI Classes to determine which combat actions automated opponents perform.
-// The class uses ConsoleUI Classes to display menus and combat status, and Utilities to receive and validate user input.
-// This class does not maintain its own collection of stored characters or perform its own damage and healing calculations.
-// Its main purpose is to connect the systems needed for combat and manage the flow of combat simulations separately from application and character management.
+// Manages combat simulations between characters.
+// Controls participant selection, turn order, combat actions, and resource regeneration.
+// Works with CharacterManager, CombatSystem, CombatAI, and ConsoleUI to run combat.
 
+//==============================================================================
 //================================ CONSTRUCTOR =================================
+//==============================================================================
 
 CombatManager::CombatManager(ConsoleUI& consoleUI, CharacterManager& characterManager) :
     consoleUI_(consoleUI),
@@ -74,7 +72,7 @@ void CombatManager::StartCharacterCombat(bool isSecondCharacterAI)
     // Validate Character Availability
     if (characters.size() < 2)
     {
-        std::cout << "At least two characters are required.\n";
+        ConsoleColor::Print("At least two characters are required.\n", ConsoleColor::Color::Yellow);
         Utilities::PauseConsole();
         return;
     }
@@ -110,7 +108,7 @@ void CombatManager::StartRandomCombat()
     // Validate Character Availability
     if (characters.empty())
     {
-        std::cout << "At least one character is required.\n";
+        ConsoleColor::Print("At least one character is required.\n", ConsoleColor::Color::Yellow);
         Utilities::PauseConsole();
         return;
     }
@@ -158,7 +156,7 @@ Character* CombatManager::SelectCombatParticipant(const Character* excludedChara
         // Validate Character Pointer
         if (character == nullptr)
         {
-            std::cout << "Invalid character selection.\n";
+            ConsoleColor::Print("Invalid character selection.\n", ConsoleColor::Color::Red);
             Utilities::PauseConsole();
             continue;
         }
@@ -166,7 +164,7 @@ Character* CombatManager::SelectCombatParticipant(const Character* excludedChara
         // Prevent Duplicate Participants
         if (character == excludedCharacter)
         {
-            std::cout << "This character has already been selected.\n";
+            ConsoleColor::Print("This character has already been selected.\n", ConsoleColor::Color::Yellow);
             Utilities::PauseConsole();
             continue;
         }
@@ -174,7 +172,7 @@ Character* CombatManager::SelectCombatParticipant(const Character* excludedChara
         // Prevent Defeated Participants
         if (character->IsDefeated())
         {
-            std::cout << character->GetName() << " is defeated and cannot participate in combat.\n";
+            ConsoleColor::Print(character->GetName() + " is defeated and cannot participate in combat.\n", ConsoleColor::Color::Yellow);
             Utilities::PauseConsole();
             continue;
         }
@@ -187,7 +185,7 @@ Character* CombatManager::SelectCombatParticipant(const Character* excludedChara
 //============================== COMBAT SIMULATION =============================
 //==============================================================================
 
-// Controls combat rounds, character turns, actions, and combat completion.
+// Controls combat rounds, character turns, resource consumption, and combat completion.
 void CombatManager::RunCombatSimulation(Character& firstCharacter, Character& secondCharacter, bool isSecondCharacterAI)
 {
     // Initialize Combat State
@@ -223,7 +221,7 @@ void CombatManager::RunCombatSimulation(Character& firstCharacter, Character& se
             consoleUI_.DisplayCombatStatus(firstCharacter, secondCharacter);
             consoleUI_.DisplayCombatTurn(round, currentCharacter);
             consoleUI_.DisplayCombatActions(firstCharacterAction, secondCharacterAction);
-            consoleUI_.DisplayCombatActionMenu();
+            consoleUI_.DisplayCombatActionMenu(currentCharacter);
 
             // Get User Selection
             int selection = Utilities::GetIntegerInRange("Enter Selection: ", 0, 4);
@@ -246,6 +244,44 @@ void CombatManager::RunCombatSimulation(Character& firstCharacter, Character& se
             case 0:
                 action = CombatAction::EndCombat;
                 break;
+            }
+        }
+
+        // Validate and Consume Combat Resources
+        bool canPerformAction = true;
+        std::string failureMessage;
+
+        switch (action)
+        {
+        case CombatAction::PhysicalAttack:
+            canPerformAction = CombatSystem::ConsumePhysicalAttackCost(currentCharacter);
+            failureMessage = "Insufficient stamina to perform a physical attack.";
+            break;
+        case CombatAction::MagicalAttack:
+            canPerformAction = CombatSystem::ConsumeMagicalAttackCost(currentCharacter);
+            failureMessage = "Insufficient mana to perform a magical attack.";
+            break;
+        case CombatAction::Heal:
+            canPerformAction = CombatSystem::ConsumeHealingCost(currentCharacter);
+            failureMessage = "Insufficient mana to perform a healing action.";
+            break;
+        case CombatAction::PassTurn:
+        case CombatAction::EndCombat:
+            break;
+        }
+
+        // Handle Unsuccessful Combat Actions
+        if (!canPerformAction)
+        {
+            if (isAITurn)
+            {
+                action = CombatAction::PassTurn;
+            }
+            else
+            {
+                ConsoleColor::Print("\n" + failureMessage + "\n", ConsoleColor::Color::Yellow);
+                Utilities::PauseConsole();
+                continue;
             }
         }
 
@@ -287,6 +323,8 @@ void CombatManager::RunCombatSimulation(Character& firstCharacter, Character& se
         {
             if (!isFirstCharacterTurn)
             {
+                firstCharacter.GetStats().RegenerateResources();
+                secondCharacter.GetStats().RegenerateResources();
                 round++;
             }
 
