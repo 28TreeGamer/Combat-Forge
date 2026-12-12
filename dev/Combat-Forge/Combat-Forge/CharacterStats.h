@@ -3,10 +3,11 @@
 #include "Health.h"
 #include "Stamina.h"
 #include "Mana.h"
+#include "CharacterClass.h"
 
 // Manages a character's resources and attributes.
 // Uses the Health, Stamina, and Mana classes to manage individual resources.
-// Provides functions to update attributes, regenerate resources, and restore resources.
+// Provides functions to update attributes, manage resources, and apply progression changes.
 
 class CharacterStats
 {
@@ -45,6 +46,13 @@ public:
     // Resource Management
     void RegenerateResources();
     void RestoreAllResources();
+    void RestoreVictoryResources();
+
+    // Character Progression
+    void ApplyLevelUp();
+    void ApplyLevelDown();
+    void ApplyClassBonus(CharacterClass characterClass);
+    void RemoveClassBonus(CharacterClass characterClass);
 
 private:
     // Resource Fields
@@ -59,4 +67,12 @@ private:
     float vitality_;
     float endurance_;
     float wisdom_;
+
+    // Progression Constants
+    static constexpr float healthLevelBonus_ = 10.0f;
+    static constexpr float staminaLevelBonus_ = 5.0f;
+    static constexpr float manaLevelBonus_ = 5.0f;
+    static constexpr float attributeLevelBonus_ = 1.0f;
+    static constexpr float classAttributeBonus_ = 5.0f;
+    static constexpr float victoryHealthRecovery_ = 0.25f;
 };

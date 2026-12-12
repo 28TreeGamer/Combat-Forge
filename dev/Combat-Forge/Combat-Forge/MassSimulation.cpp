@@ -15,9 +15,9 @@
 // Uses CharacterTemplate, CombatSystem, and CombatAI to simulate battles.
 // Tracks and displays combat outcomes, actions, damage, healing, and resource usage.
 
-//==============================================================================
-//=========================== SIMULATION MANAGEMENT ============================
-//==============================================================================
+//============================================================================================================================================================
+//=========================== SIMULATION MANAGEMENT ==========================================================================================================
+//============================================================================================================================================================
 
 // Executes all standard character class matchups.
 void MassSimulation::RunSimulation() const
@@ -69,7 +69,6 @@ void MassSimulation::RunSimulation() const
 
     DisplaySummary(matchups);
 }
-
 // Executes repeated battles between two character classes.
 MassSimulation::SimulationResults MassSimulation::SimulateMatchup(CharacterClass firstClass, CharacterClass secondClass) const
 {
@@ -85,9 +84,9 @@ MassSimulation::SimulationResults MassSimulation::SimulateMatchup(CharacterClass
     return results;
 }
 
-//==============================================================================
-//============================= COMBAT SIMULATION ==============================
-//==============================================================================
+//============================================================================================================================================================
+//============================= COMBAT SIMULATION ============================================================================================================
+//============================================================================================================================================================
 
 // Executes a complete automated battle.
 void MassSimulation::SimulateBattle(CharacterClass firstClass, CharacterClass secondClass, bool firstStarts, SimulationResults& results) const
@@ -136,7 +135,6 @@ void MassSimulation::SimulateBattle(CharacterClass firstClass, CharacterClass se
     else
         results.draws++;
 }
-
 // Executes an automated combat turn and records resource usage.
 void MassSimulation::SimulateTurn(Character& attacker, Character& target, SimulationResults& results) const
 {
@@ -163,9 +161,9 @@ void MassSimulation::SimulateTurn(Character& attacker, Character& target, Simula
         results.manaDepletions++;
 }
 
-//==============================================================================
-//=============================== COMBAT ACTIONS ===============================
-//==============================================================================
+//============================================================================================================================================================
+//=============================== COMBAT ACTIONS =============================================================================================================
+//============================================================================================================================================================
 
 // Executes the selected combat action and records its results.
 void MassSimulation::ExecuteAction(Character& attacker, Character& target, CombatAction action, SimulationResults& results) const
@@ -219,7 +217,6 @@ void MassSimulation::ExecuteAction(Character& attacker, Character& target, Comba
         throw std::runtime_error("Simulation Error: Invalid combat action.");
     }
 }
-
 // Regenerates character resources and records restored values.
 void MassSimulation::RegenerateResources(Character& character, SimulationResults& results) const
 {
@@ -236,9 +233,9 @@ void MassSimulation::RegenerateResources(Character& character, SimulationResults
     results.manaRegenerated += stats.GetMana().GetCurrentValue() - previousMana;
 }
 
-//==============================================================================
-//============================ SIMULATION REPORTING ============================
-//==============================================================================
+//============================================================================================================================================================
+//============================ SIMULATION REPORTING ==========================================================================================================
+//============================================================================================================================================================
 
 // Displays the collected statistics for a character class matchup.
 void MassSimulation::DisplayResults(const SimulationResults& results, const std::string& firstName, const std::string& secondName, int matchupNumber, int totalMatchups) const
@@ -346,7 +343,6 @@ void MassSimulation::DisplayResults(const SimulationResults& results, const std:
 
     std::cout << std::left << std::defaultfloat << std::setprecision(6);
 }
-
 // Displays a comparison of all simulated character class matchups.
 void MassSimulation::DisplaySummary(const std::vector<MatchupResults>& matchups) const
 {
@@ -453,7 +449,6 @@ void MassSimulation::DisplaySummary(const std::vector<MatchupResults>& matchups)
 
     std::cout << std::left << std::defaultfloat << std::setprecision(6);
 }
-
 // Displays a visual representation of a combat outcome percentage.
 void MassSimulation::DisplayWinRate(const std::string& name, int wins, int battles) const
 {
@@ -498,7 +493,6 @@ void MassSimulation::DisplayWinRate(const std::string& name, int wins, int battl
 
     ConsoleColor::Print(resultOutput.str(), color);
 }
-
 // Displays centered text within the console display width.
 void MassSimulation::DisplayCentered(const std::string& text) const
 {
@@ -507,16 +501,15 @@ void MassSimulation::DisplayCentered(const std::string& text) const
     ConsoleColor::Print(std::string(padding, ' ') + text + "\n", ConsoleColor::Color::Cyan);
 }
 
-//==============================================================================
-//============================ SIMULATION UTILITIES ============================
-//==============================================================================
+//============================================================================================================================================================
+//============================ SIMULATION UTILITIES ==========================================================================================================
+//============================================================================================================================================================
 
 // Calculates a percentage while preventing division by zero.
 float MassSimulation::CalculatePercentage(float value, float total) const
 {
     return total > 0.0f ? (value / total) * 100.0f : 0.0f;
 }
-
 // Returns the display name of a character class.
 std::string MassSimulation::GetCharacterClassName(CharacterClass characterClass) const
 {

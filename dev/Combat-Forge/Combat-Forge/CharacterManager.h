@@ -29,7 +29,7 @@ public:
 
 private:
     // Character Management
-    void SelectCharacterClass(Character& character);
+    bool SelectCharacterClass(Character& character);
     void CharacterMenu(Character& character);
 
     // Fields

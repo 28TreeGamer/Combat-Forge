@@ -9,17 +9,17 @@
 // Allows users to edit character names, resources, and attributes.
 // Works with ConsoleUI and Utilities to display menus and receive user input.
 
-//==============================================================================
-//================================ CONSTRUCTOR =================================
-//==============================================================================
+//============================================================================================================================================================
+//================================ CONSTRUCTOR ===============================================================================================================
+//============================================================================================================================================================
 
 CharacterEditor::CharacterEditor(ConsoleUI& consoleUI) :
     consoleUI_(consoleUI)
 {}
 
-//==============================================================================
-//============================= CHARACTER EDITING ==============================
-//==============================================================================
+//============================================================================================================================================================
+//============================= CHARACTER EDITING ============================================================================================================
+//============================================================================================================================================================
 
 // Displays the character editing menu and handles user selections.
 void CharacterEditor::EditCharacter(Character& character)
@@ -58,7 +58,6 @@ void CharacterEditor::EditCharacter(Character& character)
         }
     }
 }
-
 // Updates the selected character's name.
 void CharacterEditor::EditCharacterName(Character& character)
 {
@@ -78,9 +77,9 @@ void CharacterEditor::EditCharacterName(Character& character)
     Utilities::PauseConsole();
 }
 
-//==============================================================================
-//=========================== RESOURCE STAT EDITING ============================
-//==============================================================================
+//============================================================================================================================================================
+//=========================== RESOURCE STAT EDITING ==========================================================================================================
+//============================================================================================================================================================
 
 // Allows the user to select which resource stats to edit.
 void CharacterEditor::EditResourceStats(Character& character)
@@ -122,7 +121,6 @@ void CharacterEditor::EditResourceStats(Character& character)
         }
     }
 }
-
 // Updates the maximum value or regeneration rate of a selected resource.
 void CharacterEditor::EditResourceStat(Resource& resource, const std::string& resourceName)
 {
@@ -178,9 +176,9 @@ void CharacterEditor::EditResourceStat(Resource& resource, const std::string& re
     }
 }
 
-//==============================================================================
-//============================= ATTRIBUTE EDITING ==============================
-//==============================================================================
+//============================================================================================================================================================
+//============================= ATTRIBUTE EDITING ============================================================================================================
+//============================================================================================================================================================
 
 // Allows the user to select which character attribute to edit.
 void CharacterEditor::EditCharacterAttributes(Character& character)
@@ -209,7 +207,6 @@ void CharacterEditor::EditCharacterAttributes(Character& character)
         }
     }
 }
-
 // Retrieves and updates the selected character attribute.
 void CharacterEditor::EditCharacterAttribute(Character& character, int selection)
 {
@@ -301,9 +298,9 @@ void CharacterEditor::EditCharacterAttribute(Character& character, int selection
     Utilities::PauseConsole();
 }
 
-//==============================================================================
-//============================ RESOURCE MANAGEMENT =============================
-//==============================================================================
+//============================================================================================================================================================
+//============================ RESOURCE MANAGEMENT ===========================================================================================================
+//============================================================================================================================================================
 
 // Allows the user to modify, regenerate, or restore character resources.
 void CharacterEditor::ManageResources(Character& character)
@@ -365,7 +362,6 @@ void CharacterEditor::ManageResources(Character& character)
         }
     }
 }
-
 // Handles individual resource modification and displays the resulting changes.
 void CharacterEditor::ModifyResource(Resource& resource, const std::string& resourceName)
 {

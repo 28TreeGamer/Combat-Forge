@@ -3,8 +3,8 @@
 #include <string>
 #include <vector>
 #include "Character.h"
-#include "Resource.h"
 #include "ConsoleColor.h"
+#include "Resource.h"
 
 // Manages the visual presentation of the program.
 // Displays menus, character information, resource bars, and combat results.
@@ -45,6 +45,8 @@ public:
     void DisplayCombatTurn(int round, const Character& currentCharacter) const;
     void DisplayCombatActions(const std::string& firstCharacterAction, const std::string& secondCharacterAction) const;
     void DisplayCombatOutcome(const Character& firstCharacter, const Character& secondCharacter) const;
+    void DisplayPlayerDeath(const Character& character) const;
+    void DisplayCharacterProgression(const Character& previousCharacter, const Character& character) const;
 
 private:
     // Resource Progress Bars

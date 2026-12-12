@@ -1,31 +1,33 @@
+#include "CombatManager.h"
+
 #include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
-#include "CombatManager.h"
+
 #include "CharacterTemplate.h"
-#include "CombatSystem.h"
-#include "CombatAI.h"
 #include "CombatAction.h"
-#include "Utilities.h"
+#include "CombatAI.h"
+#include "CombatSystem.h"
 #include "ConsoleColor.h"
+#include "Utilities.h"
 
 // Manages combat simulations between characters.
-// Controls participant selection, turn order, combat actions, and resource regeneration.
+// Controls participant selection, turn order, combat actions, and character progression.
 // Works with CharacterManager, CombatSystem, CombatAI, and ConsoleUI to run combat.
 
-//==============================================================================
-//================================ CONSTRUCTOR =================================
-//==============================================================================
+//============================================================================================================================================================
+//================================ CONSTRUCTOR ===============================================================================================================
+//============================================================================================================================================================
 
 CombatManager::CombatManager(ConsoleUI& consoleUI, CharacterManager& characterManager) :
     consoleUI_(consoleUI),
     characterManager_(characterManager)
 {}
 
-//==============================================================================
-//============================= COMBAT MANAGEMENT ==============================
-//==============================================================================
+//============================================================================================================================================================
+//============================= COMBAT MANAGEMENT ============================================================================================================
+//============================================================================================================================================================
 
 // Displays the available combat simulation options.
 void CombatManager::CombatSimulationMenu()
@@ -60,7 +62,6 @@ void CombatManager::CombatSimulationMenu()
         }
     }
 }
-
 // Starts combat between two characters stored in CharacterManager.
 void CombatManager::StartCharacterCombat(bool isSecondCharacterAI)
 {
@@ -96,7 +97,6 @@ void CombatManager::StartCharacterCombat(bool isSecondCharacterAI)
     // Start Combat
     RunCombatSimulation(*firstCharacter, *secondCharacter, isSecondCharacterAI);
 }
-
 // Starts combat between a stored character and a randomly generated opponent.
 void CombatManager::StartRandomCombat()
 {
@@ -125,9 +125,8 @@ void CombatManager::StartRandomCombat()
     Character opponent = CharacterTemplate::GenerateRandomOpponent();
 
     // Start Combat
-    RunCombatSimulation(*selectedCharacter, opponent, true);
+    RunCombatSimulation(*selectedCharacter, opponent, true, true);
 }
-
 // Allows the user to select a valid character to participate in combat.
 Character* CombatManager::SelectCombatParticipant(const Character* excludedCharacter) const
 {
@@ -181,12 +180,12 @@ Character* CombatManager::SelectCombatParticipant(const Character* excludedChara
     }
 }
 
-//==============================================================================
-//============================== COMBAT SIMULATION =============================
-//==============================================================================
+//============================================================================================================================================================
+//============================== COMBAT SIMULATION ===========================================================================================================
+//============================================================================================================================================================
 
 // Controls combat rounds, character turns, resource consumption, and combat completion.
-void CombatManager::RunCombatSimulation(Character& firstCharacter, Character& secondCharacter, bool isSecondCharacterAI)
+void CombatManager::RunCombatSimulation(Character& firstCharacter, Character& secondCharacter, bool isSecondCharacterAI, bool isRandomOpponent)
 {
     // Initialize Combat State
     bool isCombatActive = true;
@@ -338,12 +337,75 @@ void CombatManager::RunCombatSimulation(Character& firstCharacter, Character& se
     consoleUI_.DisplayCombatActions(firstCharacterAction, secondCharacterAction);
     consoleUI_.DisplayCombatOutcome(firstCharacter, secondCharacter);
 
+    // Process Combat Progression
+    if (isCombatActive)
+    {
+        ProcessCombatOutcome(firstCharacter, secondCharacter, isSecondCharacterAI, isRandomOpponent);
+    }
+
     Utilities::PauseConsole();
 }
+// Processes character progression and recovery after completed combat.
+void CombatManager::ProcessCombatOutcome(Character& firstCharacter, Character& secondCharacter, bool isSecondCharacterAI, bool isRandomOpponent)
+{
+    // Validate Combat Outcome
+    bool isFirstCharacterDefeated = firstCharacter.IsDefeated();
+    bool isSecondCharacterDefeated = secondCharacter.IsDefeated();
 
-//==============================================================================
-//=============================== COMBAT ACTIONS ===============================
-//==============================================================================
+    if (isFirstCharacterDefeated == isSecondCharacterDefeated)
+    {
+        return;
+    }
+
+    // Store Previous Character States
+    const Character previousFirstCharacter = firstCharacter;
+    const Character previousSecondCharacter = secondCharacter;
+
+    // Display Player Death
+    if (isFirstCharacterDefeated)
+    {
+        consoleUI_.DisplayPlayerDeath(firstCharacter);
+    }
+    else if (!isSecondCharacterAI)
+    {
+        consoleUI_.DisplayPlayerDeath(secondCharacter);
+    }
+
+    // Process First Character Progression
+    if (isFirstCharacterDefeated)
+    {
+        firstCharacter.RecordLoss();
+    }
+    else
+    {
+        firstCharacter.RecordWin();
+    }
+
+    // Process Second Character Progression
+    if (!isRandomOpponent)
+    {
+        if (isSecondCharacterDefeated)
+        {
+            secondCharacter.RecordLoss();
+        }
+        else
+        {
+            secondCharacter.RecordWin();
+        }
+    }
+
+    // Display Character Progression
+    consoleUI_.DisplayCharacterProgression(previousFirstCharacter, firstCharacter);
+
+    if (!isRandomOpponent)
+    {
+        consoleUI_.DisplayCharacterProgression(previousSecondCharacter, secondCharacter);
+    }
+}
+
+//============================================================================================================================================================
+//=============================== COMBAT ACTIONS =============================================================================================================
+//============================================================================================================================================================
 
 // Calculates and applies physical damage to the target character.
 std::string CombatManager::PerformPhysicalAttack(Character& attacker, Character& target)
@@ -358,7 +420,6 @@ std::string CombatManager::PerformPhysicalAttack(Character& attacker, Character&
 
     return result.str();
 }
-
 // Calculates and applies magical damage to the target character.
 std::string CombatManager::PerformMagicalAttack(Character& attacker, Character& target)
 {
@@ -372,7 +433,6 @@ std::string CombatManager::PerformMagicalAttack(Character& attacker, Character& 
 
     return result.str();
 }
-
 // Calculates and restores health to the character performing the healing action.
 std::string CombatManager::PerformHealing(Character& healer)
 {

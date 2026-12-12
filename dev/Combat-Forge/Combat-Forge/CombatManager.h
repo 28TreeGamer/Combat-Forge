@@ -1,12 +1,12 @@
 #pragma once
 
 #include <string>
-#include "Character.h"
 #include "ConsoleUI.h"
 #include "CharacterManager.h"
+#include "Character.h"
 
 // Manages combat simulations between characters.
-// Controls participant selection, turn order, combat actions, and resource regeneration.
+// Controls participant selection, turn order, combat actions, and character progression.
 // Works with CharacterManager, CombatSystem, CombatAI, and ConsoleUI to run combat.
 
 class CombatManager
@@ -25,7 +25,8 @@ private:
     Character* SelectCombatParticipant(const Character* excludedCharacter = nullptr) const;
 
     // Combat Simulation
-    void RunCombatSimulation(Character& firstCharacter, Character& secondCharacter, bool isSecondCharacterAI = false);
+    void RunCombatSimulation(Character& firstCharacter, Character& secondCharacter, bool isSecondCharacterAI = false, bool isRandomOpponent = false);
+    void ProcessCombatOutcome(Character& firstCharacter, Character& secondCharacter, bool isSecondCharacterAI, bool isRandomOpponent);
 
     // Combat Actions
     std::string PerformPhysicalAttack(Character& attacker, Character& target);

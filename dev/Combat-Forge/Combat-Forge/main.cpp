@@ -8,12 +8,8 @@
 #include "MassSimulation.h"
 #include "Utilities.h"
 
-// Serves as the entry point for the Combat Forge application.
-// The main function is responsible for controlling the application, managing the main menu, and determining when the application starts and exits.
-// The function creates and maintains instances of ConsoleUI Class, CharacterEditor Class, CharacterManager Class, CombatManager Class, and MassSimulation Class.
-// The function uses Utilities Class to receive and validate user input and ConsoleColor namespace to visually distinguish application messages.
-// Exception handling is used to catch unexpected errors and safely terminate the application.
-// Its main purpose is to connect the different systems within the application and control how the user moves between them.
+// Initializes the character management, combat management, and mass simulation systems.
+// Controls the main menu, program flow, and exception handling.
 
 int main()
 {

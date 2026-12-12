@@ -9,9 +9,9 @@
 // Stores characters in a vector to maintain the character list.
 // Works with ConsoleUI and CharacterEditor to display and edit characters.
 
-//==============================================================================
-//================================ CONSTRUCTOR =================================
-//==============================================================================
+//============================================================================================================================================================
+//================================ CONSTRUCTOR ===============================================================================================================
+//============================================================================================================================================================
 
 CharacterManager::CharacterManager(ConsoleUI& consoleUI, CharacterEditor& characterEditor) :
     consoleUI_(consoleUI),
@@ -19,52 +19,65 @@ CharacterManager::CharacterManager(ConsoleUI& consoleUI, CharacterEditor& charac
     characters_()
 {}
 
-//==============================================================================
-//============================= CHARACTER CREATION =============================
-//==============================================================================
+//============================================================================================================================================================
+//============================= CHARACTER CREATION ===========================================================================================================
+//============================================================================================================================================================
 
 // Creates a character, assigns a class, and adds it to character storage.
 void CharacterManager::CreateCharacter()
 {
     // Display UI
     Utilities::ClearConsole();
-    ConsoleColor::Print("===== CREATE CHARACTER =====\n\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("        CREATE CHARACTER\n", ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("==================================\n\n", ConsoleColor::Color::Gray);
 
     // Get Character Name
-    std::string name = Utilities::GetStringInput("Enter Character Name: ");
+    std::string name = Utilities::GetStringInput("Enter Character Name (0 to Cancel): ");
+
+    // Cancel Character Creation
+    if (name == "0")
+    {
+        ConsoleColor::Print("\nCharacter creation cancelled.\n", ConsoleColor::Color::Gray);
+        Utilities::PauseConsole();
+        return;
+    }
 
     // Create Character
     Character character(name);
-    SelectCharacterClass(character);
+
+    // Select Character Class
+    if (!SelectCharacterClass(character))
+    {
+        ConsoleColor::Print("\nCharacter creation cancelled.\n", ConsoleColor::Color::Gray);
+        Utilities::PauseConsole();
+        return;
+    }
 
     // Store Character
     characters_.push_back(character);
 
     // Display Result
-    Utilities::ClearConsole();
-
     if (character.GetCharacterClass() == CharacterClass::None)
     {
-        ConsoleColor::Print(character.GetName() + " has been successfully created with no assigned class.\n", ConsoleColor::Color::Green);
+        ConsoleColor::Print("\n" + character.GetName() + " has been successfully created with no assigned class.\n", ConsoleColor::Color::Green);
     }
     else
     {
-        ConsoleColor::Print(character.GetName() + " has been successfully created as a " + character.GetCharacterClassName() + " Class.\n", ConsoleColor::Color::Green);
+        ConsoleColor::Print("\n" + character.GetName() + " has been successfully created as a " + character.GetCharacterClassName() + " Class.\n", ConsoleColor::Color::Green);
     }
 
     Utilities::PauseConsole();
 }
-
-// Assigns a character class and allows customization when selected.
-void CharacterManager::SelectCharacterClass(Character& character)
+// Assigns a character class and returns whether class selection was completed.
+bool CharacterManager::SelectCharacterClass(Character& character)
 {
     // Display Menu UI
-    Utilities::ClearConsole();
+    std::cout << "\n";
     consoleUI_.DisplayCharacterClassMenu();
-    std::cout << "Character: " << character.GetName() << "\n\n";
 
     // Get User Selection
-    int selection = Utilities::GetIntegerInRange("Enter Selection: ", 0, 4);
+    int selection = Utilities::GetIntegerInRange("Enter Selection: ", 0, 5);
 
     // Process Menu Selection
     switch (selection)
@@ -82,22 +95,25 @@ void CharacterManager::SelectCharacterClass(Character& character)
     case 4:
         CharacterTemplate::ApplyTemplate(character, CharacterClass::Ranger);
         break;
-    case 0:
+    case 5:
         CharacterTemplate::ApplyTemplate(character, CharacterClass::None);
         break;
+    case 0:
+        return false;
     }
+
+    return true;
 }
 
-//==============================================================================
-//============================ CHARACTER MANAGEMENT ============================
-//==============================================================================
+//============================================================================================================================================================
+//============================ CHARACTER MANAGEMENT ==========================================================================================================
+//============================================================================================================================================================
 
 // Displays all characters stored in CharacterManager.
 void CharacterManager::ViewAllCharacters() const
 {
     consoleUI_.DisplayCharacterList(characters_);
 }
-
 // Allows the user to select a stored character for management.
 void CharacterManager::SelectCharacter()
 {
@@ -139,7 +155,6 @@ void CharacterManager::SelectCharacter()
     // Open Character Menu
     CharacterMenu(*character);
 }
-
 // Removes a selected character after receiving user confirmation.
 void CharacterManager::RemoveCharacter()
 {
@@ -187,9 +202,9 @@ void CharacterManager::RemoveCharacter()
     Utilities::PauseConsole();
 }
 
-//==============================================================================
-//============================== CHARACTER MENU ================================
-//==============================================================================
+//============================================================================================================================================================
+//============================== CHARACTER MENU ==============================================================================================================
+//============================================================================================================================================================
 
 // Displays the selected character menu and handles user selections.
 void CharacterManager::CharacterMenu(Character& character)
@@ -229,9 +244,9 @@ void CharacterManager::CharacterMenu(Character& character)
     }
 }
 
-//==============================================================================
-//============================ CHARACTER RETRIEVAL =============================
-//==============================================================================
+//============================================================================================================================================================
+//============================ CHARACTER RETRIEVAL ===========================================================================================================
+//============================================================================================================================================================
 
 // Returns a pointer to the selected character if the index is valid.
 Character* CharacterManager::GetCharacter(int index)
@@ -244,7 +259,6 @@ Character* CharacterManager::GetCharacter(int index)
     // Retrieve Character Address
     return &characters_[index];
 }
-
 // Returns a read-only pointer to the selected character if the index is valid.
 const Character* CharacterManager::GetCharacter(int index) const
 {

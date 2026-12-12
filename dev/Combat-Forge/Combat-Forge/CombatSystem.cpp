@@ -16,7 +16,6 @@ float CombatSystem::CalculatePhysicalDamage(const Character& attacker, float bas
     float damage = std::max(0.0f, baseDamage) + (stats.GetStrength() * physicalDamageMultiplier_);
     return std::max(0.0f, damage);
 }
-
 // Calculates magical damage based on base damage and the attacker's intelligence.
 float CombatSystem::CalculateMagicalDamage(const Character& attacker, float baseDamage)
 {
@@ -60,7 +59,6 @@ float CombatSystem::ApplyDamage(Character& target, float damage)
     // Return Actual Damage
     return previousHealth - health.GetCurrentValue();
 }
-
 // Applies healing to the target and returns the actual amount of health restored.
 float CombatSystem::ApplyHealing(Character& target, float healing)
 {
@@ -90,13 +88,11 @@ bool CombatSystem::CanPerformPhysicalAttack(const Character& attacker)
 {
     return attacker.GetStats().GetStamina().CanConsumeResource(physicalAttackCost_);
 }
-
 // Determines whether the attacker has enough mana to perform a magical attack.
 bool CombatSystem::CanPerformMagicalAttack(const Character& attacker)
 {
     return attacker.GetStats().GetMana().CanConsumeResource(magicalAttackCost_);
 }
-
 // Determines whether the healer has enough mana to perform a healing action.
 bool CombatSystem::CanPerformHealing(const Character& healer)
 {
@@ -112,13 +108,11 @@ bool CombatSystem::ConsumePhysicalAttackCost(Character& attacker)
 {
     return attacker.GetStats().GetStamina().ConsumeResource(physicalAttackCost_);
 }
-
 // Consumes the mana required to perform a magical attack.
 bool CombatSystem::ConsumeMagicalAttackCost(Character& attacker)
 {
     return attacker.GetStats().GetMana().ConsumeResource(magicalAttackCost_);
 }
-
 // Consumes the mana required to perform a healing action.
 bool CombatSystem::ConsumeHealingCost(Character& healer)
 {

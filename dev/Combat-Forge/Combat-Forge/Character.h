@@ -5,8 +5,8 @@
 #include "CharacterClass.h"
 
 // Represents an individual character within the program.
-// Stores the character's name, class, and stats.
-// Uses CharacterStats to manage resources and attributes.
+// Stores the character's name, class, stats, and combat progression.
+// Uses CharacterStats to manage resources, attributes, and progression rewards.
 
 class Character
 {
@@ -24,6 +24,13 @@ public:
     CharacterClass GetCharacterClass() const;
     std::string GetCharacterClassName() const;
 
+    // Progression Getters
+    int GetLevel() const;
+    int GetWins() const;
+    int GetLosses() const;
+    int GetTotalBattles() const;
+    float GetWinRate() const;
+
     // Setters
     void SetName(const std::string& name);
     void SetCharacterClass(CharacterClass characterClass);
@@ -32,8 +39,20 @@ public:
     bool IsAlive() const;
     bool IsDefeated() const;
 
+    // Character Progression
+    void RecordWin();
+    void RecordLoss();
+    void LevelUp();
+    void LevelDown();
+
 private:
+    // Character Fields
     std::string name_;
     CharacterStats stats_;
     CharacterClass characterClass_;
+
+    // Progression Fields
+    int level_ = 1;
+    int wins_ = 0;
+    int losses_ = 0;
 };
