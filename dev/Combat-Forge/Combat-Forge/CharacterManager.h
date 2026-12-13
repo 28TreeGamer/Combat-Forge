@@ -18,6 +18,7 @@ public:
     // Character Management
     void CreateCharacter();
     void ViewAllCharacters() const;
+    void BrowseCharacters() const;
     void SelectCharacter();
     void RemoveCharacter();
 

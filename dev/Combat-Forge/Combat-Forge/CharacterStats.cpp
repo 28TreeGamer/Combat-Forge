@@ -21,6 +21,7 @@ CharacterStats::CharacterStats() :
     endurance_(10.0f),
     wisdom_(10.0f)
 {}
+
 // Overloaded Constructors
 CharacterStats::CharacterStats(const Health& health, const Stamina& stamina, const Mana& mana) :
     health_(health),
@@ -53,6 +54,7 @@ CharacterStats::CharacterStats(const Health& health, const Stamina& stamina, con
 Health& CharacterStats::GetHealth() { return health_; }
 Stamina& CharacterStats::GetStamina() { return stamina_; }
 Mana& CharacterStats::GetMana() { return mana_; }
+
 // Const Resource Getters
 const Health& CharacterStats::GetHealth() const { return health_; }
 const Stamina& CharacterStats::GetStamina() const { return stamina_; }
@@ -69,6 +71,7 @@ float CharacterStats::GetIntelligence() const { return intelligence_; }
 float CharacterStats::GetVitality() const { return vitality_; }
 float CharacterStats::GetEndurance() const { return endurance_; }
 float CharacterStats::GetWisdom() const { return wisdom_; }
+
 // Attribute Setters (Clamped to Zero or Greater)
 void CharacterStats::SetStrength(float strength) { strength_ = std::max(0.0f, strength); }
 void CharacterStats::SetDexterity(float dexterity) { dexterity_ = std::max(0.0f, dexterity); }
@@ -88,6 +91,7 @@ void CharacterStats::RegenerateResources()
     stamina_.RegenerateResource();
     mana_.RegenerateResource();
 }
+
 // Restores all character resources to their maximum values.
 void CharacterStats::RestoreAllResources()
 {
@@ -95,6 +99,7 @@ void CharacterStats::RestoreAllResources()
     stamina_.SetCurrentValue(stamina_.GetMaxValue());
     mana_.SetCurrentValue(mana_.GetMaxValue());
 }
+
 // Restores stamina, mana, and a portion of health after a victory.
 void CharacterStats::RestoreVictoryResources()
 {
@@ -123,6 +128,7 @@ void CharacterStats::ApplyLevelUp()
     SetEndurance(endurance_ + attributeLevelBonus_);
     SetWisdom(wisdom_ + attributeLevelBonus_);
 }
+
 // Removes universal resource and attribute bonuses.
 void CharacterStats::ApplyLevelDown()
 {
@@ -139,6 +145,7 @@ void CharacterStats::ApplyLevelDown()
     SetEndurance(endurance_ - attributeLevelBonus_);
     SetWisdom(wisdom_ - attributeLevelBonus_);
 }
+
 // Applies an additional attribute bonus based on character class.
 void CharacterStats::ApplyClassBonus(CharacterClass characterClass)
 {
@@ -162,6 +169,7 @@ void CharacterStats::ApplyClassBonus(CharacterClass characterClass)
         break;
     }
 }
+
 // Removes the additional attribute bonus based on character class.
 void CharacterStats::RemoveClassBonus(CharacterClass characterClass)
 {

@@ -58,6 +58,7 @@ void CharacterEditor::EditCharacter(Character& character)
         }
     }
 }
+
 // Updates the selected character's name.
 void CharacterEditor::EditCharacterName(Character& character)
 {
@@ -121,6 +122,7 @@ void CharacterEditor::EditResourceStats(Character& character)
         }
     }
 }
+
 // Updates the maximum value or regeneration rate of a selected resource.
 void CharacterEditor::EditResourceStat(Resource& resource, const std::string& resourceName)
 {
@@ -207,6 +209,7 @@ void CharacterEditor::EditCharacterAttributes(Character& character)
         }
     }
 }
+
 // Retrieves and updates the selected character attribute.
 void CharacterEditor::EditCharacterAttribute(Character& character, int selection)
 {
@@ -362,6 +365,7 @@ void CharacterEditor::ManageResources(Character& character)
         }
     }
 }
+
 // Handles individual resource modification and displays the resulting changes.
 void CharacterEditor::ModifyResource(Resource& resource, const std::string& resourceName)
 {

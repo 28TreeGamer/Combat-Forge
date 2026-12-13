@@ -26,6 +26,7 @@ void CharacterTemplate::ApplyTemplate( Character& character, CharacterClass char
         break;
     }
 }
+
 // Class Templates
 void CharacterTemplate::ApplyWarriorTemplate(Character& character)
 {
@@ -78,6 +79,7 @@ void CharacterTemplate::ApplyMageTemplate(Character& character)
     stats.SetEndurance(5.0f);
     stats.SetWisdom(20.0f);
 }
+
 // Random Character Generation
 CharacterClass CharacterTemplate::GetRandomClass()
 {

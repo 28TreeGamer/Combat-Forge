@@ -50,6 +50,7 @@ int Utilities::GetIntegerInput(const std::string& prompt)
         }
     }
 }
+
 // Retrieves an integer within the specified range.
 int Utilities::GetIntegerInRange(const std::string& prompt, int min, int max)
 {
@@ -70,6 +71,7 @@ int Utilities::GetIntegerInRange(const std::string& prompt, int min, int max)
         ConsoleColor::Print(message.str(), ConsoleColor::Color::Yellow);
     }
 }
+
 // Retrieves and validates floating-point input.
 float Utilities::GetFloatInput(const std::string& prompt)
 {
@@ -102,6 +104,7 @@ float Utilities::GetFloatInput(const std::string& prompt)
         }
     }
 }
+
 // Retrieves a floating-point number within the specified range.
 float Utilities::GetFloatInRange(const std::string& prompt, float min, float max)
 {
@@ -122,6 +125,7 @@ float Utilities::GetFloatInRange(const std::string& prompt, float min, float max
         ConsoleColor::Print(message.str(), ConsoleColor::Color::Yellow);
     }
 }
+
 // Retrieves and validates nonempty string input.
 std::string Utilities::GetStringInput(const std::string& prompt)
 {
@@ -140,6 +144,7 @@ std::string Utilities::GetStringInput(const std::string& prompt)
         ConsoleColor::Print("Input cannot be empty. Please try again.\n", ConsoleColor::Color::Red);
     }
 }
+
 // Retrieves and validates a yes or no confirmation.
 bool Utilities::GetConfirmation(const std::string& prompt)
 {
@@ -167,6 +172,7 @@ void Utilities::ClearConsole()
 {
     std::system("cls");
 }
+
 // Pauses the application until the user presses Enter.
 void Utilities::PauseConsole()
 {

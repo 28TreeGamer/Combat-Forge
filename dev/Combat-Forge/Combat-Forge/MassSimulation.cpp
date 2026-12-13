@@ -69,6 +69,7 @@ void MassSimulation::RunSimulation() const
 
     DisplaySummary(matchups);
 }
+
 // Executes repeated battles between two character classes.
 MassSimulation::SimulationResults MassSimulation::SimulateMatchup(CharacterClass firstClass, CharacterClass secondClass) const
 {
@@ -135,6 +136,7 @@ void MassSimulation::SimulateBattle(CharacterClass firstClass, CharacterClass se
     else
         results.draws++;
 }
+
 // Executes an automated combat turn and records resource usage.
 void MassSimulation::SimulateTurn(Character& attacker, Character& target, SimulationResults& results) const
 {
@@ -217,6 +219,7 @@ void MassSimulation::ExecuteAction(Character& attacker, Character& target, Comba
         throw std::runtime_error("Simulation Error: Invalid combat action.");
     }
 }
+
 // Regenerates character resources and records restored values.
 void MassSimulation::RegenerateResources(Character& character, SimulationResults& results) const
 {
@@ -343,6 +346,7 @@ void MassSimulation::DisplayResults(const SimulationResults& results, const std:
 
     std::cout << std::left << std::defaultfloat << std::setprecision(6);
 }
+
 // Displays a comparison of all simulated character class matchups.
 void MassSimulation::DisplaySummary(const std::vector<MatchupResults>& matchups) const
 {
@@ -449,6 +453,7 @@ void MassSimulation::DisplaySummary(const std::vector<MatchupResults>& matchups)
 
     std::cout << std::left << std::defaultfloat << std::setprecision(6);
 }
+
 // Displays a visual representation of a combat outcome percentage.
 void MassSimulation::DisplayWinRate(const std::string& name, int wins, int battles) const
 {
@@ -493,6 +498,7 @@ void MassSimulation::DisplayWinRate(const std::string& name, int wins, int battl
 
     ConsoleColor::Print(resultOutput.str(), color);
 }
+
 // Displays centered text within the console display width.
 void MassSimulation::DisplayCentered(const std::string& text) const
 {
@@ -510,6 +516,7 @@ float MassSimulation::CalculatePercentage(float value, float total) const
 {
     return total > 0.0f ? (value / total) * 100.0f : 0.0f;
 }
+
 // Returns the display name of a character class.
 std::string MassSimulation::GetCharacterClassName(CharacterClass characterClass) const
 {

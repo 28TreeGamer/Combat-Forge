@@ -62,6 +62,7 @@ void CombatManager::CombatSimulationMenu()
         }
     }
 }
+
 // Starts combat between two characters stored in CharacterManager.
 void CombatManager::StartCharacterCombat(bool isSecondCharacterAI)
 {
@@ -97,6 +98,7 @@ void CombatManager::StartCharacterCombat(bool isSecondCharacterAI)
     // Start Combat
     RunCombatSimulation(*firstCharacter, *secondCharacter, isSecondCharacterAI);
 }
+
 // Starts combat between a stored character and a randomly generated opponent.
 void CombatManager::StartRandomCombat()
 {
@@ -127,6 +129,7 @@ void CombatManager::StartRandomCombat()
     // Start Combat
     RunCombatSimulation(*selectedCharacter, opponent, true, true);
 }
+
 // Allows the user to select a valid character to participate in combat.
 Character* CombatManager::SelectCombatParticipant(const Character* excludedCharacter) const
 {
@@ -241,6 +244,10 @@ void CombatManager::RunCombatSimulation(Character& firstCharacter, Character& se
                 action = CombatAction::PassTurn;
                 break;
             case 0:
+                if (!Utilities::GetConfirmation("Are you sure you want to end combat?"))
+                {
+                    continue;
+                }
                 action = CombatAction::EndCombat;
                 break;
             }
@@ -345,6 +352,7 @@ void CombatManager::RunCombatSimulation(Character& firstCharacter, Character& se
 
     Utilities::PauseConsole();
 }
+
 // Processes character progression and recovery after completed combat.
 void CombatManager::ProcessCombatOutcome(Character& firstCharacter, Character& secondCharacter, bool isSecondCharacterAI, bool isRandomOpponent)
 {
@@ -420,6 +428,7 @@ std::string CombatManager::PerformPhysicalAttack(Character& attacker, Character&
 
     return result.str();
 }
+
 // Calculates and applies magical damage to the target character.
 std::string CombatManager::PerformMagicalAttack(Character& attacker, Character& target)
 {
@@ -433,6 +442,7 @@ std::string CombatManager::PerformMagicalAttack(Character& attacker, Character& 
 
     return result.str();
 }
+
 // Calculates and restores health to the character performing the healing action.
 std::string CombatManager::PerformHealing(Character& healer)
 {

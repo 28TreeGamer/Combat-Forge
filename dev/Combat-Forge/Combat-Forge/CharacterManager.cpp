@@ -28,9 +28,9 @@ void CharacterManager::CreateCharacter()
 {
     // Display UI
     Utilities::ClearConsole();
-    ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
-    ConsoleColor::Print("        CREATE CHARACTER\n", ConsoleColor::Color::Cyan);
-    ConsoleColor::Print("==================================\n\n", ConsoleColor::Color::Gray);
+    ConsoleColor::Print("==================================\n",     ConsoleColor::Color::Gray);
+    ConsoleColor::Print("        CREATE CHARACTER\n",               ConsoleColor::Color::Cyan);
+    ConsoleColor::Print("==================================\n\n",   ConsoleColor::Color::Gray);
 
     // Get Character Name
     std::string name = Utilities::GetStringInput("Enter Character Name (0 to Cancel): ");
@@ -114,6 +114,60 @@ void CharacterManager::ViewAllCharacters() const
 {
     consoleUI_.DisplayCharacterList(characters_);
 }
+
+// Allows the user to browse stored characters and view their stats.
+void CharacterManager::BrowseCharacters() const
+{
+    // Validate Character Availability
+    if (characters_.empty())
+    {
+        Utilities::ClearConsole();
+        ConsoleColor::Print("No characters are available.\n", ConsoleColor::Color::Yellow);
+        Utilities::PauseConsole();
+        return;
+    }
+
+    // Initialize Menu State
+    bool isBrowsingCharacters = true;
+
+    while (isBrowsingCharacters)
+    {
+        // Display Character List
+        Utilities::ClearConsole();
+        ViewAllCharacters();
+
+        // Display Menu Instructions
+        std::cout << "\nSelect a character to view their stats.\n";
+        ConsoleColor::Print("0. Return to Main Menu\n\n", ConsoleColor::Color::Gray);
+
+        // Get User Selection
+        int selection = Utilities::GetIntegerInRange("Enter Selection: ", 0, static_cast<int>(characters_.size()));
+
+        // Return to Main Menu
+        if (selection == 0)
+        {
+            isBrowsingCharacters = false;
+            continue;
+        }
+
+        // Retrieve Selected Character
+        const Character* character = GetCharacter(selection - 1);
+
+        // Validate Character Pointer
+        if (character == nullptr)
+        {
+            ConsoleColor::Print("Invalid character selection.\n", ConsoleColor::Color::Red);
+            Utilities::PauseConsole();
+            continue;
+        }
+
+        // Display Character Stats
+        Utilities::ClearConsole();
+        consoleUI_.DisplayCharacterStats(*character);
+        Utilities::PauseConsole();
+    }
+}
+
 // Allows the user to select a stored character for management.
 void CharacterManager::SelectCharacter()
 {
@@ -155,6 +209,7 @@ void CharacterManager::SelectCharacter()
     // Open Character Menu
     CharacterMenu(*character);
 }
+
 // Removes a selected character after receiving user confirmation.
 void CharacterManager::RemoveCharacter()
 {
@@ -218,7 +273,8 @@ void CharacterManager::CharacterMenu(Character& character)
         Utilities::ClearConsole();
         consoleUI_.DisplayCharacterMenu();
         std::cout << "Selected Character: " << character.GetName() << "\n";
-        std::cout << "Class: " << character.GetCharacterClassName() << "\n\n";
+        std::cout << "Class: " << character.GetCharacterClassName() << "\n";
+        std::cout << "Level: " << character.GetLevel() << "\n\n";
 
         // Get User Selection
         int selection = Utilities::GetIntegerInRange("Enter Selection: ", 0, 3);
@@ -259,6 +315,7 @@ Character* CharacterManager::GetCharacter(int index)
     // Retrieve Character Address
     return &characters_[index];
 }
+
 // Returns a read-only pointer to the selected character if the index is valid.
 const Character* CharacterManager::GetCharacter(int index) const
 {

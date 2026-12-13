@@ -41,9 +41,7 @@ int main()
                 characterManager.CreateCharacter();
                 break;
             case 2:
-                Utilities::ClearConsole();
-                characterManager.ViewAllCharacters();
-                Utilities::PauseConsole();
+                characterManager.BrowseCharacters();
                 break;
             case 3:
                 characterManager.SelectCharacter();

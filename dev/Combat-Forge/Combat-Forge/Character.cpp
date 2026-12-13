@@ -13,16 +13,19 @@ Character::Character() :
     stats_(),
     characterClass_(CharacterClass::None)
 {}
+
 Character::Character(const std::string& name) :
     name_(name),
     stats_(),
     characterClass_(CharacterClass::None)
 {}
+
 Character::Character(const std::string& name, const CharacterStats& stats) :
     name_(name),
     stats_(stats),
     characterClass_(CharacterClass::None)
 {}
+
 Character::Character(const std::string& name, CharacterClass characterClass) :
     name_(name),
     stats_(),
@@ -59,12 +62,14 @@ std::string Character::GetCharacterClassName() const
         return "None";
     }
 }
+
 // Setters
 void Character::SetName(const std::string& name) { name_ = name; }
 void Character::SetCharacterClass(CharacterClass characterClass)
 {
     characterClass_ = characterClass;
 }
+
 // Character Status
 bool Character::IsAlive() const { return stats_.GetHealth().IsAlive(); }
 bool Character::IsDefeated() const { return stats_.GetHealth().IsDefeated(); }
@@ -78,6 +83,7 @@ int Character::GetLevel() const { return level_; }
 int Character::GetWins() const { return wins_; }
 int Character::GetLosses() const { return losses_; }
 int Character::GetTotalBattles() const { return wins_ + losses_; }
+
 // Calculates the percentage of completed battles won.
 float Character::GetWinRate() const
 {
@@ -90,6 +96,7 @@ float Character::GetWinRate() const
 
     return static_cast<float>(wins_) / totalBattles * 100.0f;
 }
+
 // Records a victory and applies progression rewards.
 void Character::RecordWin()
 {
@@ -98,6 +105,7 @@ void Character::RecordWin()
     LevelUp();
     stats_.RestoreVictoryResources();
 }
+
 // Records a combat defeat and applies defeat consequences.
 void Character::RecordLoss()
 {
@@ -106,6 +114,7 @@ void Character::RecordLoss()
     LevelDown();
     stats_.RestoreAllResources();
 }
+
 // Increases the character level and applies stat bonuses.
 void Character::LevelUp()
 {
@@ -114,6 +123,7 @@ void Character::LevelUp()
     stats_.ApplyLevelUp();
     stats_.ApplyClassBonus(characterClass_);
 }
+
 // Decreases the character level and removes stat bonuses.
 void Character::LevelDown()
 {
