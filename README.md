@@ -84,18 +84,23 @@ My focus has been on improving class structure and readability and reducing unne
 3. Level Up Goal
 My main goal this week is to improve my code organization skills. So far, I have created file filters to organize related files, added detailed comments explaining class responsibilities and functions, and created comment dividers to separate sections within larger files. I have also moved functionality into appropriately named classes and files. I plan to continue applying these practices as I add new functionality to the project.
 ### Week 3 Standup
-**Overview**
+
+1. **Overview**
 This past week, I refactored my existing code, improved organization, and expanded Combat Forge's functionality. I spent much of my time splitting TestingSandbox into smaller classes, each with its own responsibilities. After refactoring, I focused on combat resource management, character progression, large-scale combat simulations, and improving the program's presentation and usability.
-**Improvements**
+
+2. **Improvements**
 I separated TestingSandbox into three new classes: CharacterManager, CharacterEditor, and CombatManager. I expanded ConsoleUI to separate the program's visual presentation from its functionality. I implemented pointer-based character selection, combat resource consumption and regeneration, and character progression through level-ups, level-downs, and class-specific bonuses.
 I implemented a large-scale automated combat simulation for QA testing and character class balancing. To improve the user experience, I added colored console output, resource progress bars, additional character information, improved menu navigation, and expanded input validation. I created Visual Studio filters to organize my files and added comments and section dividers to improve code readability and organization.
-**Challenges**
+
+3. **Challenges**
 The biggest challenge this week was refactoring TestingSandbox. Because it interacted with most of my other files and essentially held the program together, changes often caused errors elsewhere. As I separated its functionality into different classes, I had to update includes and rework how certain functions were called.
 At one point, I accidentally moved code into CombatManager instead of CharacterManager. This caused even more errors and took me some time to realize what I had done. While resolving these issues, I started adding comments and section dividers because I was getting tired of losing track of functions or accidentally placing code in the wrong location.
-**Accomplishments**
+
+4. **Accomplishments**
 My biggest accomplishment this week was learning how to implement a large-scale automated combat simulation. I have worked in Unreal Engine for several years. Still, I have never implemented a testing system capable of running simulations at this scale, and in my previous experience with combat testing and QA, the player or QA tester typically had to run each test and record the results manually. Although I could implement logs to record what happened during testing, the tests themselves still needed to be performed manually.
 With MassSimulation, I could simulate 600 battles with a single button press. By running the simulation multiple times and recording the results, I gathered data from 30,000 simulated battles in about one minute. Although I encountered several errors during development, the implementation was not nearly as difficult as I expected. Once I figured out how to implement it, the system worked almost perfectly. Learning how to create this type of automated testing system was my biggest improvement this week, and I would like to explore it further and potentially apply it to future Unreal Engine projects.
-**Next Steps**
+
+5. **Next Steps**
 My primary goals for Week 4 are to implement a save-and-load system, improve character progression, and expand and balance combat.
 I want to replace the current level-up and level-down system with experience-based progression and implement an endless combat mode where players fight increasingly difficult enemies and encounter bosses.
 I would also like to implement attribute-based resource regeneration and combat calculations to give each attribute a more meaningful purpose. My stretch goals include critical hits, accuracy, evasion, damage resistances, damage vulnerabilities, and additional combat mechanics. Depending on the remaining development time, I would like to expand the mass combat simulation to collect more detailed stats and assist with final combat balancing and QA testing.
