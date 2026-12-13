@@ -2,6 +2,10 @@
 
 #include <string>
 
+// Provides reusable input validation and console functions.
+// Uses exception handling to validate user input and prevent invalid selections.
+// Provides functions to clear and pause the console.
+
 class Utilities
 {
 public:

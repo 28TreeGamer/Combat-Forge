@@ -1,7 +1,3 @@
-> Use this worksheet to plan the next phase of your project **before you begin coding**
-> Be clear, specific, and intentional—this will guide your development this week.
-
----
 ## 📌 Project Overview
 
 **Project Name:**

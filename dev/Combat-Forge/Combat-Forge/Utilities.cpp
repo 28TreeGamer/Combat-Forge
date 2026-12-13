@@ -1,10 +1,21 @@
-#include "Utilities.h"
 #include <iostream>
 #include <stdexcept>
+#include <sstream>
+#include <string>
 #include <cmath>
 #include <cstdlib>
+#include "Utilities.h"
+#include "ConsoleColor.h"
 
-// Input Validation
+// Provides reusable input validation and console functions.
+// Uses exception handling to validate user input and prevent invalid selections.
+// Provides functions to clear and pause the console.
+
+//============================================================================================================================================================
+//============================== INPUT VALIDATION ============================================================================================================
+//============================================================================================================================================================
+
+// Retrieves and validates integer input.
 int Utilities::GetIntegerInput(const std::string& prompt)
 {
     while (true)
@@ -17,7 +28,6 @@ int Utilities::GetIntegerInput(const std::string& prompt)
         {
             throw std::runtime_error("Input stream closed.");
         }
-
         try
         {
             std::size_t position = 0;
@@ -32,52 +42,47 @@ int Utilities::GetIntegerInput(const std::string& prompt)
         }
         catch (const std::invalid_argument&)
         {
-            std::cout << "Invalid input. Please enter a whole number."
-                << std::endl;
+            ConsoleColor::Print("Invalid input. Please enter a whole number.\n", ConsoleColor::Color::Red);
         }
         catch (const std::out_of_range&)
         {
-            std::cout << "Number is out of range. Please try again."
-                << std::endl;
+            ConsoleColor::Print("Number is out of range. Please try again.\n", ConsoleColor::Color::Yellow);
         }
     }
 }
 
-int Utilities::GetIntegerInRange(
-    const std::string& prompt, int min, int max)
+// Retrieves an integer within the specified range.
+int Utilities::GetIntegerInRange(const std::string& prompt, int min, int max)
 {
     if (min > max)
     {
         throw std::invalid_argument("Invalid range.");
     }
-
     while (true)
     {
         int value = GetIntegerInput(prompt);
-
         if (value >= min && value <= max)
         {
             return value;
         }
+        std::ostringstream message;
+        message << "Please enter a number between " << min << " and " << max << ".\n";
 
-        std::cout << "Please enter a number between "
-            << min << " and " << max << "." << std::endl;
+        ConsoleColor::Print(message.str(), ConsoleColor::Color::Yellow);
     }
 }
 
+// Retrieves and validates floating-point input.
 float Utilities::GetFloatInput(const std::string& prompt)
 {
     while (true)
     {
         std::string input;
-
         std::cout << prompt;
-
         if (!std::getline(std::cin, input))
         {
             throw std::runtime_error("Input stream closed.");
         }
-
         try
         {
             std::size_t position = 0;
@@ -87,30 +92,26 @@ float Utilities::GetFloatInput(const std::string& prompt)
             {
                 throw std::invalid_argument("Invalid number.");
             }
-
             return value;
         }
         catch (const std::invalid_argument&)
         {
-            std::cout << "Invalid input. Please enter a valid number."
-                << std::endl;
+            ConsoleColor::Print("Invalid input. Please enter a valid number.\n", ConsoleColor::Color::Red);
         }
         catch (const std::out_of_range&)
         {
-            std::cout << "Number is out of range. Please try again."
-                << std::endl;
+            ConsoleColor::Print("Number is out of range. Please try again.\n", ConsoleColor::Color::Yellow);
         }
     }
 }
 
-float Utilities::GetFloatInRange(
-    const std::string& prompt, float min, float max)
+// Retrieves a floating-point number within the specified range.
+float Utilities::GetFloatInRange(const std::string& prompt, float min, float max)
 {
     if (!std::isfinite(min) || !std::isfinite(max) || min > max)
     {
         throw std::invalid_argument("Invalid range.");
     }
-
     while (true)
     {
         float value = GetFloatInput(prompt);
@@ -119,69 +120,64 @@ float Utilities::GetFloatInRange(
         {
             return value;
         }
-
-        std::cout << "Please enter a number between "
-            << min << " and " << max << "." << std::endl;
+        std::ostringstream message;
+        message << "Please enter a number between " << min << " and " << max << ".\n";
+        ConsoleColor::Print(message.str(), ConsoleColor::Color::Yellow);
     }
 }
 
+// Retrieves and validates nonempty string input.
 std::string Utilities::GetStringInput(const std::string& prompt)
 {
     while (true)
     {
         std::string input;
-
         std::cout << prompt;
-
         if (!std::getline(std::cin, input))
         {
             throw std::runtime_error("Input stream closed.");
         }
-
         if (input.find_first_not_of(" \t\r\n") != std::string::npos)
         {
             return input;
         }
-
-        std::cout << "Input cannot be empty. Please try again."
-            << std::endl;
+        ConsoleColor::Print("Input cannot be empty. Please try again.\n", ConsoleColor::Color::Red);
     }
 }
 
+// Retrieves and validates a yes or no confirmation.
 bool Utilities::GetConfirmation(const std::string& prompt)
 {
     while (true)
     {
         std::string input = GetStringInput(prompt + " (Y/N): ");
-
-        if (input == "Y" || input == "y")
+        if (input == "Y" || input == "y" || input == "Yes" || input == "yes" || input == "YES")
         {
             return true;
         }
-
-        if (input == "N" || input == "n")
+        if (input == "N" || input == "n" || input == "No" || input == "no" || input == "NO")
         {
             return false;
         }
-
-        std::cout << "Invalid input. Please enter Y or N."
-            << std::endl;
+        ConsoleColor::Print("Invalid input. Please enter Y, Yes, N, or No.\n", ConsoleColor::Color::Red);
     }
 }
 
-// Console Utilities
+//============================================================================================================================================================
+//============================== CONSOLE UTILITIES ===========================================================================================================
+//============================================================================================================================================================
+
+// Clears the console display.
 void Utilities::ClearConsole()
 {
     std::system("cls");
 }
 
+// Pauses the application until the user presses Enter.
 void Utilities::PauseConsole()
 {
     std::string input;
-
-    std::cout << std::endl;
-    std::cout << "Press Enter to continue...";
-
+    ConsoleColor::Print("\nPress Enter to continue...", ConsoleColor::Color::Gray);
     if (!std::getline(std::cin, input))
     {
         throw std::runtime_error("Input stream closed.");

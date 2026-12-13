@@ -1,9 +1,12 @@
 #include "CharacterTemplate.h"
 #include <random>
 
+// Provides predefined stats for different character classes.
+// Assigns resources and attributes based on the selected character class.
+// Uses these templates to create random opponents for combat.
+
 // Template Management
-void CharacterTemplate::ApplyTemplate(
-    Character& character, CharacterClass characterClass)
+void CharacterTemplate::ApplyTemplate( Character& character, CharacterClass characterClass)
 {
     character.SetCharacterClass(characterClass);
 
@@ -12,15 +15,12 @@ void CharacterTemplate::ApplyTemplate(
     case CharacterClass::Warrior:
         ApplyWarriorTemplate(character);
         break;
-
     case CharacterClass::Ranger:
         ApplyRangerTemplate(character);
         break;
-
     case CharacterClass::Mage:
         ApplyMageTemplate(character);
         break;
-
     case CharacterClass::Custom:
     case CharacterClass::None:
         break;
@@ -45,7 +45,6 @@ void CharacterTemplate::ApplyWarriorTemplate(Character& character)
     stats.SetEndurance(15.0f);
     stats.SetWisdom(5.0f);
 }
-
 void CharacterTemplate::ApplyRangerTemplate(Character& character)
 {
     CharacterStats& stats = character.GetStats();
@@ -63,7 +62,6 @@ void CharacterTemplate::ApplyRangerTemplate(Character& character)
     stats.SetEndurance(15.0f);
     stats.SetWisdom(10.0f);
 }
-
 void CharacterTemplate::ApplyMageTemplate(Character& character)
 {
     CharacterStats& stats = character.GetStats();
@@ -102,7 +100,6 @@ CharacterClass CharacterTemplate::GetRandomClass()
         return CharacterClass::Mage;
     }
 }
-
 Character CharacterTemplate::GenerateRandomOpponent()
 {
     Character opponent("Random Opponent");

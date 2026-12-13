@@ -1,5 +1,9 @@
 #include "Resource.h"
 
+// Provides the base functionality for all character resources.
+// Manages current values, maximum values, and regeneration rates.
+// Provides functions to consume, restore, and regenerate resources while maintaining valid values.
+
 // Default Constructor
 Resource::Resource() : 
     currentValue(100.0f),

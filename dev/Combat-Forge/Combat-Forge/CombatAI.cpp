@@ -1,23 +1,34 @@
 #include "CombatAI.h"
+#include "CombatSystem.h"
 #include <random>
 
-// Combat Decision
+// Controls combat decisions for AI opponents.
+// Uses weighted probabilities based on character class and current health.
+// Uses CombatSystem to determine which actions the character can perform.
+
+//==============================================================================
+//=============================== COMBAT DECISION ==============================
+//==============================================================================
+
+// Selects a combat action based on character class, health, and available resources.
 CombatAction CombatAI::SelectAction(const Character& character)
 {
+    // Validate Character Status
     if (character.IsDefeated())
     {
         return CombatAction::PassTurn;
     }
+
+    // Retrieve Character Health
     const Health& health = character.GetStats().GetHealth();
     float healthPercentage = health.GetCurrentValue() / health.GetMaxValue();
+
+    // Initialize Action Weights
     int physicalWeight = 0;
     int magicalWeight = 0;
     int healingWeight = 0;
 
-    GetActionWeights(character.GetCharacterClass(),
-        physicalWeight,
-        magicalWeight,
-        healingWeight);
+    GetActionWeights(character.GetCharacterClass(), physicalWeight, magicalWeight, healingWeight);
 
     // Adjust Healing Probability
     if (health.IsFull())
@@ -33,6 +44,26 @@ CombatAction CombatAI::SelectAction(const Character& character)
         healingWeight *= 3;
     }
 
+    // Validate Available Combat Resources
+    if (!CombatSystem::CanPerformPhysicalAttack(character))
+    {
+        physicalWeight = 0;
+    }
+    if (!CombatSystem::CanPerformMagicalAttack(character))
+    {
+        magicalWeight = 0;
+    }
+    if (!CombatSystem::CanPerformHealing(character))
+    {
+        healingWeight = 0;
+    }
+
+    // Pass Turn When No Actions Are Available
+    if (physicalWeight == 0 && magicalWeight == 0 && healingWeight == 0)
+    {
+        return CombatAction::PassTurn;
+    }
+
     // Random Action Selection
     static std::random_device randomDevice;
     static std::mt19937 generator(randomDevice());
@@ -44,6 +75,7 @@ CombatAction CombatAI::SelectAction(const Character& character)
             static_cast<double>(healingWeight)
         });
 
+    // Return Selected Combat Action
     switch (distribution(generator))
     {
     case 0:
@@ -60,12 +92,12 @@ CombatAction CombatAI::SelectAction(const Character& character)
     }
 }
 
-// Action Probabilities
-void CombatAI::GetActionWeights(
-    CharacterClass characterClass,
-    int& physicalWeight,
-    int& magicalWeight,
-    int& healingWeight)
+//==============================================================================
+//============================== ACTION PROBABILITIES ==========================
+//==============================================================================
+
+// Assigns base combat action weights based on the character class.
+void CombatAI::GetActionWeights(CharacterClass characterClass, int& physicalWeight, int& magicalWeight, int& healingWeight)
 {
     switch (characterClass)
     {
