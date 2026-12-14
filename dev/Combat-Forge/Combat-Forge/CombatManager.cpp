@@ -409,6 +409,9 @@ void CombatManager::ProcessCombatOutcome(Character& firstCharacter, Character& s
     {
         consoleUI_.DisplayCharacterProgression(previousSecondCharacter, secondCharacter);
     }
+
+    // Save Character Progression
+    characterManager_.SaveCharacters();
 }
 
 //============================================================================================================================================================

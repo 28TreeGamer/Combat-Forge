@@ -153,6 +153,7 @@
     <ClCompile Include="Mana.cpp" />
     <ClCompile Include="MassSimulation.cpp" />
     <ClCompile Include="Resource.cpp" />
+    <ClCompile Include="SaveManager.cpp" />
     <ClCompile Include="Stamina.cpp" />
     <ClCompile Include="Utilities.cpp" />
   </ItemGroup>
@@ -173,6 +174,7 @@
     <ClInclude Include="Mana.h" />
     <ClInclude Include="MassSimulation.h" />
     <ClInclude Include="Resource.h" />
+    <ClInclude Include="SaveManager.h" />
     <ClInclude Include="Stamina.h" />
     <ClInclude Include="Utilities.h" />
   </ItemGroup>

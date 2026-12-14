@@ -22,6 +22,13 @@ int main()
         CombatManager combatManager(consoleUI, characterManager);
         MassSimulation massSimulation;
 
+        // Load Saved Characters
+        if (!characterManager.LoadCharacters())
+        {
+            Utilities::PauseConsole();
+            return 1;
+        }
+
         // Initialize Application State
         bool isRunning = true;
 

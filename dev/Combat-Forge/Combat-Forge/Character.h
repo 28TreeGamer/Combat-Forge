@@ -34,6 +34,7 @@ public:
     // Setters
     void SetName(const std::string& name);
     void SetCharacterClass(CharacterClass characterClass);
+    void SetProgression(int level, int wins, int losses);
 
     // Character Status
     bool IsAlive() const;
@@ -44,6 +45,7 @@ public:
     void RecordLoss();
     void LevelUp();
     void LevelDown();
+    
 
 private:
     // Character Fields

@@ -22,10 +22,11 @@ CharacterEditor::CharacterEditor(ConsoleUI& consoleUI) :
 //============================================================================================================================================================
 
 // Displays the character editing menu and handles user selections.
-void CharacterEditor::EditCharacter(Character& character)
+bool CharacterEditor::EditCharacter(Character& character)
 {
     // Initialize Menu State
     bool isEditingCharacter = true;
+    bool hasChanges = false;
 
     while (isEditingCharacter)
     {
@@ -41,15 +42,24 @@ void CharacterEditor::EditCharacter(Character& character)
         switch (selection)
         {
         case 1:
-            EditCharacterName(character);
+            if (EditCharacterName(character))
+            {
+                hasChanges = true;
+            }
             break;
 
         case 2:
-            EditResourceStats(character);
+            if (EditResourceStats(character))
+            {
+                hasChanges = true;
+            }
             break;
 
         case 3:
-            EditCharacterAttributes(character);
+            if (EditCharacterAttributes(character))
+            {
+                hasChanges = true;
+            }
             break;
 
         case 0:
@@ -57,14 +67,18 @@ void CharacterEditor::EditCharacter(Character& character)
             break;
         }
     }
+    return hasChanges;
 }
 
 // Updates the selected character's name.
-void CharacterEditor::EditCharacterName(Character& character)
+bool CharacterEditor::EditCharacterName(Character& character)
 {
     // Display UI
     Utilities::ClearConsole();
     consoleUI_.DisplayCharacterNameEdit(character);
+
+    // Store Previous Character Name
+    const std::string previousName = character.GetName();
 
     // Get User Input
     std::string newName = Utilities::GetStringInput("Enter New Name: ");
@@ -76,6 +90,8 @@ void CharacterEditor::EditCharacterName(Character& character)
     ConsoleColor::Print("\nCharacter name successfully updated to " + character.GetName() + ".\n", ConsoleColor::Color::Green);
 
     Utilities::PauseConsole();
+
+    return character.GetName() != previousName;
 }
 
 //============================================================================================================================================================
@@ -83,10 +99,11 @@ void CharacterEditor::EditCharacterName(Character& character)
 //============================================================================================================================================================
 
 // Allows the user to select which resource stats to edit.
-void CharacterEditor::EditResourceStats(Character& character)
+bool CharacterEditor::EditResourceStats(Character& character)
 {
     // Initialize Menu State
     bool isEditingResources = true;
+    bool hasChanges = false;
 
     // Retrieve Character Stats
     CharacterStats& stats = character.GetStats();
@@ -105,15 +122,24 @@ void CharacterEditor::EditResourceStats(Character& character)
         switch (selection)
         {
         case 1:
-            EditResourceStat(stats.GetHealth(), "Health");
+            if (EditResourceStat(stats.GetHealth(), "Health"))
+            {
+                hasChanges = true;
+            }
             break;
 
         case 2:
-            EditResourceStat(stats.GetStamina(), "Stamina");
+            if (EditResourceStat(stats.GetStamina(), "Stamina"))
+            {
+                hasChanges = true;
+            }
             break;
 
         case 3:
-            EditResourceStat(stats.GetMana(), "Mana");
+            if (EditResourceStat(stats.GetMana(), "Mana"))
+            {
+                hasChanges = true;
+            }
             break;
 
         case 0:
@@ -121,13 +147,15 @@ void CharacterEditor::EditResourceStats(Character& character)
             break;
         }
     }
+    return hasChanges;
 }
 
 // Updates the maximum value or regeneration rate of a selected resource.
-void CharacterEditor::EditResourceStat(Resource& resource, const std::string& resourceName)
+bool CharacterEditor::EditResourceStat(Resource& resource, const std::string& resourceName)
 {
     // Initialize Menu State
     bool isEditingResource = true;
+    bool hasChanges = false;
 
     while (isEditingResource)
     {
@@ -143,11 +171,21 @@ void CharacterEditor::EditResourceStat(Resource& resource, const std::string& re
         {
         case 1:
         {
+            // Store Previous Resource Values
+            float previousMaxValue = resource.GetMaxValue();
+            float previousCurrentValue = resource.GetCurrentValue();
+
             // Get New Maximum Value
             float newValue = Utilities::GetFloatInRange("Enter New Maximum Value: ", 0.0f, 999999.0f);
 
             // Update Maximum Value
             resource.SetMaxValue(newValue);
+
+            // Check for Resource Changes
+            if (resource.GetMaxValue() != previousMaxValue || resource.GetCurrentValue() != previousCurrentValue)
+            {
+                hasChanges = true;
+            }
 
             // Display Result
             ConsoleColor::Print(resourceName + " maximum value successfully updated.\n", ConsoleColor::Color::Green);
@@ -158,11 +196,20 @@ void CharacterEditor::EditResourceStat(Resource& resource, const std::string& re
 
         case 2:
         {
+            // Store Previous Regeneration Rate
+            float previousRegenRate = resource.GetRegenRate();
+
             // Get New Regeneration Rate
             float newValue = Utilities::GetFloatInRange("Enter New Regeneration Rate: ", 0.0f, 999999.0f);
 
             // Update Regeneration Rate
             resource.SetRegenRate(newValue);
+
+            // Check for Resource Changes
+            if (resource.GetRegenRate() != previousRegenRate)
+            {
+                hasChanges = true;
+            }
 
             // Display Result
             ConsoleColor::Print(resourceName + " regeneration rate successfully updated.\n", ConsoleColor::Color::Green);
@@ -176,6 +223,8 @@ void CharacterEditor::EditResourceStat(Resource& resource, const std::string& re
             break;
         }
     }
+
+    return hasChanges;
 }
 
 //============================================================================================================================================================
@@ -183,10 +232,11 @@ void CharacterEditor::EditResourceStat(Resource& resource, const std::string& re
 //============================================================================================================================================================
 
 // Allows the user to select which character attribute to edit.
-void CharacterEditor::EditCharacterAttributes(Character& character)
+bool CharacterEditor::EditCharacterAttributes(Character& character)
 {
     // Initialize Menu State
     bool isEditingAttributes = true;
+    bool hasChanges = false;
 
     while (isEditingAttributes)
     {
@@ -205,13 +255,18 @@ void CharacterEditor::EditCharacterAttributes(Character& character)
         }
         else
         {
-            EditCharacterAttribute(character, selection);
+            if (EditCharacterAttribute(character, selection))
+            {
+                hasChanges = true;
+            }
         }
     }
+
+    return hasChanges;
 }
 
 // Retrieves and updates the selected character attribute.
-void CharacterEditor::EditCharacterAttribute(Character& character, int selection)
+bool CharacterEditor::EditCharacterAttribute(Character& character, int selection)
 {
     // Prepare Attribute Information
     Utilities::ClearConsole();
@@ -255,7 +310,7 @@ void CharacterEditor::EditCharacterAttribute(Character& character, int selection
         break;
 
     default:
-        return;
+        return false;
     }
 
     // Display Selected Attribute
@@ -299,6 +354,8 @@ void CharacterEditor::EditCharacterAttribute(Character& character, int selection
     ConsoleColor::Print(message.str(), ConsoleColor::Color::Green);
 
     Utilities::PauseConsole();
+
+    return newValue != currentValue;
 }
 
 //============================================================================================================================================================
@@ -306,10 +363,11 @@ void CharacterEditor::EditCharacterAttribute(Character& character, int selection
 //============================================================================================================================================================
 
 // Allows the user to modify, regenerate, or restore character resources.
-void CharacterEditor::ManageResources(Character& character)
+bool CharacterEditor::ManageResources(Character& character)
 {
     // Initialize Menu State
     bool isManagingResources = true;
+    bool hasChanges = false;
 
     // Retrieve Character Stats
     CharacterStats& stats = character.GetStats();
@@ -324,24 +382,46 @@ void CharacterEditor::ManageResources(Character& character)
         // Get User Selection
         int selection = Utilities::GetIntegerInRange("Enter Selection: ", 0, 5);
 
+        // Store Previous Resource Values
+        float previousHealth = stats.GetHealth().GetCurrentValue();
+        float previousStamina = stats.GetStamina().GetCurrentValue();
+        float previousMana = stats.GetMana().GetCurrentValue();
+
         // Process Menu Selection
         switch (selection)
         {
         case 1:
-            ModifyResource(stats.GetHealth(), "Health");
+            if (ModifyResource(stats.GetHealth(), "Health"))
+            {
+                hasChanges = true;
+            }
             break;
 
         case 2:
-            ModifyResource(stats.GetStamina(), "Stamina");
+            if (ModifyResource(stats.GetStamina(), "Stamina"))
+            {
+                hasChanges = true;
+            }
             break;
 
         case 3:
-            ModifyResource(stats.GetMana(), "Mana");
+            if (ModifyResource(stats.GetMana(), "Mana"))
+            {
+                hasChanges = true;
+            }
             break;
 
         case 4:
             // Regenerate All Resources
             stats.RegenerateResources();
+
+            // Check for Resource Changes
+            if (stats.GetHealth().GetCurrentValue() != previousHealth ||
+                stats.GetStamina().GetCurrentValue() != previousStamina ||
+                stats.GetMana().GetCurrentValue() != previousMana)
+            {
+                hasChanges = true;
+            }
 
             // Display Result
             ConsoleColor::Print("All resources have been regenerated.\n", ConsoleColor::Color::Green);
@@ -352,6 +432,14 @@ void CharacterEditor::ManageResources(Character& character)
         case 5:
             // Restore All Resources
             stats.RestoreAllResources();
+
+            // Check for Resource Changes
+            if (stats.GetHealth().GetCurrentValue() != previousHealth ||
+                stats.GetStamina().GetCurrentValue() != previousStamina ||
+                stats.GetMana().GetCurrentValue() != previousMana)
+            {
+                hasChanges = true;
+            }
 
             // Display Result
             ConsoleColor::Print("All resources have been fully restored.\n", ConsoleColor::Color::Green);
@@ -364,13 +452,16 @@ void CharacterEditor::ManageResources(Character& character)
             break;
         }
     }
+
+    return hasChanges;
 }
 
 // Handles individual resource modification and displays the resulting changes.
-void CharacterEditor::ModifyResource(Resource& resource, const std::string& resourceName)
+bool CharacterEditor::ModifyResource(Resource& resource, const std::string& resourceName)
 {
     // Initialize Menu State
     bool isModifyingResource = true;
+    bool hasChanges = false;
 
     while (isModifyingResource)
     {
@@ -440,6 +531,12 @@ void CharacterEditor::ModifyResource(Resource& resource, const std::string& reso
         {
             float currentValue = resource.GetCurrentValue();
 
+            // Check for Resource Changes
+            if (currentValue != previousValue)
+            {
+                hasChanges = true;
+            }
+
             // Determine Resource Change Color
             ConsoleColor::Color color = ConsoleColor::Color::Gray;
 
@@ -461,4 +558,6 @@ void CharacterEditor::ModifyResource(Resource& resource, const std::string& reso
             Utilities::PauseConsole();
         }
     }
+
+    return hasChanges;
 }

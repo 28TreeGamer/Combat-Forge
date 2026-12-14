@@ -16,25 +16,25 @@ public:
     CharacterEditor(ConsoleUI& consoleUI);
 
     // Character Editing
-    void EditCharacter(Character& character);
+    bool EditCharacter(Character& character);
 
     // Resource Management
-    void ManageResources(Character& character);
+    bool ManageResources(Character& character);
 
 private:
     // Character Editing
-    void EditCharacterName(Character& character);
+    bool EditCharacterName(Character& character);
 
     // Resource Stat Editing
-    void EditResourceStats(Character& character);
-    void EditResourceStat(Resource& resource, const std::string& resourceName);
+    bool EditResourceStats(Character& character);
+    bool EditResourceStat(Resource& resource, const std::string& resourceName);
 
     // Attribute Editing
-    void EditCharacterAttributes(Character& character);
-    void EditCharacterAttribute(Character& character, int selection);
+    bool EditCharacterAttributes(Character& character);
+    bool EditCharacterAttribute(Character& character, int selection);
 
     // Resource Management
-    void ModifyResource(Resource& resource, const std::string& resourceName);
+    bool ModifyResource(Resource& resource, const std::string& resourceName);
 
     // Fields
     ConsoleUI& consoleUI_;
