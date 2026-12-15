@@ -2,7 +2,7 @@
 
 #include <string>
 #include "CharacterStats.h"
-#include "CharacterClass.h"
+#include "EnumLibrary.h"
 
 // Represents an individual character within the program.
 // Stores the character's name, class, stats, and combat progression.

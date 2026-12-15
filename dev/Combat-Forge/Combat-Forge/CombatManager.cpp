@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "CharacterTemplate.h"
-#include "CombatAction.h"
+#include "EnumLibrary.h"
 #include "CombatAI.h"
 #include "CombatSystem.h"
 #include "ConsoleColor.h"

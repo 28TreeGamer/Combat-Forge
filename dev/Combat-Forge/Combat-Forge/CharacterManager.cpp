@@ -2,6 +2,10 @@
 #include <string>
 #include "CharacterManager.h"
 #include "CharacterTemplate.h"
+#include "CharacterEditor.h"
+#include "Character.h"
+#include "ConsoleUI.h"
+#include "EnumLibrary.h"
 #include "Utilities.h"
 #include "ConsoleColor.h"
 
@@ -59,20 +63,34 @@ void CharacterManager::CreateCharacter()
     // Store Character
     characters_.push_back(character);
 
-    // Display Result
-    if (character.GetCharacterClass() == CharacterClass::None)
+    // Save Characters
+    if (!SaveCharacters())
     {
-        ConsoleColor::Print("\n" + character.GetName() + " has been successfully created with no assigned class.\n", ConsoleColor::Color::Green);
+        characters_.pop_back();
+        Utilities::PauseConsole();
+        return;
+    }
+
+    // Retrieve Stored Character
+    Character& storedCharacter = characters_.back();
+
+    // Display Result
+    if (storedCharacter.GetCharacterClass() == CharacterClass::None)
+    {
+        ConsoleColor::Print("\n" + storedCharacter.GetName() + " has been successfully created with no assigned class.\n", ConsoleColor::Color::Green);
     }
     else
     {
-        ConsoleColor::Print("\n" + character.GetName() + " has been successfully created as a " + character.GetCharacterClassName() + " Class.\n", ConsoleColor::Color::Green);
+        ConsoleColor::Print("\n" + storedCharacter.GetName() + " has been successfully created as a " + storedCharacter.GetCharacterClassName() + " Class.\n", ConsoleColor::Color::Green);
     }
 
-    // Save Characters
-    SaveCharacters();
-
     Utilities::PauseConsole();
+
+    // Customize Character
+    if (storedCharacter.GetCharacterClass() == CharacterClass::Custom)
+    {
+        characterEditor_.EditCharacter(storedCharacter, characters_);
+    }
 }
 
 // Assigns a character class and returns whether class selection was completed.
@@ -90,7 +108,6 @@ bool CharacterManager::SelectCharacterClass(Character& character)
     {
     case 1:
         CharacterTemplate::ApplyTemplate(character, CharacterClass::Custom);
-        characterEditor_.EditCharacter(character);
         break;
     case 2:
         CharacterTemplate::ApplyTemplate(character, CharacterClass::Warrior);
@@ -252,12 +269,22 @@ void CharacterManager::RemoveCharacter()
     // Process Character Removal
     if (confirmed)
     {
+        // Preserve Character
+        Character removedCharacter = characters_[selection - 1];
+
+        // Remove Character
         characters_.erase(characters_.begin() + (selection - 1));
 
-        ConsoleColor::Print(name + " has been successfully removed.\n", ConsoleColor::Color::Green);
-
         // Save Characters
-        SaveCharacters();
+        if (SaveCharacters())
+        {
+            ConsoleColor::Print(name + " has been successfully removed.\n", ConsoleColor::Color::Green);
+        }
+        else
+        {
+            // Restore Character
+            characters_.insert(characters_.begin() + (selection - 1), removedCharacter);
+        }
     }
     else
     {
@@ -330,24 +357,22 @@ void CharacterManager::CharacterMenu(Character& character)
             consoleUI_.DisplayCharacterStats(character);
             Utilities::PauseConsole();
             break;
+
         case 2:
-            if (characterEditor_.EditCharacter(character))
-            {
-                SaveCharacters();
-            }
+            characterEditor_.EditCharacter(character, characters_);
             break;
+
         case 3:
-            if (characterEditor_.ManageResources(character))
-            {
-                SaveCharacters();
-            }
+            characterEditor_.ManageResources(character, characters_);
             break;
+
         case 0:
             isManagingCharacter = false;
             break;
         }
     }
 }
+
 //============================================================================================================================================================
 //============================ CHARACTER RETRIEVAL ===========================================================================================================
 //============================================================================================================================================================

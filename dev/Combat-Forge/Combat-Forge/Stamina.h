@@ -1,16 +1,21 @@
 #pragma once
+
 #include "Resource.h"
+
+// Represents a character's stamina resource.
+// Provides a check for whether stamina is exhausted.
 
 class Stamina : public Resource
 {
 public:
-    // Default Constructor
-    Stamina();
+    // Constructors
+    Stamina() : Resource(100.0f, 100.0f, 10.0f)
+    {}
 
-    // Overloaded Constructor
-    Stamina(float currentValue_, float maxValue_, float regenRate_);
+    Stamina(float currentValue, float maxValue, float regenRate) :
+        Resource(currentValue, maxValue, regenRate)
+    {}
 
     // Stamina Checks
-    bool IsExhausted() const;
+    bool IsExhausted() const { return IsEmpty(); }
 };
-

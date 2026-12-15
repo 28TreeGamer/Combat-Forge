@@ -1,15 +1,22 @@
-#include <iostream>
-#include <iomanip>
-#include <sstream>
-#include <stdexcept>
+#include "MassSimulation.h"
+
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
+#include <ios>
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
 #include <vector>
-#include "MassSimulation.h"
+
+#include "Character.h"
+#include "CharacterStats.h"
 #include "CharacterTemplate.h"
-#include "CombatSystem.h"
 #include "CombatAI.h"
+#include "CombatSystem.h"
 #include "ConsoleColor.h"
+#include "EnumLibrary.h"
 
 // Runs large-scale combat simulations to evaluate character class balance.
 // Uses CharacterTemplate, CombatSystem, and CombatAI to simulate battles.
@@ -512,9 +519,9 @@ void MassSimulation::DisplayCentered(const std::string& text) const
 //============================================================================================================================================================
 
 // Calculates a percentage while preventing division by zero.
-float MassSimulation::CalculatePercentage(float value, float total) const
+float MassSimulation::CalculatePercentage(int value, int total) const
 {
-    return total > 0.0f ? (value / total) * 100.0f : 0.0f;
+    return total > 0 ? (value * 100.0f) / total : 0.0f;
 }
 
 // Returns the display name of a character class.

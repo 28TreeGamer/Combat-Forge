@@ -3,7 +3,7 @@
 #include "Health.h"
 #include "Stamina.h"
 #include "Mana.h"
-#include "CharacterClass.h"
+#include "EnumLibrary.h"
 
 // Manages a character's resources and attributes.
 // Uses the Health, Stamina, and Mana classes to manage individual resources.

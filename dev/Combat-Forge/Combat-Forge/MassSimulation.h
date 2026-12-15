@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 #include "Character.h"
-#include "CombatAction.h"
+#include "EnumLibrary.h"
 
 // Runs large-scale combat simulations to evaluate character class balance.
 // Uses CharacterTemplate, CombatSystem, and CombatAI to simulate battles.
@@ -65,7 +65,7 @@ private:
     void DisplayCentered(const std::string& text) const;
 
     // Simulation Utilities
-    float CalculatePercentage(float value, float total) const;
+    float CalculatePercentage(int value, int total) const;
     std::string GetCharacterClassName(CharacterClass characterClass) const;
 
     // Fields

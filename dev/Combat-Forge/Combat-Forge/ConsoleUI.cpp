@@ -3,11 +3,16 @@
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
+#include <ios>
 #include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
 
+#include "Character.h"
+#include "CharacterStats.h"
+#include "Resource.h"
+#include "EnumLibrary.h"
 #include "CombatSystem.h"
 #include "ConsoleColor.h"
 
@@ -260,7 +265,7 @@ void ConsoleUI::DisplayResourceManagementMenu() const
     ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
 }
 
-// Displays the selected resource's information and available modification options.
+// Displays the selected resource and available modification options.
 void ConsoleUI::DisplayResourceModificationMenu(const Resource& resource, const std::string& resourceName) const
 {
     // Display Resource Information
@@ -275,9 +280,8 @@ void ConsoleUI::DisplayResourceModificationMenu(const Resource& resource, const 
     // Display Menu Options
     std::cout << "1. Add " << resourceName << "\n";
     std::cout << "2. Remove " << resourceName << "\n";
-    std::cout << "3. Consume " << resourceName << "\n";
-    std::cout << "4. Regenerate " << resourceName << "\n";
-    std::cout << "5. Fully Restore " << resourceName << "\n";
+    std::cout << "3. Regenerate " << resourceName << "\n";
+    std::cout << "4. Fully Restore " << resourceName << "\n";
     ConsoleColor::Print("0. Return to Modify Resources\n\n", ConsoleColor::Color::Gray);
 }
 
