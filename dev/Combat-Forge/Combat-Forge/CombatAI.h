@@ -112,9 +112,9 @@ private:
         switch (characterClass)
         {
         case CharacterClass::Warrior:
-            physicalWeight = 80;
-            magicalWeight = 10;
-            healingWeight = 10;
+            physicalWeight = 95;
+            magicalWeight = 0;
+            healingWeight = 5;
             break;
 
         case CharacterClass::Ranger:
@@ -124,8 +124,8 @@ private:
             break;
 
         case CharacterClass::Mage:
-            physicalWeight = 10;
-            magicalWeight = 75;
+            physicalWeight = 0;
+            magicalWeight = 85;
             healingWeight = 15;
             break;
 

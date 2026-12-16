@@ -11,6 +11,9 @@
 #include "CombatSystem.h"
 #include "ConsoleColor.h"
 #include "Utilities.h"
+#include "ConsoleUI.h"
+#include "CharacterManager.h"
+#include "Character.h"
 
 // Manages combat simulations between characters.
 // Controls participant selection, turn order, combat actions, and character progression.

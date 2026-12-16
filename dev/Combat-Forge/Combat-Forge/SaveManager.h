@@ -14,6 +14,7 @@
 #include "Stamina.h"
 #include "Mana.h"
 #include "EnumLibrary.h"
+#include "ConsoleColor.h"
 
 // Handles saving, loading, and deleting character data.
 // Preserves character information, stats, resources, and progression between program sessions.
@@ -33,6 +34,7 @@ public:
 
         if (!saveFile.is_open())
         {
+            ConsoleColor::Print("\nUnable to save character data.\n", ConsoleColor::Color::Red);
             return false;
         }
 
@@ -52,13 +54,20 @@ public:
             saveFile << health.GetCurrentValue() << " " << health.GetMaxValue() << " " << health.GetRegenRate() << " ";     // Health
             saveFile << stamina.GetCurrentValue() << " " << stamina.GetMaxValue() << " " << stamina.GetRegenRate() << " ";  // Stamina
             saveFile << mana.GetCurrentValue() << " " << mana.GetMaxValue() << " " << mana.GetRegenRate() << " ";           // Mana
-            saveFile << stats.GetStrength() << " " << stats.GetDexterity() << " " << stats.GetIntelligence() << " " << stats.GetVitality() << " " << stats.GetEndurance() << " " << stats.GetWisdom() << "\n";                                                     // Attributes
+            saveFile << stats.GetStrength() << " " << stats.GetDexterity() << " " << stats.GetIntelligence() << " " << stats.GetVitality() << " " << stats.GetEndurance() << " " << stats.GetWisdom() << "\n"; // Attributes
         }
 
         // Close Save File
         saveFile.close();
 
-        return !saveFile.fail();
+        // Check File Writing
+        if (saveFile.fail())
+        {
+            ConsoleColor::Print("\nUnable to save character data.\n", ConsoleColor::Color::Red);
+            return false;
+        }
+
+        return true;
     }
 
     // Loads saved character data and reconstructs the character list.
@@ -70,6 +79,7 @@ public:
 
         if (error)
         {
+            ConsoleColor::Print("\nUnable to load character data.\n", ConsoleColor::Color::Red);
             return false;
         }
 
@@ -89,6 +99,7 @@ public:
 
         if (!saveFile.is_open())
         {
+            ConsoleColor::Print("\nUnable to load character data.\n", ConsoleColor::Color::Red);
             return false;
         }
 
@@ -152,6 +163,7 @@ public:
                 >> endurance
                 >> wisdom))
             {
+                ConsoleColor::Print("\nUnable to load character data.\n", ConsoleColor::Color::Red);
                 return false;
             }
 
@@ -175,6 +187,7 @@ public:
         // Check File Reading
         if (saveFile.bad() || !saveFile.eof())
         {
+            ConsoleColor::Print("\nUnable to load character data.\n", ConsoleColor::Color::Red);
             return false;
         }
 
@@ -195,7 +208,13 @@ public:
         // Delete Save File
         std::filesystem::remove(saveFileName_, error);
 
-        return !error;
+        if (error)
+        {
+            ConsoleColor::Print("\nUnable to delete the save file.\n", ConsoleColor::Color::Red);
+            return false;
+        }
+
+        return true;
     }
 
 private:

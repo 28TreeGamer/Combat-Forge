@@ -74,9 +74,9 @@ public:
     }
 
 private:
-    //============================================================================================================================================================
-    //============================== CLASS TEMPLATES ==============================================================================================================
-    //============================================================================================================================================================
+    //=========================================================================================================================================================
+    //============================== CLASS TEMPLATES ==========================================================================================================
+    //=========================================================================================================================================================
 
     // Warrior Template
     static void ApplyWarriorTemplate(Character& character)
@@ -84,12 +84,12 @@ private:
         CharacterStats& stats = character.GetStats();
 
         // Resources
-        stats.GetHealth() = Health(150.0f, 150.0f, 0.0f);
-        stats.GetStamina() = Stamina(150.0f, 150.0f, 10.0f);
+        stats.GetHealth() = Health(200.0f, 200.0f, 0.0f);
+        stats.GetStamina() = Stamina(100.0f, 100.0f, 25.0f);
         stats.GetMana() = Mana(50.0f, 50.0f, 2.0f);
 
         // Attributes
-        stats.SetStrength(20.0f);
+        stats.SetStrength(31.0f);
         stats.SetDexterity(10.0f);
         stats.SetIntelligence(5.0f);
         stats.SetVitality(15.0f);
@@ -103,17 +103,17 @@ private:
         CharacterStats& stats = character.GetStats();
 
         // Resources
-        stats.GetHealth() = Health(100.0f, 100.0f, 0.0f);
-        stats.GetStamina() = Stamina(150.0f, 150.0f, 15.0f);
-        stats.GetMana() = Mana(75.0f, 75.0f, 5.0f);
+        stats.GetHealth() = Health(175.0f, 175.0f, 6.5f);
+        stats.GetStamina() = Stamina(150.0f, 150.0f, 30.0f);
+        stats.GetMana() = Mana(150.0f, 150.0f, 25.0f);
 
         // Attributes
-        stats.SetStrength(10.0f);
+        stats.SetStrength(25.0f);
         stats.SetDexterity(20.0f);
-        stats.SetIntelligence(5.0f);
+        stats.SetIntelligence(51.0f);
         stats.SetVitality(10.0f);
         stats.SetEndurance(15.0f);
-        stats.SetWisdom(10.0f);
+        stats.SetWisdom(32.0f);
     }
 
     // Mage Template
@@ -122,14 +122,14 @@ private:
         CharacterStats& stats = character.GetStats();
 
         // Resources
-        stats.GetHealth() = Health(75.0f, 75.0f, 0.0f);
+        stats.GetHealth() = Health(125.0f, 125.0f, 0.0f);
         stats.GetStamina() = Stamina(75.0f, 75.0f, 5.0f);
-        stats.GetMana() = Mana(200.0f, 200.0f, 15.0f);
+        stats.GetMana() = Mana(53.0f, 53.0f, 3.0f);
 
         // Attributes
         stats.SetStrength(5.0f);
         stats.SetDexterity(5.0f);
-        stats.SetIntelligence(20.0f);
+        stats.SetIntelligence(53.0f);
         stats.SetVitality(5.0f);
         stats.SetEndurance(5.0f);
         stats.SetWisdom(20.0f);

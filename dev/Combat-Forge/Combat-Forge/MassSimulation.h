@@ -69,8 +69,8 @@ private:
     std::string GetCharacterClassName(CharacterClass characterClass) const;
 
     // Fields
-    static constexpr int battlesPerMatchup_ = 100;
-    static constexpr int maximumRounds_ = 100;
+    static constexpr int battlesPerMatchup_ = 1000;
+    static constexpr int maximumRounds_ = 10;
     static constexpr int displayWidth_ = 70;
     static constexpr int barWidth_ = 20;
 };
