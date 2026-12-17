@@ -4,30 +4,6 @@
 
 Hello my name is [Chase Green]. I am a student from [Georgia]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
 
-<br>
-
-## 📢 &nbsp; Weekly Stand Up
-
-Each week I will summarize my milestone activity and progress by writing a stand-up. A stand-up is meant to be a succinct update on how things are going. Use these prompts as a guide on what to write about:
-
-⚙️ Overview - What I worked on this past week
-<br>
-🌵 Challenges - What problems did I have & how I'm addressing them
-<br>
-🏆 Accomplishments - What is something I "leveled up" on this week
-<br>
-🔮 Next Steps - What I plan to prioritize and do next
-
-<br>
-
-### Week 1
-
-# Project & Portfolio 1
-
-### Student First & Last Name
-
-Hello my name is [Chase Green]. I am a student from [Georgia]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
-
 ---
 
 ## 📢 &nbsp; Weekly Stand Up
@@ -169,3 +145,34 @@ I want to continue translating my game design knowledge into C++ and further dev
 This week, I've been exploring how to use simulations to balance character classes. Originally, my mass combat simulation was part of my automated testing and debugging process to verify that combat worked correctly. I then repurposed that code after I removed my testing file, thinking it might help with balancing. It has been incredibly helpful. Being able to simulate 1,500 battles between different character classes in seconds and immediately review the results lets me see how character changes affect combat. I can quickly make adjustments and retest hundreds of battles without having to play through each one manually.
 
 Balancing is still time-consuming, but having a tool like this makes the process much easier. It feels like having a development tool and an automated QA process combined into a single feature. I'll consider incorporating tools like this into future game projects whenever possible. Having a way to test systems, collect data, and evaluate changes quickly could be incredibly valuable throughout development.
+
+
+## Week 4 Standup
+
+### 1. Overview
+This past week, I focused on completing the remaining features of Combat Forge, balancing combat, refactoring my code, and testing the application. I implemented a character saving and loading system, added random enemy level scaling, improved the combat AI, and made several improvements to the console UI.
+
+### 2. Project Wrap-Up
+I combined several smaller classes into header-only files, combined my enumerations into a single library, removed unnecessary dependencies, and reduced repetitive UI code. I also spent a large portion of my time QA testing menu navigation, input validation, character management, saving and loading, combat, and character progression. I addressed the bugs I encountered and resolved the remaining compiler warnings.
+
+### 3. Challenges
+My biggest challenge this week was balancing the three character classes. I spent a large amount of time running combat simulations, reviewing results, and adjusting character stats and combat AI. After numerous iterations and millions of simulated battles, I reached a level of balance I was satisfied with while maintaining the intended strengths and weaknesses of each class at level one. Further testing revealed balancing issues at higher character levels, which I moved into the backlog.
+
+### 4. Biggest Takeaway
+Throughout this course, I have become more comfortable working with C++ and understanding how to structure and communicate between different systems. However, my biggest takeaway was learning how to develop automated testing systems. Creating a mass combat simulation allowed me to collect large amounts of data, identify balancing issues, and evaluate how individual adjustments affected other systems without manually playing through every encounter.
+
+As a technical and systems designer, I can see how valuable automated testing could be throughout game development. I would like to continue exploring how to develop reusable testing tools that support game designers and QA teams, reduce repetitive manual testing, and help identify issues earlier in development.
+
+### 5. Future Development
+If I continue developing Combat Forge, there are several features and improvements I would like to explore:
+- Experience-based character progression.
+- Improved character progression and class balancing.
+- Endless combat encounters.
+- Boss encounters.
+- Critical hit mechanics.
+- Separate melee and ranged combat systems.
+- Expanded attribute functionality and scaling.
+- Additional improvements to character saving and loading.
+I would also like to apply what I have learned throughout this course to C++ development within Unreal Engine and continue exploring automated testing.
+
+---
