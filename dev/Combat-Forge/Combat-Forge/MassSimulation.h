@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 #include "Character.h"
-#include "CombatAction.h"
+#include "EnumLibrary.h"
 
 // Runs large-scale combat simulations to evaluate character class balance.
 // Uses CharacterTemplate, CombatSystem, and CombatAI to simulate battles.
@@ -65,12 +65,13 @@ private:
     void DisplayCentered(const std::string& text) const;
 
     // Simulation Utilities
-    float CalculatePercentage(float value, float total) const;
+    float CalculatePercentage(int value, int total) const;
     std::string GetCharacterClassName(CharacterClass characterClass) const;
 
     // Fields
-    static constexpr int battlesPerMatchup_ = 100;
-    static constexpr int maximumRounds_ = 100;
+    static constexpr int battlesPerMatchup_ = 100000;
+    static constexpr int maximumRounds_ = 10;
+    static constexpr int simulationLevel_ = 1;      // NOT BALANCED BEYOND LEVEL 1. WARRIOR WILL WIN ALMOST ALWAYS 
     static constexpr int displayWidth_ = 70;
     static constexpr int barWidth_ = 20;
 };

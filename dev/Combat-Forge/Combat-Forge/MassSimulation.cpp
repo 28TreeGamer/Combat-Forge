@@ -1,15 +1,22 @@
-#include <iostream>
-#include <iomanip>
-#include <sstream>
-#include <stdexcept>
+#include "MassSimulation.h"
+
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
+#include <ios>
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
 #include <vector>
-#include "MassSimulation.h"
+
+#include "Character.h"
+#include "CharacterStats.h"
 #include "CharacterTemplate.h"
-#include "CombatSystem.h"
 #include "CombatAI.h"
+#include "CombatSystem.h"
 #include "ConsoleColor.h"
+#include "EnumLibrary.h"
 
 // Runs large-scale combat simulations to evaluate character class balance.
 // Uses CharacterTemplate, CombatSystem, and CombatAI to simulate battles.
@@ -46,7 +53,9 @@ void MassSimulation::RunSimulation() const
     std::cout << std::setw(25) << "Battles per Matchup:" << battlesPerMatchup_ << "\n";
 
     std::cout << "  " << std::setw(23) << "Total Battles:" << std::setw(10) << totalBattles;
-    std::cout << std::setw(25) << "Maximum Rounds:" << maximumRounds_ << "\n\n";
+    std::cout << std::setw(25) << "Maximum Rounds:" << maximumRounds_ << "\n";
+
+    std::cout << "  " << std::setw(23) << "Character Level:" << simulationLevel_ << "\n\n";
 
     ConsoleColor::Print(separator + "\n\n", ConsoleColor::Color::Gray);
 
@@ -97,6 +106,17 @@ void MassSimulation::SimulateBattle(CharacterClass firstClass, CharacterClass se
 
     CharacterTemplate::ApplyTemplate(firstCharacter, firstClass);
     CharacterTemplate::ApplyTemplate(secondCharacter, secondClass);
+
+    // Apply Simulation Level
+    while (firstCharacter.GetLevel() < simulationLevel_)
+    {
+        firstCharacter.LevelUp();
+        secondCharacter.LevelUp();
+    }
+
+    // Restore Starting Resources
+    firstCharacter.GetStats().RestoreAllResources();
+    secondCharacter.GetStats().RestoreAllResources();
 
     Character& attacker = firstStarts ? firstCharacter : secondCharacter;
     Character& responder = firstStarts ? secondCharacter : firstCharacter;
@@ -512,9 +532,9 @@ void MassSimulation::DisplayCentered(const std::string& text) const
 //============================================================================================================================================================
 
 // Calculates a percentage while preventing division by zero.
-float MassSimulation::CalculatePercentage(float value, float total) const
+float MassSimulation::CalculatePercentage(int value, int total) const
 {
-    return total > 0.0f ? (value / total) * 100.0f : 0.0f;
+    return total > 0 ? (value * 100.0f) / total : 0.0f;
 }
 
 // Returns the display name of a character class.

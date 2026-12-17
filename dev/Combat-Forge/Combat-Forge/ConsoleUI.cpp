@@ -3,13 +3,19 @@
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
+#include <ios>
 #include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
 
+#include "Character.h"
+#include "CharacterStats.h"
+#include "Resource.h"
+#include "EnumLibrary.h"
 #include "CombatSystem.h"
 #include "ConsoleColor.h"
+#include "Utilities.h"
 
 // Manages the visual presentation of the program.
 // Displays menus, character information, resource bars, and combat results.
@@ -106,6 +112,7 @@ void ConsoleUI::DisplayCharacterEditMenu() const
 //============================================================================================================================================================
 
 // Displays all stored characters, their assigned classes, and combat records.
+// Displays all stored characters, their assigned classes, and combat records.
 void ConsoleUI::DisplayCharacterList(const std::vector<Character>& characters) const
 {
     ConsoleColor::Print("==================================\n",     ConsoleColor::Color::Gray);
@@ -134,14 +141,13 @@ void ConsoleUI::DisplayCharacterList(const std::vector<Character>& characters) c
         {
             std::cout << character.GetCharacterClassName() << " Class";
         }
-        std::ostringstream winRate;
-        winRate << std::fixed << std::setprecision(2) << character.GetWinRate();
+
         std::cout << " | Level: " << character.GetLevel();
         std::cout << " | ";
         ConsoleColor::Print("Wins: " + std::to_string(character.GetWins()), ConsoleColor::Color::Green);
         std::cout << " | ";
         ConsoleColor::Print("Losses: " + std::to_string(character.GetLosses()), ConsoleColor::Color::Red);
-        std::cout << " | Win Rate: " << winRate.str() << "%\n";
+        std::cout << " | Win Rate: " << Utilities::FormatDecimal(character.GetWinRate()) << "%\n";
     }
 
     // Display Character Count
@@ -165,29 +171,14 @@ void ConsoleUI::DisplayCharacterStats(const Character& character) const
     ConsoleColor::Print("Wins: " + std::to_string(character.GetWins()) + "\n", ConsoleColor::Color::Green);
     ConsoleColor::Print("Losses: " + std::to_string(character.GetLosses()) + "\n", ConsoleColor::Color::Red);
     std::cout << "Total Battles: " << character.GetTotalBattles() << "\n";
-
-    std::ostringstream winRate;
-    winRate << std::fixed << std::setprecision(2) << character.GetWinRate();
-
-    std::cout << "Win Rate: " << winRate.str() << "%\n\n";
+    std::cout << "Win Rate: " << Utilities::FormatDecimal(character.GetWinRate()) << "%\n\n";
 
     // Display Resources
     ConsoleColor::Print("===== RESOURCES =====\n", ConsoleColor::Color::Cyan);
 
-    ConsoleColor::Print("Health: ", ConsoleColor::Color::Red);      // Health
-    std::cout << stats.GetHealth().GetCurrentValue() << " / " << stats.GetHealth().GetMaxValue() << "\n";
-    DisplayResourceBar(stats.GetHealth(), ConsoleColor::Color::Red);
-    std::cout << "\nRegeneration Rate: " << stats.GetHealth().GetRegenRate() << "\n\n";
-    
-    ConsoleColor::Print("Stamina: ", ConsoleColor::Color::Green);   // Stamina
-    std::cout << stats.GetStamina().GetCurrentValue() << " / " << stats.GetStamina().GetMaxValue() << "\n";
-    DisplayResourceBar(stats.GetStamina(), ConsoleColor::Color::Green);
-    std::cout << "\nRegeneration Rate: " << stats.GetStamina().GetRegenRate() << "\n\n";
-    
-    ConsoleColor::Print("Mana: ", ConsoleColor::Color::Blue);       // Mana
-    std::cout << stats.GetMana().GetCurrentValue() << " / " << stats.GetMana().GetMaxValue() << "\n";
-    DisplayResourceBar(stats.GetMana(), ConsoleColor::Color::Blue);
-    std::cout << "\nRegeneration Rate: " << stats.GetMana().GetRegenRate() << "\n\n";
+    DisplayResource(stats.GetHealth(), "Health", true);
+    DisplayResource(stats.GetStamina(), "Stamina", true);
+    DisplayResource(stats.GetMana(), "Mana", true);
 
     // Display Attributes
     ConsoleColor::Print("===== ATTRIBUTES =====\n", ConsoleColor::Color::Cyan);
@@ -230,12 +221,7 @@ void ConsoleUI::DisplayResourceStatEditMenu(const Resource& resource, const std:
 {
     // Display Resource Information
     ConsoleColor::Print("===== EDIT " + resourceName + " =====\n\n", ConsoleColor::Color::Cyan);
-    std::cout << "Current Value: " << resource.GetCurrentValue() << "\n";
-    std::cout << "Maximum Value: " << resource.GetMaxValue() << "\n";
-    std::cout << "Regeneration Rate: " << resource.GetRegenRate() << "\n";
-
-    DisplayResourceBar(resource, GetResourceColor(resourceName));
-    std::cout << "\n\n";
+    DisplayResourceInformation(resource, resourceName);
 
     // Display Menu Options
     std::cout << "1. Edit Maximum Value\n";
@@ -260,24 +246,18 @@ void ConsoleUI::DisplayResourceManagementMenu() const
     ConsoleColor::Print("==================================\n", ConsoleColor::Color::Gray);
 }
 
-// Displays the selected resource's information and available modification options.
+// Displays the selected resource and available modification options.
 void ConsoleUI::DisplayResourceModificationMenu(const Resource& resource, const std::string& resourceName) const
 {
     // Display Resource Information
     ConsoleColor::Print("===== MODIFY " + resourceName + " =====\n\n", ConsoleColor::Color::Cyan);
-    std::cout << "Current Value: " << resource.GetCurrentValue() << "\n";
-    std::cout << "Maximum Value: " << resource.GetMaxValue() << "\n";
-    std::cout << "Regeneration Rate: " << resource.GetRegenRate() << "\n";
-
-    DisplayResourceBar(resource, GetResourceColor(resourceName));
-    std::cout << "\n\n";
+    DisplayResourceInformation(resource, resourceName);
 
     // Display Menu Options
     std::cout << "1. Add " << resourceName << "\n";
     std::cout << "2. Remove " << resourceName << "\n";
-    std::cout << "3. Consume " << resourceName << "\n";
-    std::cout << "4. Regenerate " << resourceName << "\n";
-    std::cout << "5. Fully Restore " << resourceName << "\n";
+    std::cout << "3. Regenerate " << resourceName << "\n";
+    std::cout << "4. Fully Restore " << resourceName << "\n";
     ConsoleColor::Print("0. Return to Modify Resources\n\n", ConsoleColor::Color::Gray);
 }
 
@@ -666,20 +646,10 @@ void ConsoleUI::DisplayCharacterProgression(const Character& previousCharacter, 
     // Display Resource Recovery
     ConsoleColor::Print("\nRESOURCE RECOVERY\n", ConsoleColor::Color::Cyan);
 
-    ConsoleColor::Print("Health: ", ConsoleColor::Color::Red);
-    std::cout << stats.GetHealth().GetCurrentValue() << " / " << stats.GetHealth().GetMaxValue() << "\n";
-    DisplayResourceBar(stats.GetHealth(), ConsoleColor::Color::Red);
+    DisplayResource(stats.GetHealth(), "Health");
+    DisplayResource(stats.GetStamina(), "Stamina");
+    DisplayResource(stats.GetMana(), "Mana");
     std::cout << "\n";
-
-    ConsoleColor::Print("Stamina: ", ConsoleColor::Color::Green);
-    std::cout << stats.GetStamina().GetCurrentValue() << " / " << stats.GetStamina().GetMaxValue() << "\n";
-    DisplayResourceBar(stats.GetStamina(), ConsoleColor::Color::Green);
-    std::cout << "\n";
-
-    ConsoleColor::Print("Mana: ", ConsoleColor::Color::Blue);
-    std::cout << stats.GetMana().GetCurrentValue() << " / " << stats.GetMana().GetMaxValue() << "\n";
-    DisplayResourceBar(stats.GetMana(), ConsoleColor::Color::Blue);
-    std::cout << "\n\n";
 
     // Display Recovery Result
     if (hasWon)
@@ -696,8 +666,36 @@ void ConsoleUI::DisplayCharacterProgression(const Character& previousCharacter, 
 }
 
 //============================================================================================================================================================
-//=========================== RESOURCE PROGRESS BARS =========================================================================================================
+//=============================== RESOURCE DISPLAY ============================================================================================================
 //============================================================================================================================================================
+
+// Displays resource values, a progress bar, and optional regeneration information.
+void ConsoleUI::DisplayResource(const Resource& resource, const std::string& resourceName, bool showRegenRate) const
+{
+    ConsoleColor::Color color = GetResourceColor(resourceName);
+
+    ConsoleColor::Print(resourceName + ": ", color);
+    std::cout << resource.GetCurrentValue() << " / " << resource.GetMaxValue() << "\n";
+
+    DisplayResourceBar(resource, color);
+    std::cout << "\n";
+
+    if (showRegenRate)
+    {
+        std::cout << "Regeneration Rate: " << resource.GetRegenRate() << "\n\n";
+    }
+}
+
+// Displays detailed resource information for editing and modification menus.
+void ConsoleUI::DisplayResourceInformation(const Resource& resource, const std::string& resourceName) const
+{
+    std::cout << "Current Value: " << resource.GetCurrentValue() << "\n";
+    std::cout << "Maximum Value: " << resource.GetMaxValue() << "\n";
+    std::cout << "Regeneration Rate: " << resource.GetRegenRate() << "\n";
+
+    DisplayResourceBar(resource, GetResourceColor(resourceName));
+    std::cout << "\n\n";
+}
 
 // Displays a colored progress bar representing the current resource value.
 void ConsoleUI::DisplayResourceBar(const Resource& resource, ConsoleColor::Color color) const

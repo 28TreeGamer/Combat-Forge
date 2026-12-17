@@ -6,11 +6,14 @@
 #include <vector>
 
 #include "CharacterTemplate.h"
-#include "CombatAction.h"
+#include "EnumLibrary.h"
 #include "CombatAI.h"
 #include "CombatSystem.h"
 #include "ConsoleColor.h"
 #include "Utilities.h"
+#include "ConsoleUI.h"
+#include "CharacterManager.h"
+#include "Character.h"
 
 // Manages combat simulations between characters.
 // Controls participant selection, turn order, combat actions, and character progression.
@@ -124,7 +127,7 @@ void CombatManager::StartRandomCombat()
     }
 
     // Generate Temporary Opponent
-    Character opponent = CharacterTemplate::GenerateRandomOpponent();
+    Character opponent = CharacterTemplate::GenerateRandomOpponent(selectedCharacter->GetLevel());
 
     // Start Combat
     RunCombatSimulation(*selectedCharacter, opponent, true, true);
@@ -409,6 +412,9 @@ void CombatManager::ProcessCombatOutcome(Character& firstCharacter, Character& s
     {
         consoleUI_.DisplayCharacterProgression(previousSecondCharacter, secondCharacter);
     }
+
+    // Save Character Progression
+    characterManager_.SaveCharacters();
 }
 
 //============================================================================================================================================================

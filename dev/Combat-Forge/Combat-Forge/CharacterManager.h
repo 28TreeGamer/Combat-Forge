@@ -4,10 +4,11 @@
 #include "Character.h"
 #include "ConsoleUI.h"
 #include "CharacterEditor.h"
+#include "SaveManager.h"
 
 // Manages character creation, storage, selection, and removal.
-// Stores characters in a vector to maintain the character list.
 // Works with ConsoleUI and CharacterEditor to display and edit characters.
+// Uses SaveManager to preserve character data between program sessions.
 
 class CharacterManager
 {
@@ -18,9 +19,14 @@ public:
     // Character Management
     void CreateCharacter();
     void ViewAllCharacters() const;
-    void BrowseCharacters() const;
+    void BrowseCharacters();
     void SelectCharacter();
     void RemoveCharacter();
+    void DeleteAllCharacters();
+
+    // Save Management
+    bool SaveCharacters() const;
+    bool LoadCharacters();
 
     // Getters
     std::vector<Character>& GetCharacters() { return characters_; }
@@ -37,4 +43,5 @@ private:
     ConsoleUI& consoleUI_;
     CharacterEditor& characterEditor_;
     std::vector<Character> characters_;
+    SaveManager saveManager_;
 };

@@ -2,12 +2,17 @@
 #include <string>
 #include "CharacterManager.h"
 #include "CharacterTemplate.h"
+#include "CharacterEditor.h"
+#include "Character.h"
+#include "ConsoleUI.h"
+#include "EnumLibrary.h"
 #include "Utilities.h"
 #include "ConsoleColor.h"
 
 // Manages character creation, storage, selection, and removal.
 // Stores characters in a vector to maintain the character list.
 // Works with ConsoleUI and CharacterEditor to display and edit characters.
+// Uses SaveManager to save character data between sessions.
 
 //============================================================================================================================================================
 //================================ CONSTRUCTOR ===============================================================================================================
@@ -16,7 +21,8 @@
 CharacterManager::CharacterManager(ConsoleUI& consoleUI, CharacterEditor& characterEditor) :
     consoleUI_(consoleUI),
     characterEditor_(characterEditor),
-    characters_()
+    characters_(),
+    saveManager_()
 {}
 
 //============================================================================================================================================================
@@ -57,18 +63,36 @@ void CharacterManager::CreateCharacter()
     // Store Character
     characters_.push_back(character);
 
-    // Display Result
-    if (character.GetCharacterClass() == CharacterClass::None)
+    // Save Characters
+    if (!SaveCharacters())
     {
-        ConsoleColor::Print("\n" + character.GetName() + " has been successfully created with no assigned class.\n", ConsoleColor::Color::Green);
+        characters_.pop_back();
+        Utilities::PauseConsole();
+        return;
+    }
+
+    // Retrieve Stored Character
+    Character& storedCharacter = characters_.back();
+
+    // Display Result
+    if (storedCharacter.GetCharacterClass() == CharacterClass::None)
+    {
+        ConsoleColor::Print("\n" + storedCharacter.GetName() + " has been successfully created with no assigned class.\n", ConsoleColor::Color::Green);
     }
     else
     {
-        ConsoleColor::Print("\n" + character.GetName() + " has been successfully created as a " + character.GetCharacterClassName() + " Class.\n", ConsoleColor::Color::Green);
+        ConsoleColor::Print("\n" + storedCharacter.GetName() + " has been successfully created as a " + storedCharacter.GetCharacterClassName() + " Class.\n", ConsoleColor::Color::Green);
     }
 
     Utilities::PauseConsole();
+
+    // Customize Character
+    if (storedCharacter.GetCharacterClass() == CharacterClass::Custom)
+    {
+        characterEditor_.EditCharacter(storedCharacter, characters_);
+    }
 }
+
 // Assigns a character class and returns whether class selection was completed.
 bool CharacterManager::SelectCharacterClass(Character& character)
 {
@@ -84,7 +108,6 @@ bool CharacterManager::SelectCharacterClass(Character& character)
     {
     case 1:
         CharacterTemplate::ApplyTemplate(character, CharacterClass::Custom);
-        characterEditor_.EditCharacter(character);
         break;
     case 2:
         CharacterTemplate::ApplyTemplate(character, CharacterClass::Warrior);
@@ -115,19 +138,9 @@ void CharacterManager::ViewAllCharacters() const
     consoleUI_.DisplayCharacterList(characters_);
 }
 
-// Allows the user to browse stored characters and view their stats.
-void CharacterManager::BrowseCharacters() const
+// Allows the user to browse stored character stats or delete all characters.
+void CharacterManager::BrowseCharacters()
 {
-    // Validate Character Availability
-    if (characters_.empty())
-    {
-        Utilities::ClearConsole();
-        ConsoleColor::Print("No characters are available.\n", ConsoleColor::Color::Yellow);
-        Utilities::PauseConsole();
-        return;
-    }
-
-    // Initialize Menu State
     bool isBrowsingCharacters = true;
 
     while (isBrowsingCharacters)
@@ -136,12 +149,16 @@ void CharacterManager::BrowseCharacters() const
         Utilities::ClearConsole();
         ViewAllCharacters();
 
-        // Display Menu Instructions
-        std::cout << "\nSelect a character to view their stats.\n";
+        // Determine Delete All Selection
+        int deleteAllSelection = static_cast<int>(characters_.size()) + 1;
+
+        // Display Menu Options
+        std::cout << "\nSelect a character to view their stats.\n\n";
+        ConsoleColor::Print(std::to_string(deleteAllSelection) + ". Delete All Characters\n", ConsoleColor::Color::Red);
         ConsoleColor::Print("0. Return to Main Menu\n\n", ConsoleColor::Color::Gray);
 
         // Get User Selection
-        int selection = Utilities::GetIntegerInRange("Enter Selection: ", 0, static_cast<int>(characters_.size()));
+        int selection = Utilities::GetIntegerInRange("Enter Selection: ", 0, deleteAllSelection);
 
         // Return to Main Menu
         if (selection == 0)
@@ -150,10 +167,16 @@ void CharacterManager::BrowseCharacters() const
             continue;
         }
 
+        // Delete All Characters
+        if (selection == deleteAllSelection)
+        {
+            DeleteAllCharacters();
+            continue;
+        }
+
         // Retrieve Selected Character
         const Character* character = GetCharacter(selection - 1);
 
-        // Validate Character Pointer
         if (character == nullptr)
         {
             ConsoleColor::Print("Invalid character selection.\n", ConsoleColor::Color::Red);
@@ -246,13 +269,60 @@ void CharacterManager::RemoveCharacter()
     // Process Character Removal
     if (confirmed)
     {
+        // Preserve Character
+        Character removedCharacter = characters_[selection - 1];
+
+        // Remove Character
         characters_.erase(characters_.begin() + (selection - 1));
-        ConsoleColor::Print(name + " has been successfully removed.\n", ConsoleColor::Color::Green);
+
+        // Save Characters
+        if (SaveCharacters())
+        {
+            ConsoleColor::Print(name + " has been successfully removed.\n", ConsoleColor::Color::Green);
+        }
+        else
+        {
+            // Restore Character
+            characters_.insert(characters_.begin() + (selection - 1), removedCharacter);
+        }
     }
     else
     {
         ConsoleColor::Print("Character removal cancelled.\n", ConsoleColor::Color::Gray);
     }
+
+    Utilities::PauseConsole();
+}
+
+// Removes all stored characters and deletes the save file.
+void CharacterManager::DeleteAllCharacters()
+{
+    // Prepare UI
+    Utilities::ClearConsole();
+
+    // Display Warning
+    ConsoleColor::Print("WARNING: This will permanently delete all characters and saved character data.\n\n", ConsoleColor::Color::Red);
+
+    // Confirm Character Deletion
+    if (!Utilities::GetConfirmation("Are you sure you want to delete all characters?"))
+    {
+        ConsoleColor::Print("\nCharacter deletion cancelled.\n", ConsoleColor::Color::Gray);
+        Utilities::PauseConsole();
+        return;
+    }
+
+    // Delete Save File
+    if (!saveManager_.DeleteSaveFile())
+    {
+        ConsoleColor::Print("\nUnable to delete the save file.\n", ConsoleColor::Color::Red);
+        Utilities::PauseConsole();
+        return;
+    }
+
+    // Remove All Characters
+    characters_.clear();
+
+    ConsoleColor::Print("\nAll characters and saved character data have been successfully deleted.\n", ConsoleColor::Color::Green);
 
     Utilities::PauseConsole();
 }
@@ -287,12 +357,15 @@ void CharacterManager::CharacterMenu(Character& character)
             consoleUI_.DisplayCharacterStats(character);
             Utilities::PauseConsole();
             break;
+
         case 2:
-            characterEditor_.EditCharacter(character);
+            characterEditor_.EditCharacter(character, characters_);
             break;
+
         case 3:
-            characterEditor_.ManageResources(character);
+            characterEditor_.ManageResources(character, characters_);
             break;
+
         case 0:
             isManagingCharacter = false;
             break;
@@ -312,6 +385,7 @@ Character* CharacterManager::GetCharacter(int index)
     {
         return nullptr;
     }
+
     // Retrieve Character Address
     return &characters_[index];
 }
@@ -324,6 +398,35 @@ const Character* CharacterManager::GetCharacter(int index) const
     {
         return nullptr;
     }
+
     // Retrieve Character Address
     return &characters_[index];
+}
+
+//============================================================================================================================================================
+//=============================== SAVE MANAGEMENT ============================================================================================================
+//============================================================================================================================================================
+
+// Saves the current character list.
+bool CharacterManager::SaveCharacters() const
+{
+    if (!saveManager_.SaveCharacters(characters_))
+    {
+        ConsoleColor::Print("\nUnable to save character data.\n", ConsoleColor::Color::Red);
+        return false;
+    }
+
+    return true;
+}
+
+// Loads the saved character list.
+bool CharacterManager::LoadCharacters()
+{
+    if (!saveManager_.LoadCharacters(characters_))
+    {
+        ConsoleColor::Print("\nUnable to load character data.\n", ConsoleColor::Color::Red);
+        return false;
+    }
+
+    return true;
 }

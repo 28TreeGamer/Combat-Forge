@@ -1,17 +1,22 @@
 #pragma once
+
 #include "Resource.h"
+
+// Represents a character's health resource.
+// Provides checks for whether a character is alive or defeated.
 
 class Health : public Resource
 {
 public:
-    // Default Constructor
-    Health();
+    // Constructors
+    Health() : Resource(100.0f, 100.0f, 0.0f)
+    {}
 
-    // Overloaded Constructor
-    Health(float currentValue_, float maxValue_, float regenRate_);
+    Health(float currentValue, float maxValue, float regenRate) :
+        Resource(currentValue, maxValue, regenRate)
+    {}
 
     // Health Checks
-    bool IsAlive() const;
-    bool IsDefeated() const;
+    bool IsAlive() const { return !IsEmpty(); }
+    bool IsDefeated() const { return IsEmpty(); }
 };
-

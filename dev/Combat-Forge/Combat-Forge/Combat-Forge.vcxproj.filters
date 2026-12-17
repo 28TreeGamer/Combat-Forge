@@ -5,22 +5,12 @@
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
     <Filter Include="Character">
       <UniqueIdentifier>{9f1184d8-9597-456a-b159-447fbd42284f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Character\Character Header Files">
-      <UniqueIdentifier>{bd0ae445-b1d5-43d1-9a04-595de6a48292}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Character\Character Source Files">
-      <UniqueIdentifier>{7e14b33a-a7b6-4210-aadd-6610dd67d265}</UniqueIdentifier>
     </Filter>
     <Filter Include="Combat">
       <UniqueIdentifier>{4c36a57a-a17a-44b1-907f-38f7f9833f9d}</UniqueIdentifier>
@@ -34,49 +24,17 @@
     <Filter Include="Stat Resources">
       <UniqueIdentifier>{23472203-2ce1-436f-9a0a-4b87e954d437}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="CharacterTemplate.cpp">
-      <Filter>Character\Character Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Character.cpp">
-      <Filter>Character\Character Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="CharacterEditor.cpp">
-      <Filter>Character\Character Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="CharacterManager.cpp">
-      <Filter>Character\Character Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="CharacterStats.cpp">
-      <Filter>Character\Character Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Stamina.cpp">
-      <Filter>Stat Resources</Filter>
-    </ClCompile>
-    <ClCompile Include="Resource.cpp">
-      <Filter>Stat Resources</Filter>
-    </ClCompile>
-    <ClCompile Include="Health.cpp">
-      <Filter>Stat Resources</Filter>
-    </ClCompile>
-    <ClCompile Include="Mana.cpp">
-      <Filter>Stat Resources</Filter>
-    </ClCompile>
-    <ClCompile Include="CombatSystem.cpp">
-      <Filter>Combat</Filter>
-    </ClCompile>
     <ClCompile Include="CombatManager.cpp">
       <Filter>Combat</Filter>
-    </ClCompile>
-    <ClCompile Include="CombatAI.cpp">
-      <Filter>Combat</Filter>
-    </ClCompile>
-    <ClCompile Include="Utilities.cpp">
-      <Filter>Utilities</Filter>
     </ClCompile>
     <ClCompile Include="ConsoleUI.cpp">
       <Filter>User Interface</Filter>
@@ -84,26 +42,20 @@
     <ClCompile Include="MassSimulation.cpp">
       <Filter>Combat</Filter>
     </ClCompile>
+    <ClCompile Include="Character.cpp">
+      <Filter>Character</Filter>
+    </ClCompile>
+    <ClCompile Include="CharacterEditor.cpp">
+      <Filter>Character</Filter>
+    </ClCompile>
+    <ClCompile Include="CharacterManager.cpp">
+      <Filter>Character</Filter>
+    </ClCompile>
+    <ClCompile Include="CharacterStats.cpp">
+      <Filter>Character</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Character.h">
-      <Filter>Character\Character Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CharacterClass.h">
-      <Filter>Character\Character Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CharacterEditor.h">
-      <Filter>Character\Character Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CharacterManager.h">
-      <Filter>Character\Character Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CharacterStats.h">
-      <Filter>Character\Character Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CharacterTemplate.h">
-      <Filter>Character\Character Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Stamina.h">
       <Filter>Stat Resources</Filter>
     </ClInclude>
@@ -115,9 +67,6 @@
     </ClInclude>
     <ClInclude Include="Resource.h">
       <Filter>Stat Resources</Filter>
-    </ClInclude>
-    <ClInclude Include="CombatAction.h">
-      <Filter>Combat</Filter>
     </ClInclude>
     <ClInclude Include="CombatAI.h">
       <Filter>Combat</Filter>
@@ -139,6 +88,27 @@
     </ClInclude>
     <ClInclude Include="ConsoleColor.h">
       <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="SaveManager.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="EnumLibrary.h">
+      <Filter>Utilities</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterTemplate.h">
+      <Filter>Character</Filter>
+    </ClInclude>
+    <ClInclude Include="Character.h">
+      <Filter>Character</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterEditor.h">
+      <Filter>Character</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterManager.h">
+      <Filter>Character</Filter>
+    </ClInclude>
+    <ClInclude Include="CharacterStats.h">
+      <Filter>Character</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

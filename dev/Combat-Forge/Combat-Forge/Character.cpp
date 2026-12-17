@@ -1,4 +1,7 @@
+#include <string>
 #include "Character.h"
+#include "CharacterStats.h"
+#include "EnumLibrary.h"
 
 // Represents an individual character within the program.
 // Stores the character's name, class, stats, and combat progression.
@@ -68,6 +71,14 @@ void Character::SetName(const std::string& name) { name_ = name; }
 void Character::SetCharacterClass(CharacterClass characterClass)
 {
     characterClass_ = characterClass;
+}
+
+// Restores progression without applying stat bonuses.
+void Character::SetProgression(int level, int wins, int losses)
+{
+    level_ = level;
+    wins_ = wins;
+    losses_ = losses;
 }
 
 // Character Status
