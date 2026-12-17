@@ -71,6 +71,7 @@ private:
     // Fields
     static constexpr int battlesPerMatchup_ = 1000;
     static constexpr int maximumRounds_ = 10;
+    static constexpr int simulationLevel_ = 1;      // NOT BALANCED BEYOND LEVEL 1. WARRIOR WILL WIN ALMOST ALWAYS 
     static constexpr int displayWidth_ = 70;
     static constexpr int barWidth_ = 20;
 };

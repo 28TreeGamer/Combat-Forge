@@ -127,7 +127,7 @@ void CombatManager::StartRandomCombat()
     }
 
     // Generate Temporary Opponent
-    Character opponent = CharacterTemplate::GenerateRandomOpponent();
+    Character opponent = CharacterTemplate::GenerateRandomOpponent(selectedCharacter->GetLevel());
 
     // Start Combat
     RunCombatSimulation(*selectedCharacter, opponent, true, true);

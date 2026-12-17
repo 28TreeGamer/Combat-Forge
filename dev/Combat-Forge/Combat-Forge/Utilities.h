@@ -6,11 +6,12 @@
 #include <string>
 #include <cmath>
 #include <cstdlib>
+#include <iomanip>
 #include "ConsoleColor.h"
 
 // Provides reusable input validation and console functions.
 // Uses exception handling to validate user input and prevent invalid selections.
-// Provides functions to clear and pause the console.
+// Provides functions to clear, pause, and format the console.
 
 class Utilities
 {
@@ -202,5 +203,14 @@ public:
         {
             throw std::runtime_error("Input stream closed.");
         }
+    }
+
+    // Formats a floating-point value to the specified decimal precision.
+    static std::string FormatDecimal(float value, int precision = 2)
+    {
+        std::ostringstream output;
+        output << std::fixed << std::setprecision(precision) << value;
+
+        return output.str();
     }
 };

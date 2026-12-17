@@ -62,13 +62,31 @@ public:
         }
     }
 
-    static Character GenerateRandomOpponent()
+    static Character GenerateRandomOpponent(int playerLevel)
     {
+        static std::random_device randomDevice;
+        static std::mt19937 generator(randomDevice());
+
+        // Determine Enemy Level Range
+        int minimumLevel = playerLevel - 2;
+        int maximumLevel = playerLevel + 1;
+
+        if (minimumLevel < 1)
+            minimumLevel = 1;
+
+        std::uniform_int_distribution<int> distribution(minimumLevel, maximumLevel);
+        int enemyLevel = distribution(generator);
+
+        // Generate Random Opponent
         Character opponent("Random Opponent");
-
         CharacterClass characterClass = GetRandomClass();
-
         ApplyTemplate(opponent, characterClass);
+
+        // Scale Opponent
+        while (opponent.GetLevel() < enemyLevel)
+            opponent.LevelUp();
+
+        opponent.GetStats().RestoreAllResources();
 
         return opponent;
     }

@@ -2,6 +2,7 @@
 
 #include <string>
 #include <vector>
+
 #include "Character.h"
 #include "ConsoleColor.h"
 #include "Resource.h"
@@ -49,6 +50,10 @@ public:
     void DisplayCharacterProgression(const Character& previousCharacter, const Character& character) const;
 
 private:
+    // Resource Display
+    void DisplayResource(const Resource& resource, const std::string& resourceName, bool showRegenRate = false) const;
+    void DisplayResourceInformation(const Resource& resource, const std::string& resourceName) const;
+
     // Resource Progress Bars
     void DisplayResourceBar(const Resource& resource, ConsoleColor::Color color) const;
     ConsoleColor::Color GetResourceColor(const std::string& resourceName) const;
